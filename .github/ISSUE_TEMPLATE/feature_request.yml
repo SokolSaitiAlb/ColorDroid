@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a feature or research direction
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: feasibility
+    attributes:
+      label: Feasibility evidence and constraints
+      description: Include Android API, permission, hardware and license implications where known.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
