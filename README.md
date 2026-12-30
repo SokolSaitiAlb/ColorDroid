@@ -44,7 +44,7 @@ ColorDroid is an independent project. Its research is informed by work in the An
 - [Droidmony v0.2.0](https://github.com/NarYuki/Droidmony/releases/tag/v0.2.0) — release reference.
 - [Droidmony third-party notices](https://github.com/NarYuki/Droidmony/blob/main/THIRD_PARTY.md) — useful example of component-level attribution and license disclosure.
 - [Mesa](https://gitlab.freedesktop.org/mesa/mesa) — open graphics stack; relevant components include PanVK and Zink. Turnip targets Qualcomm Adreno GPUs and is not the expected driver for the Pixel 8a Mali GPU.
-- [panvk-kbase-android](https://github.com/AbhayByte/panvk-kbase-android) — research reference for PanVK and Arm kernel-driver integration. Compatibility with Tensor G3 is unverified.
+- [panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android) — research reference for PanVK and Arm kernel-driver integration. Compatibility with Tensor G3 is unverified.
 - [OpenHarmony](https://gitee.com/openharmony) — source of selected implementation ideas/components as identified by upstream notices; any reuse requires file-level license review.
 - [Shizuku API](https://github.com/RikkaApps/Shizuku-API) — optional Android privileged-API bridge.
 - [Shizuku fork](https://github.com/HSSkyBoy/Shizuku) — additional reference supplied for research; upstream status and differences must be audited before use.
