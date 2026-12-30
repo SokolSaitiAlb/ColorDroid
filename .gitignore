@@ -1,0 +1,46 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Gradle / Android
+.gradle/
+build/
+**/build/
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Native build outputs
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+.ninja_deps
+.ninja_log
+
+# Signing material and secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+secrets.properties
+.env
+.env.*
+!.env.example
+
+# Device diagnostics / private data
+device-dumps/
+firmware-images/
+private/
+*.log
