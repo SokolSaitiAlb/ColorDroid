@@ -12,7 +12,7 @@ Before importing, building, linking, modifying or distributing any external comp
 | Droidmony v0.2.0 | https://github.com/NarYuki/Droidmony/releases/tag/v0.2.0 | Versioned implementation reference | Reference only |
 | Droidmony notices | https://github.com/NarYuki/Droidmony/blob/main/THIRD_PARTY.md | Component-level provenance and license audit example | Read before any reuse |
 | Mesa | https://gitlab.freedesktop.org/mesa/mesa | Vulkan/OpenGL userspace graphics stack; PanVK and Zink research | Reference only; exact component licenses vary |
-| panvk-kbase-android | https://github.com/AbhayByte/panvk-kbase-android | PanVK / Arm kernel-driver integration research | Compatibility and license scope require audit |
+| panvk-kbase-android | https://github.com/zenithblue-oss/panvk-kbase-android | PanVK / Arm kernel-driver integration research | Compatibility and license scope require audit |
 | OpenHarmony | https://gitee.com/openharmony | Selected audio, HUKS/PIN and related implementation references | No code copied; identify exact repository and file license before reuse |
 | Shizuku API | https://github.com/RikkaApps/Shizuku-API | Optional Android privileged API bridge | Reference only; verify current version and license before dependency adoption |
 | Shizuku fork | https://github.com/HSSkyBoy/Shizuku | Additional fork supplied as a research reference | Fork delta, upstream lineage and license require review |
