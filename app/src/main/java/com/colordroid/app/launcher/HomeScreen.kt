@@ -18,6 +18,7 @@ package com.colordroid.app.launcher
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,12 +48,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import android.view.HapticFeedbackConstants
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -76,26 +81,52 @@ fun HomeScreen(
     onOpenSearch: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenFolder: (String) -> Unit,
-    onHomeIntent: () -> Unit,
 ) {
     val pageCount = state.pages.size.coerceAtLeast(1)
-    val pagerState = rememberPagerState(pageCount = pageCount)
+    val pagerState = rememberPagerState(pageCount = { pageCount })
     val columns = state.settings.gridColumns
 
     LaunchedEffect(pagerState.currentPage) {
         viewModel.setPage(pagerState.currentPage)
     }
 
+    // ARCH-17: bidirectional page sync — state changes coming from the
+    // ViewModel (e.g. home intent resets to page 0) drive the pager too.
+    LaunchedEffect(state.currentPageIndex) {
+        if (pagerState.currentPage != state.currentPageIndex) {
+            pagerState.scrollToPage(state.currentPageIndex)
+        }
+    }
+
     // Swipe up anywhere opens the app drawer (gesture inside launcher only;
     // global system gestures remain Android's).
+    val density = LocalDensity.current
+    val drawerThresholdPx = with(density) { 64.dp.toPx() }
+    var totalY = 0f
+
+    // APP-03: real haptic feedback on app launch, gated on the user's
+    // haptics setting.
+    val view = LocalView.current
+    val launchWithHaptics: (LauncherApp) -> Unit = { app ->
+        if (state.settings.hapticsEnabled) {
+            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        }
+        viewModel.launchApp(app)
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
             .pointerInput(Unit) {
                 detectDragGestures(
-                    onDragEnd = { dragAmount ->
-                        if (dragAmount.y < -160f) onOpenDrawer()
+                    onDrag = { change, dragAmount ->
+                        totalY += change.positionChange().y
+                        change.consume()
                     },
+                    onDragEnd = {
+                        if (totalY < -drawerThresholdPx) onOpenDrawer()
+                        totalY = 0f
+                    },
+                    onDragCancel = { totalY = 0f },
                 )
             },
     ) {
@@ -105,6 +136,9 @@ fun HomeScreen(
             state = state,
             columns = columns,
             viewModel = viewModel,
+            onLaunch = launchWithHaptics,
+            onOpenSearch = onOpenSearch,
+            onOpenSettings = onOpenSettings,
             onOpenFolder = onOpenFolder,
             onOpenDrawer = onOpenDrawer,
         )
@@ -118,6 +152,9 @@ private fun HomeGrid(
     state: LauncherUiState,
     columns: Int,
     viewModel: LauncherViewModel,
+    onLaunch: (LauncherApp) -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenFolder: (String) -> Unit,
     onOpenDrawer: () -> Unit,
 ) {
@@ -128,7 +165,12 @@ private fun HomeGrid(
     ) {
         TopBar(onOpenSearch = onOpenSearch, onOpenSettings = onOpenSettings)
 
-        HorizontalPager(state = pagerState) { pageIndex ->
+        HorizontalPager(
+            state = pagerState,
+            // W3B-N1: without weight(1f) the pager consumes all remaining
+            // height and the dock composes below the fold.
+            modifier = Modifier.weight(1f),
+        ) { pageIndex ->
             val pageId = state.pages.getOrNull(pageIndex)?.id
             val pageItems = state.items.filter { it.pageId == pageId && !it.isDock }
 
@@ -142,7 +184,7 @@ private fun HomeGrid(
                     LauncherIcon(
                         item = item,
                         state = state,
-                        onLaunch = { app -> viewModel.launchApp(app) },
+                        onLaunch = onLaunch,
                         onOpenFolder = onOpenFolder,
                     )
                 }
@@ -155,7 +197,7 @@ private fun HomeGrid(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Dock(state = state, viewModel = viewModel)
+        Dock(state = state, onLaunch = onLaunch)
     }
 }
 
@@ -230,10 +272,11 @@ private fun LauncherIcon(
 }
 
 @Composable
-private fun AppIcon(app: LauncherApp, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun AppIcon(app: LauncherApp, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .padding(4.dp)
+            .clickable(onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = "Open ${app.label}"
                 role = Role.Button
@@ -275,7 +318,7 @@ private fun IconBox(bitmap: ImageBitmap?) {
 }
 
 @Composable
-private fun FolderIcon(
+fun FolderIcon(
     folderId: String,
     state: LauncherUiState,
     onClick: () -> Unit,
@@ -285,6 +328,7 @@ private fun FolderIcon(
     Column(
         modifier = modifier
             .padding(4.dp)
+            .clickable(onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = "Open folder ${folder.title}"
                 role = Role.Button
@@ -339,7 +383,7 @@ private fun PageIndicator(pageCount: Int) {
 }
 
 @Composable
-private fun Dock(state: LauncherUiState, viewModel: LauncherViewModel) {
+private fun Dock(state: LauncherUiState, onLaunch: (LauncherApp) -> Unit) {
     val dockItems = state.items.filter { it.isDock }
     Surface(
         modifier = Modifier
@@ -358,7 +402,7 @@ private fun Dock(state: LauncherUiState, viewModel: LauncherViewModel) {
             dockItems.forEach { item ->
                 val app = state.apps.find { it.packageName == item.packageName }
                 if (app != null) {
-                    AppIcon(app = app, onClick = { viewModel.launchApp(app) })
+                    AppIcon(app = app, onClick = { onLaunch(app) })
                 }
             }
         }

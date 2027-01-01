@@ -48,6 +48,9 @@ interface SettingsRepository {
 
     /** Dock label visibility toggle. */
     suspend fun setDockLabelsVisible(visible: Boolean)
+
+    /** Persisted manual weather location (plain trimmed string). */
+    suspend fun setManualWeatherLocation(location: String)
 }
 
 /** Theme modes supported by the Phase 2 theme engine. */
@@ -65,4 +68,5 @@ data class ColorDroidSettings(
     val iconSize: IconSize = IconSize.BALANCED,
     val hapticsEnabled: Boolean = true,
     val dockLabelsVisible: Boolean = false,
+    val manualWeatherLocation: String = "",
 )

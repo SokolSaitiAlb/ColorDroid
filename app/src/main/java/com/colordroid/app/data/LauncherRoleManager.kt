@@ -57,6 +57,9 @@ object LauncherRoleManager {
      * (e.g. deep link to default-app settings).
      */
     fun createRequestIntent(context: Context): Intent? {
+        // Explicit API-29 guard (lint NewApi): isRoleAvailable already checks
+        // SDK_INT >= Q, but lint cannot see through the helper.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
         if (!isRoleAvailable(context)) return null
         val roleManager = context.getSystemService(Context.ROLE_SERVICE) as? RoleManager
             ?: return null
@@ -68,8 +71,7 @@ object LauncherRoleManager {
      * settings screen so the user can choose ColorDroid manually.
      */
     fun createSettingsFallbackIntent(): Intent =
-        Intent(Intent.ACTION_MAIN)
-            .addCategory(android.content.Intent.CATEGORY_HOME)
+        Intent(android.provider.Settings.ACTION_HOME_SETTINGS)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /**

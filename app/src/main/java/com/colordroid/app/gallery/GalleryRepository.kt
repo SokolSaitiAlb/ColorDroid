@@ -58,19 +58,26 @@ class GalleryRepository(private val context: Context) {
     fun groupByAlbum(items: List<MediaItem>): Map<String, List<MediaItem>> =
         items.groupBy { it.bucketDisplayName ?: "Unknown" }
 
+    /**
+     * Projection seam (suite 7, Wave 3b): the exact columns the gallery
+     * requests from MediaStore, so a test can assert the repository
+     * reads only these (no location/exif) columns.
+     */
+    internal fun mediaProjection(): Array<String> = arrayOf(
+        MediaStore.MediaColumns._ID,
+        MediaStore.MediaColumns.DISPLAY_NAME,
+        MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
+        MediaStore.MediaColumns.DATE_ADDED,
+        MediaStore.MediaColumns.SIZE,
+    )
+
     private fun queryMedia(isVideo: Boolean): List<MediaItem> {
         val collection = if (isVideo) {
             MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
         } else {
             MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
         }
-        val projection = arrayOf(
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-            MediaStore.MediaColumns.DATE_ADDED,
-            MediaStore.MediaColumns.SIZE,
-        )
+        val projection = mediaProjection()
         return runCatching {
             context.contentResolver.query(
                 collection,
@@ -104,3 +111,5 @@ class GalleryRepository(private val context: Context) {
         }.getOrDefault(emptyList())
     }
 }
+
+

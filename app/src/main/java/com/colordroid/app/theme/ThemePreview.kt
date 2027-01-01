@@ -24,12 +24,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.uiMode.UI_MODE_NIGHT_YES
 import androidx.compose.ui.unit.dp
 import com.colordroid.designsystem.theme.ColorDroidTheme
 import com.colordroid.designsystem.theme.toMaterial3Scheme

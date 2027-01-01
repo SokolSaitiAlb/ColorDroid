@@ -2,8 +2,10 @@
 <resources>
     <!--
       Placeholder application theme for Phase 1.
-      Worker B owns the ColorDroid design-system theme (colors, typography,
-      shapes) and will replace/extend this in the :designsystem module.
+      The ColorDroid design-system theme (colors, typography, shapes) lives
+      in the :designsystem module; this app-level theme stays a thin
+      launch placeholder until the design-token consolidation (register
+      DS-07) replaces it.
     -->
     <style name="Theme.ColorDroid" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

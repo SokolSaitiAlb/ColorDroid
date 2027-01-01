@@ -58,10 +58,16 @@ import com.colordroid.designsystem.components.ColorDroidText
  *
  * Until an approved provider is integrated, this surface shows an honest
  * "provider not configured" state rather than fabricated conditions.
+ *
+ * APP-07: the manual location persists through the settings repository.
  */
 @Composable
-fun WeatherScreen(onClose: () -> Unit) {
-    var manualLocation by remember { mutableStateOf("") }
+fun WeatherScreen(
+    manualLocation: String,
+    onManualLocationChange: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    var locationText by remember { mutableStateOf(manualLocation) }
 
     Surface(
         modifier = Modifier
@@ -117,8 +123,15 @@ fun WeatherScreen(onClose: () -> Unit) {
             ColorDroidText("Manual location (saved for when a provider is wired)", style = MaterialTheme.typography.titleMedium)
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
-                value = manualLocation,
-                onValueChange = { manualLocation = it },
+                value = locationText,
+                onValueChange = { newValue ->
+                    locationText = newValue
+                    // APP-07: write-through to the persisted setting
+                    // (trimmed there); guard against no-op writes.
+                    if (newValue != manualLocation) {
+                        onManualLocationChange(newValue)
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { ColorDroidText("e.g. Tirana") },
                 singleLine = true,

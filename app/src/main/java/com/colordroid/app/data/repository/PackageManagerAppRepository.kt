@@ -16,8 +16,10 @@
 
 package com.colordroid.app.data.repository
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
@@ -27,6 +29,7 @@ import android.os.Process
 import android.provider.Settings
 import com.colordroid.app.launcher.LauncherApp
 import com.colordroid.app.launcher.asLauncherImageBitmap
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -47,21 +50,26 @@ class PackageManagerAppRepository(
 
     private val packageManager: PackageManager = context.packageManager
 
-    private val packageChangeReceiver = object : android.content.BroadcastReceiver() {
-        override fun onReceive(receiverContext: Context?, intent: Intent?) {
-            trySend(Unit)
-        }
-    }
-
     private val packageChangeFlow = callbackFlow {
+        val packageChangeReceiver = object : BroadcastReceiver() {
+            override fun onReceive(receiverContext: Context?, intent: Intent?) {
+                trySend(Unit)
+            }
+        }
         val filter = IntentFilter()
         filter.addAction(Intent.ACTION_PACKAGE_ADDED)
         filter.addAction(Intent.ACTION_PACKAGE_REMOVED)
         filter.addAction(Intent.ACTION_PACKAGE_CHANGED)
         filter.addAction(Intent.ACTION_PACKAGE_REPLACED)
         filter.addDataScheme("package")
-        context.registerReceiver(packageChangeReceiver, filter)
-        awaitClose { context.unregisterReceiver(packageChangeReceiver) }
+        val appContext = context.applicationContext
+        ContextCompat.registerReceiver(
+            appContext,
+            packageChangeReceiver,
+            filter,
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        awaitClose { appContext.unregisterReceiver(packageChangeReceiver) }
     }
 
     override val packageChanges: Flow<Unit> = packageChangeFlow
@@ -98,10 +106,18 @@ class PackageManagerAppRepository(
                     },
                     packageName = packageName,
                     activityName = info.activityInfo.name ?: "",
-                    icon = info.icon?.let { packageManager.getDrawable(it) }
-                        ?.asLauncherImageBitmap(ICON_DECODE_SIZE),
-                    category = info.activityInfo.applicationInfo?.category?.let { category ->
-                        mapCategory(category)
+                    icon = runCatching {
+                        info.loadIcon(packageManager).asLauncherImageBitmap(ICON_DECODE_SIZE)
+                    }.getOrNull(),
+                    category = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        // ApplicationInfo.category exists only on API 26+;
+                        // below O the field is absent (lint NewApi) and the
+                        // platform reports no category — map to null.
+                        info.activityInfo.applicationInfo?.category?.let { category ->
+                            mapCategory(category)
+                        }
+                    } else {
+                        null
                     },
                     isSystemApp = info.activityInfo.applicationInfo?.flags
                         ?.and(android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0,
@@ -191,20 +207,25 @@ class PackageManagerAppRepository(
     private fun IntentFilter() = android.content.IntentFilter()
 
     private fun mapCategory(category: Int): String? = when (category) {
+        // ApplicationInfo.category is 0 (CATEGORY_UNDEFINED) below API 26,
+        // so a null mapping there is acceptable and expected.
+        // N-2: the mapping set matches what android-37.0's
+        // android.jar exposes. CATEGORY_FINANCE, CATEGORY_HEALTH,
+        // CATEGORY_PERSONALIZATION, CATEGORY_EDUCATION and
+        // CATEGORY_AUDIO_VISUAL do not exist in this compileSdk stub
+        // (javap) so they cannot be referenced without breaking the build.
+        // W3B-N6: CATEGORY_UNDEFINED and CATEGORY_GAME share the value 0 in
+        // the platform, so a GAME branch would bucket every uncategorized
+        // app as a game. Deliberate product decision: value 0 maps to null
+        // (uncategorized); the platform itself cannot distinguish them.
         android.content.pm.ApplicationInfo.CATEGORY_AUDIO -> "AUDIO"
-        android.content.pm.ApplicationInfo.CATEGORY_GAME -> "GAME"
         android.content.pm.ApplicationInfo.CATEGORY_IMAGE -> "IMAGE"
         android.content.pm.ApplicationInfo.CATEGORY_SOCIAL -> "SOCIAL"
         android.content.pm.ApplicationInfo.CATEGORY_VIDEO -> "VIDEO"
         android.content.pm.ApplicationInfo.CATEGORY_PRODUCTIVITY -> "PRODUCTIVITY"
         android.content.pm.ApplicationInfo.CATEGORY_NEWS -> "NEWS"
         android.content.pm.ApplicationInfo.CATEGORY_MAPS -> "MAPS"
-        android.content.pm.ApplicationInfo.CATEGORY_FINANCE -> "FINANCE"
-        android.content.pm.ApplicationInfo.CATEGORY_HEALTH -> "HEALTH"
-        android.content.pm.ApplicationInfo.CATEGORY_PERSONALIZATION -> "PERSONALIZATION"
-        android.content.pm.ApplicationInfo.CATEGORY_EDUCATION -> "EDUCATION"
         android.content.pm.ApplicationInfo.CATEGORY_ACCESSIBILITY -> "ACCESSIBILITY"
-        android.content.pm.ApplicationInfo.CATEGORY_AUDIO_VISUAL -> "MEDIA"
         else -> null
     }
 

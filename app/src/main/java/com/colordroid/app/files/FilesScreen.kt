@@ -20,6 +20,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,6 +50,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import android.content.ActivityNotFoundException
+import android.widget.Toast
 import com.colordroid.designsystem.components.ColorDroidText
 
 /**
@@ -183,8 +186,16 @@ private fun FileRow(
                     // Sub-directory browsing follows in a later iteration;
                     // the consented root listing is the Phase 4 baseline.
                 } else {
+                    // APP-17: a missing viewer app is surfaced honestly; other
+                    // failures stay in a generic catch without pretending
+                    // anything launched.
                     repository.buildOpenIntent(entry)?.let { intent ->
-                        runCatching { context.startActivity(intent) }
+                        try {
+                            context.startActivity(intent)
+                        } catch (e: ActivityNotFoundException) {
+                            Toast.makeText(context, "No app can open this", Toast.LENGTH_SHORT)
+                                .show()
+                        }
                     }
                 }
             }

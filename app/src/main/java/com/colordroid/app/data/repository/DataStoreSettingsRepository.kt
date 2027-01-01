@@ -40,6 +40,14 @@ private val Context.colorDroidSettingsDataStore: DataStore<Preferences> by prefe
 
 class DataStoreSettingsRepository(
     private val context: Context,
+
+    /**
+     * Test seam: the preferences DataStore to back this repository.
+     * Defaults to the application-scoped singleton so production keeps
+     * a single store; tests inject an isolated instance instead of
+     * touching the real preference file.
+     */
+    private val dataStore: DataStore<Preferences> = context.colorDroidSettingsDataStore,
 ) : SettingsRepository {
 
     private object Keys {
@@ -50,10 +58,11 @@ class DataStoreSettingsRepository(
         val IconSize = stringPreferencesKey("icon_size")
         val HapticsEnabled = booleanPreferencesKey("haptics_enabled")
         val DockLabelsVisible = booleanPreferencesKey("dock_labels_visible")
+        val ManualWeatherLocation = stringPreferencesKey("manual_weather_location")
     }
 
     override val settings: Flow<ColorDroidSettings> =
-        context.colorDroidSettingsDataStore.data.map { prefs ->
+        dataStore.data.map { prefs ->
             ColorDroidSettings(
                 themePreset = prefs[Keys.ThemePreset] ?: ColorDroidSettings().themePreset,
                 themeMode = prefs[Keys.ThemeMode]?.let { value ->
@@ -70,37 +79,43 @@ class DataStoreSettingsRepository(
                 hapticsEnabled = prefs[Keys.HapticsEnabled] ?: ColorDroidSettings().hapticsEnabled,
                 dockLabelsVisible = prefs[Keys.DockLabelsVisible]
                     ?: ColorDroidSettings().dockLabelsVisible,
+                manualWeatherLocation = prefs[Keys.ManualWeatherLocation]
+                    ?.trim()
+                    .orEmpty(),
             )
         }
 
-    override suspend fun setThemePreset(presetId: String) = context.colorDroidSettingsDataStore.edit {
-        it[Keys.ThemePreset] = presetId
+    override suspend fun setThemePreset(presetId: String) {
+        dataStore.edit { it[Keys.ThemePreset] = presetId }
     }
 
-    override suspend fun setThemeMode(mode: ThemeMode) = context.colorDroidSettingsDataStore.edit {
-        it[Keys.ThemeMode] = mode.name
+    override suspend fun setThemeMode(mode: ThemeMode) {
+        dataStore.edit { it[Keys.ThemeMode] = mode.name }
     }
 
-    override suspend fun setWallpaperAwareColors(enabled: Boolean) =
-        context.colorDroidSettingsDataStore.edit {
-            it[Keys.WallpaperAwareColors] = enabled
+    override suspend fun setWallpaperAwareColors(enabled: Boolean) {
+        dataStore.edit { it[Keys.WallpaperAwareColors] = enabled }
+    }
+
+    override suspend fun setGridColumns(columns: Int) {
+        dataStore.edit { it[Keys.GridColumns] = columns.coerceIn(4, 5) }
+    }
+
+    override suspend fun setIconSize(size: IconSize) {
+        dataStore.edit { it[Keys.IconSize] = size.name }
+    }
+
+    override suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.HapticsEnabled] = enabled }
+    }
+
+    override suspend fun setDockLabelsVisible(visible: Boolean) {
+        dataStore.edit { it[Keys.DockLabelsVisible] = visible }
+    }
+
+    override suspend fun setManualWeatherLocation(location: String) {
+        dataStore.edit {
+            it[Keys.ManualWeatherLocation] = location.trim()
         }
-
-    override suspend fun setGridColumns(columns: Int) = context.colorDroidSettingsDataStore.edit {
-        it[Keys.GridColumns] = columns.coerceIn(4, 5)
     }
-
-    override suspend fun setIconSize(size: IconSize) = context.colorDroidSettingsDataStore.edit {
-        it[Keys.IconSize] = size.name
-    }
-
-    override suspend fun setHapticsEnabled(enabled: Boolean) =
-        context.colorDroidSettingsDataStore.edit {
-            it[Keys.HapticsEnabled] = enabled
-        }
-
-    override suspend fun setDockLabelsVisible(visible: Boolean) =
-        context.colorDroidSettingsDataStore.edit {
-            it[Keys.DockLabelsVisible] = visible
-        }
 }

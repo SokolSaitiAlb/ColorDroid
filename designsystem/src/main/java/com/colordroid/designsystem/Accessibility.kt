@@ -16,16 +16,19 @@
 
 package com.colordroid.designsystem
 
+import android.database.ContentObserver
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadonlyComposable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.colordroid.designsystem.tokens.ColorDroidTokens
@@ -95,18 +98,50 @@ object ColorDroidAccessibility {
   // ------------------------------------------------------------------------
 
   /**
-   * True when the user has disabled animation scale (system "remove
-   * animations" / reduced motion). Reads
-   * [Settings.Global#ANIMATOR_DURATION_SCALE]; a value of 0 means the user
+   * True when the user has requested reduced motion (system "remove
+   * animations" / disabled animation scales, DS-09).
+   *
+   * Reads all three animation scales from [Settings.Global]:
+   * [Settings.Global#ANIMATOR_DURATION_SCALE],
+   * [Settings.Global#WINDOW_ANIMATION_SCALE] and
+   * [Settings.Global#TRANSITION_ANIMATION_SCALE]. The result is backed by
+   * Compose [androidx.compose.runtime.State] and recomposes live when any
+   * of the settings changes (a [ContentObserver] is registered for the
+   * lifetime of the composition). A value of 0 on any scale means the user
    * has requested reduced motion.
    */
   @Composable
   fun shouldReduceMotion(): Boolean {
     val context = LocalContext.current
-    val scale =
-      Settings.Global.getFloat(context.contentResolver, Settings.Global.AnimatorDurationScale, 1f)
-    return scale == 0f
+    val resolver = context.contentResolver
+    val reduced = remember(resolver) { mutableStateOf(readAnimationScales(resolver)) }
+    DisposableEffect(resolver) {
+      val observer =
+        object : ContentObserver(Handler(Looper.getMainLooper())) {
+          override fun onChange(selfChange: Boolean, uri: Uri?) {
+            reduced.value = readAnimationScales(resolver)
+          }
+        }
+      val uris = listOf(
+        Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
+        Settings.Global.getUriFor(Settings.Global.WINDOW_ANIMATION_SCALE),
+        Settings.Global.getUriFor(Settings.Global.TRANSITION_ANIMATION_SCALE),
+      )
+      uris.forEach { resolver.registerContentObserver(it, false, observer) }
+      reduced.value = readAnimationScales(resolver)
+      onDispose { resolver.unregisterContentObserver(observer) }
+    }
+    return reduced.value
   }
+
+  /**
+   * Reduced motion is requested when any of the three system animation
+   * scales is 0 (fully disabled).
+   */
+  private fun readAnimationScales(resolver: android.content.ContentResolver): Boolean =
+    Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f ||
+      Settings.Global.getFloat(resolver, Settings.Global.WINDOW_ANIMATION_SCALE, 1f) == 0f ||
+      Settings.Global.getFloat(resolver, Settings.Global.TRANSITION_ANIMATION_SCALE, 1f) == 0f
 
   /**
    * Returns [normalMs] unless reduced motion is requested, in which case
@@ -130,9 +165,10 @@ object ColorDroidAccessibility {
   /**
    * Guideline: all text sizes must be expressed in [sp] (never hard-coded
    * pixels) and typography tokens must come from
-   * [ColorDroidTokens.ColorDroidTypography], so text scales with the user's
-   * system font-size setting ([LocalFontScale.current]). Layouts must
-   * remain usable when font size is increased.
+   * [ColorDroidTokens.ColorDroidTypography], so text scales with the
+   * user's system font-size setting
+   * (`androidx.compose.ui.platform.LocalDensity.current.fontScale`).
+   * Layouts must remain usable when font size is increased.
    */
 
   // ------------------------------------------------------------------------
@@ -153,24 +189,11 @@ object ColorDroidAccessibility {
    * Use [stateDescription] to communicate dynamic state such as
    * "Selected", "On", "Off", "Expanded" or "Collapsed".
    */
-
-  /**
-   * Enforces the [ColorDroidTokens.MinimumTouchTargetDp] (48 dp) minimum
-   * touch target on the element this modifier decorates.
-   */
-fun Modifier.minimumTouchTarget(minSize: Dp = ColorDroidTokens.MinimumTouchTargetDp): Modifier =
-  this.sizeIn(minWidth = minSize, minHeight = minSize)
+}
 
 /**
- * Adds accessibility semantics for a button-like element: content
- * description, optional state description and role.
+ * Enforces the [ColorDroidTokens.MinimumTouchTargetDp] (48 dp) minimum
+ * touch target on the element this modifier decorates.
  */
-fun Modifier.colorDroidButtonSemantics(
-  label: String,
-  stateDescription: String? = null,
-  role: Role = Role.Button,
-): Modifier = this.semantics {
-  contentDescription = label
-  stateDescription = stateDescription
-  role = role
-}
+fun Modifier.minimumTouchTarget(minSize: Dp = ColorDroidTokens.MinimumTouchTargetDp): Modifier =
+  this.sizeIn(minWidth = minSize, minHeight = minSize)

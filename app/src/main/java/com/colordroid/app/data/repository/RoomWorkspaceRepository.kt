@@ -17,7 +17,6 @@
 package com.colordroid.app.data.repository
 
 import com.colordroid.app.data.LauncherDatabase
-import com.colordroid.app.data.METADATA_BOOTSTRAP_COMPLETE
 import com.colordroid.app.data.dao.WorkspaceDao
 import com.colordroid.app.data.entity.FolderItemEntity
 import com.colordroid.app.data.entity.WorkspaceFolderEntity
@@ -72,18 +71,30 @@ class RoomWorkspaceRepository(
 
     // ---- Bootstrap ---------------------------------------------------------
 
-    override suspend fun initializeWorkspaceIfNeeded(apps: List<LauncherApp>) =
+    override suspend fun initializeWorkspaceIfNeeded(apps: List<LauncherApp>, gridColumns: Int) =
         bootstrapMutex.withLock {
-            if (dao.getMetadata(METADATA_BOOTSTRAP_COMPLETE) != null) {
+            if (dao.getMetadata(LauncherDatabase.METADATA_BOOTSTRAP_COMPLETE) != null) {
                 return@withLock // already bootstrapped: preserve user layout
             }
-            val pages = listOf(
-                WorkspacePageEntity(id = "page-0", pageIndex = 0),
-                WorkspacePageEntity(id = "page-1", pageIndex = 1),
-            )
+            // ARCH-15: an empty app snapshot must never commit an empty
+            // workspace. Leave the database and the marker untouched so
+            // bootstrap is retried on the next launch.
+            if (apps.isEmpty()) {
+                return@withLock
+            }
+            val columns = if (gridColumns == 5) 5 else 4
+            // Dock gets the first apps; the grid starts after them, so an
+            // app never appears in both the dock and the grid.
+            val dockApps = apps.take(DOCK_SEED_COUNT)
+            val gridApps = apps.drop(DOCK_SEED_COUNT)
+            val appsPerPage = columns * ROWS_PER_PAGE
+            val gridPageCount = (gridApps.size + appsPerPage - 1) / appsPerPage
+            val pages = (0 until maxOf(2, gridPageCount)).map { index ->
+                WorkspacePageEntity(id = "page-$index", pageIndex = index)
+            }
             val items = buildList {
                 // Seed a small dock on page 0 from the first apps.
-                apps.take(DOCK_SEED_COUNT).forEachIndexed { index, app ->
+                dockApps.forEachIndexed { index, app ->
                     add(
                         WorkspaceItemEntity(
                             id = "dock-${app.packageName}",
@@ -100,17 +111,20 @@ class RoomWorkspaceRepository(
                         ),
                     )
                 }
-                // Seed remaining apps on page 0 / page 1.
-                val gridApps = apps.drop(DOCK_SEED_COUNT)
+                // Seed the remaining apps across the grid pages, packed
+                // row-major with the configured column count so layouts
+                // larger than two screens keep spilling onto new pages
+                // instead of stacking past the visible grid (ARCH-15).
                 gridApps.forEachIndexed { index, app ->
-                    val pageId = if (index < APPS_PER_PAGE) "page-0" else "page-1"
+                    val page = index / appsPerPage
+                    val withinPage = index % appsPerPage
                     add(
                         WorkspaceItemEntity(
                             id = "home-${app.packageName}",
                             itemType = EntityItemType.APP,
-                            pageId = pageId,
-                            cellX = (index % 4),
-                            cellY = (index / 4),
+                            pageId = "page-$page",
+                            cellX = withinPage % columns,
+                            cellY = withinPage / columns,
                             spanX = 1,
                             spanY = 1,
                             position = index,
@@ -129,7 +143,7 @@ class RoomWorkspaceRepository(
             )
             dao.insertMetadata(
                 com.colordroid.app.data.entity.WorkspaceMetadataEntity(
-                    key = METADATA_BOOTSTRAP_COMPLETE,
+                    key = LauncherDatabase.METADATA_BOOTSTRAP_COMPLETE,
                     value = "1",
                 ),
             )
@@ -185,6 +199,9 @@ class RoomWorkspaceRepository(
     }
 
     override suspend fun addAppToFolder(app: LauncherApp, folderId: String) {
+        // Unknown folder id is a no-op: inserting a folder item would
+        // violate the folderId FK instead of failing softly.
+        if (dao.getFolder(folderId) == null) return
         val items = dao.getFolderItems(folderId)
         dao.insertFolderItems(
             listOf(
@@ -228,6 +245,12 @@ class RoomWorkspaceRepository(
 
     companion object {
         private const val DOCK_SEED_COUNT = 4
-        private const val APPS_PER_PAGE = 8
+
+        /**
+         * Visible grid rows per page assumed by the seed layout. Excess
+         * apps spill onto additional `page-N` rows instead of stacking
+         * past the screen (ARCH-15).
+         */
+        private const val ROWS_PER_PAGE = 6
     }
 }

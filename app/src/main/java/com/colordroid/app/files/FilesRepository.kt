@@ -17,6 +17,7 @@
 package com.colordroid.app.files
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.StatFs
 import android.provider.DocumentsContract
@@ -53,7 +54,10 @@ class FilesRepository(private val context: Context) {
     fun listChildren(treeUri: Uri): List<FileEntry> = runCatching {
         val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
             treeUri,
-            DocumentsContract.getDocumentId(treeUri),
+            // Tree URIs (ACTION_OPEN_DOCUMENT_TREE results) carry a "tree"
+            // path segment; getDocumentId would throw for them and the
+            // listing would always be empty (found by suite 8).
+            DocumentsContract.getTreeDocumentId(treeUri),
         )
         val projection = arrayOf(
             DocumentsContract.Document.COLUMN_DOCUMENT_ID,
@@ -118,7 +122,4 @@ class FilesRepository(private val context: Context) {
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
             "Share ${entry.name}",
         )
-
-    private val Intent: android.content.Intent
-        get() = android.content.Intent()
 }

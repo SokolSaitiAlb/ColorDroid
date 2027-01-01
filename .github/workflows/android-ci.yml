@@ -1,0 +1,197 @@
+# ColorDroid Android CI (Phase 0.5 — CI/CD and quality gates).
+#
+# Real checks only: every task name referenced below exists in the current
+# build files (see verification notes at the bottom of this file). No green
+# placeholders — per .github/workflows/README.md.
+#
+# ---------------------------------------------------------------------------
+# Decision log (kept in-file per Phase 0.5 task 4)
+#
+# (a) JDK 17, not the local JBR 25:
+#     Gradle 9.3.1 / AGP 9.1.1 / Kotlin 2.2.10 are all JDK-17-compatible;
+#     the local JetBrains Runtime 25 is a workstation constraint (it is what
+#     Android Studio bundles on the dev machine), not a project constraint.
+#     A pinned Temurin 17 keeps CI reproducible and independent of whatever
+#     JVM happens to be installed on a laptop. JAVA_HOME is set explicitly
+#     through actions/setup-java so ./gradlew cannot pick up another JVM.
+#
+# (b) Lint is a gate that may surface P3 findings:
+#     `:app:lintDebug` fails the CI job only on lint *errors* (AGP's default
+#     abort-on-error behavior); lint *warnings* are reported through the
+#     uploaded lint reports and must NOT block the pipeline. The gate exists
+#     because lint has never been executed locally (Phase 0.2 record: NOT
+#     RUN) — the first CI run is expected to surface findings, some of which
+#     may map to open register P3s. Do not "fix" lint by lowering severities
+#     in build files without a register entry.
+#
+# (c) dependency-review advisory coverage limitation:
+#     actions/dependency-review checks the PR dependency diff against GitHub
+#     advisory data only. No CVE database was queried during the Phase 0
+#     audit, so this job is a PR-time gate with known coverage gaps, not a
+#     full vulnerability scan. The durable mechanisms are (1) this gate on
+#     every PR and (2) a scheduled/periodic OWASP dependency-check or
+#     equivalent full scan (register DEP-01 follow-up; not wired in Phase
+#     0.5 because no such tool is configured in the build yet).
+# ---------------------------------------------------------------------------
+
+name: android-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Cancel superseded runs on the same ref (new push replaces the queued run).
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: the pipeline reads the repository and uploads artifacts.
+# No security-events write (no SARIF/CodeQL upload is wired in Phase 0.5);
+# add it only together with a SARIF-consuming step.
+permissions:
+  contents: read
+
+jobs:
+  build-test-lint-sbom:
+    name: build · unit tests · lint · SBOM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # DEP-06 (register): the wrapper jar in-tree must be validated before
+      # it is ever committed. This MUST remain the FIRST executable step.
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      # Decision (a): Temurin 17; JAVA_HOME pinned via setup-java.
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Deterministic SDK: cmdline-tools + exactly the components the build
+      # declares (compileSdk 37 → platforms;android-37, build-tools 36.0.0).
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform 37 and build-tools 36.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Record debug APK SHA-256
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          sha256sum "$APK" | tee app/build/outputs/apk/debug/app-debug.apk.sha256
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/app-debug.apk.sha256
+          if-no-files-found: error
+
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      # Reports are uploaded even when the test task fails, so the failing
+      # run is diagnosable without a local re-run.
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            app/build/reports/tests/**
+            app/build/test-results/**
+          if-no-files-found: warn
+
+      # Decision (b): errors fail the job; warnings are reported only.
+      - name: Lint debug variant
+        run: ./gradlew :app:lintDebug --stacktrace
+
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+          if-no-files-found: warn
+
+      # Dependency inventory (register DEP-01). org.cyclonedx.bom 3.6.1 is
+      # registered in the root build (apply false, literal version,
+      # Auditor C metadata-verified) and applied to BOTH modules, so
+      # `:app:cyclonedxBom` and `:designsystem:cyclonedxBom` both exist
+      # (app/build.gradle.kts line 23; designsystem/build.gradle.kts
+      # line 27). The APPLICATION graph (:app) is the authoritative SBOM:
+      # it was verified locally by running `:app:cyclonedxBom`, producing a
+      # 416-component docs/security/SBOM.json with SHA-256
+      # 7F60F1930A26CD200DE5260CFA757E70CAACD7F7AFD96FA4C418BA8FA85DC2C3.
+      # The :app output must keep staging as docs/security/SBOM.json so CI
+      # artifacts preserve that authoritative application graph's role;
+      # the library-only :designsystem graph goes to a distinct path.
+      - name: Generate CycloneDX SBOMs (application + designsystem)
+        run: ./gradlew :app:cyclonedxBom :designsystem:cyclonedxBom --stacktrace
+
+      # Convention (docs/security/README.md): docs/security/SBOM.json is
+      # reserved for the authoritative application graph and is never
+      # committed by CI (staged for the artifact only). The :designsystem
+      # report is staged separately as SBOM-designsystem.json — both paths
+      # are distinct, so one report can never overwrite the other. The
+      # sha256 files record the digests of the files actually uploaded by
+      # this run.
+      - name: Stage SBOMs (app → SBOM.json, designsystem → SBOM-designsystem.json)
+        run: |
+          mkdir -p docs/security
+          APP_BOM=$(find app/build -type f -name 'bom.json' -path '*cyclonedx*' | head -n 1)
+          test -n "$APP_BOM"
+          cp "$APP_BOM" docs/security/SBOM.json
+          DESIGN_BOM=$(find designsystem/build -type f -name 'bom.json' -path '*cyclonedx*' | head -n 1)
+          test -n "$DESIGN_BOM"
+          cp "$DESIGN_BOM" docs/security/SBOM-designsystem.json
+          sha256sum docs/security/SBOM.json docs/security/SBOM-designsystem.json > docs/security/SBOM.sha256
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx-json
+          path: |
+            docs/security/SBOM.json
+            docs/security/SBOM-designsystem.json
+            docs/security/SBOM.sha256
+          if-no-files-found: error
+
+      # Decision (c): GitHub-advisory diff gate for PRs only; does not fail
+      # for a missing advisory record — full scans are the durable mechanism.
+      - name: Dependency review (PR diff vs GitHub advisories)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review@v4
+        with:
+          fail-on-severity: high
+
+  # Verification notes for task names (Phase 0.5 task 3):
+  # - :app:assembleDebug / :app:testDebugUnitTest / :app:lintDebug are the
+  #   standard AGP 9.1.1 variant tasks for the com.android.application
+  #   plugin applied in app/build.gradle.kts (verify again at the first CI
+  #   run; AGP task names are not enumerated in build files).
+  # - :designsystem:cyclonedxBom is created by org.cyclonedx.bom 3.6.1,
+  #   applied in designsystem/build.gradle.kts.
+  # - :app:cyclonedxBom is created by the same plugin version, applied in
+  #   app/build.gradle.kts. It is the authoritative application SBOM and is
+  #   staged as docs/security/SBOM.json; the designsystem report goes to
+  #   docs/security/SBOM-designsystem.json.

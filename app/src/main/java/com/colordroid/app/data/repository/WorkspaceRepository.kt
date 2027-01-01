@@ -42,8 +42,14 @@ interface WorkspaceRepository {
      * Runs the idempotent first-run bootstrap inside a Room transaction:
      * creates structural pages, seeds the dock and default apps only on a
      * fresh database, and preserves existing user layouts otherwise.
+     *
+     * ARCH-15: a call with an empty [apps] snapshot leaves the database
+     * untouched (no bootstrap marker), so the next launch retries instead
+     * of permanently committing an empty workspace. [gridColumns] is the
+     * user-configured launcher column count when available; callers
+     * without settings access pass the 4-column default.
      */
-    suspend fun initializeWorkspaceIfNeeded(apps: List<LauncherApp>)
+    suspend fun initializeWorkspaceIfNeeded(apps: List<LauncherApp>, gridColumns: Int = 4)
 
     /** Moves an item to new coordinates on the same page. */
     suspend fun moveItem(itemId: String, cellX: Int, cellY: Int)

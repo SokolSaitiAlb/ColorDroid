@@ -1,115 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ColorDroid design tokens — color resources (DS-01).
+
+  Every value below byte-equals the canonical Compose token hex in
+  com.colordroid.designsystem.tokens.ColorDroidTokens (the single source
+  of truth). This file exists only for manifest/windowBackground needs;
+  Compose code must NOT read these resources — read ColorDroidTokens
+  instead.
+
+  Original ColorDroid identity. These values are not derived from OPPO
+  ColorOS and no OPPO assets, branding or source code were used.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <resources>
-  <!--
-    ColorDroid design tokens — color resources.
 
-    Original ColorDroid identity. These values are not derived from OPPO
-    ColorOS and no OPPO assets, branding or source code were used.
+  <!-- Brand (canonical ColorDroidTokens.Color.Primary) -->
+  <color name="color_droid_brand">#2E6FAE</color>
 
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-        http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
-  -->
-
-  <!-- Brand -->
-  <color name="color_droid_brand">#186BE8</color>
-
-  <!-- Light theme -->
-  <color name="color_droid_light_primary">#186BE8</color>
+  <!-- Light theme (ColorDroidTokens.Light / ColorDroidTokens.Color) -->
+  <color name="color_droid_light_primary">#2E6FAE</color>
   <color name="color_droid_light_on_primary">#FFFFFF</color>
-  <color name="color_droid_light_primary_container">#DCE6FF</color>
-  <color name="color_droid_light_on_primary_container">#00338C</color>
+  <color name="color_droid_light_primary_container">#D7EEFD</color>
+  <color name="color_droid_light_on_primary_container">#0B3A6E</color>
 
-  <color name="color_droid_light_secondary">#7A4FD0</color>
+  <color name="color_droid_light_secondary">#7A5C9E</color>
   <color name="color_droid_light_on_secondary">#FFFFFF</color>
-  <color name="color_droid_light_secondary_container">#E9DFFF</color>
-  <color name="color_droid_light_on_secondary_container">#4A1F9E</color>
+  <color name="color_droid_light_secondary_container">#EFE8FA</color>
+  <color name="color_droid_light_on_secondary_container">#3A2B5F</color>
 
-  <color name="color_droid_light_tertiary">#007F8B</color>
+  <color name="color_droid_light_tertiary">#17736A</color>
   <color name="color_droid_light_on_tertiary">#FFFFFF</color>
-  <color name="color_droid_light_tertiary_container">#C7F3F7</color>
-  <color name="color_droid_light_on_tertiary_container">#005C63</color>
+  <color name="color_droid_light_tertiary_container">#D4F4EE</color>
+  <color name="color_droid_light_on_tertiary_container">#0B5248</color>
 
-  <color name="color_droid_light_error">#C93A36</color>
+  <color name="color_droid_light_error">#C43E2E</color>
   <color name="color_droid_light_on_error">#FFFFFF</color>
-  <color name="color_droid_light_error_container">#FADCDC</color>
-  <color name="color_droid_light_on_error_container">#7E1A16</color>
+  <color name="color_droid_light_error_container">#F9E5E1</color>
+  <color name="color_droid_light_on_error_container">#7A1A10</color>
 
-  <color name="color_droid_light_background">#FBFCFE</color>
-  <color name="color_droid_light_on_background">#1A1C27</color>
+  <color name="color_droid_light_background">#FFFFFF</color>
+  <color name="color_droid_light_on_background">#1C1C1E</color>
 
-  <color name="color_droid_light_surface">#FBFCFE</color>
-  <color name="color_droid_light_on_surface">#1A1C27</color>
-  <color name="color_droid_light_surface_variant">#E5E8F0</color>
-  <color name="color_droid_light_on_surface_variant">#444754</color>
+  <color name="color_droid_light_surface">#FFFFFF</color>
+  <color name="color_droid_light_on_surface">#1C1C1E</color>
+  <color name="color_droid_light_surface_variant">#F6F7F9</color>
+  <color name="color_droid_light_on_surface_variant">#4A4A52</color>
 
-  <color name="color_droid_light_surface_dim">#E7E9F1</color>
+  <color name="color_droid_light_surface_dim">#DCE3EB</color>
   <color name="color_droid_light_surface_bright">#FFFFFF</color>
 
   <color name="color_droid_light_surface_container_lowest">#FFFFFF</color>
-  <color name="color_droid_light_surface_container_low">#F4F5F9</color>
-  <color name="color_droid_light_surface_container">#EEF0F5</color>
-  <color name="color_droid_light_surface_container_high">#E8EAF0</color>
-  <color name="color_droid_light_surface_container_highest">#E2E4EA</color>
+  <color name="color_droid_light_surface_container_low">#F4F7FA</color>
+  <color name="color_droid_light_surface_container">#EEF3F7</color>
+  <color name="color_droid_light_surface_container_high">#E8EEF4</color>
+  <color name="color_droid_light_surface_container_highest">#E2E9F0</color>
 
-  <color name="color_droid_light_outline">#7A7E8A</color>
-  <color name="color_droid_light_outline_variant">#C4C7D1</color>
-  <color name="color_droid_light_scrim">#66000000</color>
+  <color name="color_droid_light_outline">#7C7C86</color>
+  <color name="color_droid_light_outline_variant">#E5E5EA</color>
+  <color name="color_droid_light_scrim">#000000</color>
 
-  <color name="color_droid_light_inverse_surface">#1A1C27</color>
-  <color name="color_droid_light_inverse_on_surface">#F2F3F7</color>
-  <color name="color_droid_light_inverse_primary">#8CB4FF</color>
+  <color name="color_droid_light_inverse_surface">#1C1C1E</color>
+  <color name="color_droid_light_inverse_on_surface">#F6F7F9</color>
+  <color name="color_droid_light_inverse_primary">#8BB9DA</color>
 
-  <!-- Dark theme -->
-  <color name="color_droid_dark_primary">#8CB4FF</color>
-  <color name="color_droid_dark_on_primary">#00214E</color>
-  <color name="color_droid_dark_primary_container">#2A4D8F</color>
-  <color name="color_droid_dark_on_primary_container">#DCE6FF</color>
+  <!-- Dark theme (ColorDroidTokens.Dark) -->
+  <color name="color_droid_dark_primary">#8BB9DA</color>
+  <color name="color_droid_dark_on_primary">#103A5B</color>
+  <color name="color_droid_dark_primary_container">#1F4A73</color>
+  <color name="color_droid_dark_on_primary_container">#CCE3F5</color>
 
-  <color name="color_droid_dark_secondary">#C7AFFF</color>
-  <color name="color_droid_dark_on_secondary">#3A0E8E</color>
-  <color name="color_droid_dark_secondary_container">#4A309E</color>
-  <color name="color_droid_dark_on_secondary_container">#E9DFFF</color>
+  <color name="color_droid_dark_secondary">#B9A8DA</color>
+  <color name="color_droid_dark_on_secondary">#2E224A</color>
+  <color name="color_droid_dark_secondary_container">#4A3A6E</color>
+  <color name="color_droid_dark_on_secondary_container">#E6DCF6</color>
 
-  <color name="color_droid_dark_tertiary">#6FD3DC</color>
-  <color name="color_droid_dark_on_tertiary">#003C42</color>
-  <color name="color_droid_dark_tertiary_container">#006A73</color>
-  <color name="color_droid_dark_on_tertiary_container">#C7F3F7</color>
+  <color name="color_droid_dark_tertiary">#6FC7B8</color>
+  <color name="color_droid_dark_on_tertiary">#0E3A32</color>
+  <color name="color_droid_dark_tertiary_container">#1D5A4E</color>
+  <color name="color_droid_dark_on_tertiary_container">#C6EDE4</color>
 
-  <color name="color_droid_dark_error">#FFFF8A83</color>
-  <color name="color_droid_dark_on_error">#370000</color>
-  <color name="color_droid_dark_error_container">#4D1A18</color>
-  <color name="color_droid_dark_on_error_container">#FFFFD9D7</color>
+  <color name="color_droid_dark_error">#F08578</color>
+  <color name="color_droid_dark_on_error">#3A0E08</color>
+  <color name="color_droid_dark_error_container">#5A1A12</color>
+  <color name="color_droid_dark_on_error_container">#F9E5E1</color>
 
-  <color name="color_droid_dark_background">#0B0C12</color>
-  <color name="color_droid_dark_on_background">#E7E9F0</color>
+  <color name="color_droid_dark_background">#0F0F11</color>
+  <color name="color_droid_dark_on_background">#E8E8EA</color>
 
-  <color name="color_droid_dark_surface">#0B0C12</color>
-  <color name="color_droid_dark_on_surface">#E7E9F0</color>
-  <color name="color_droid_dark_surface_variant">#1C1E29</color>
-  <color name="color_droid_dark_on_surface_variant">#B9BCC9</color>
+  <color name="color_droid_dark_surface">#121214</color>
+  <color name="color_droid_dark_on_surface">#E8E8EA</color>
+  <color name="color_droid_dark_surface_variant">#1E1E22</color>
+  <color name="color_droid_dark_on_surface_variant">#C4C4CE</color>
 
-  <color name="color_droid_dark_surface_dim">#090A0F</color>
-  <color name="color_droid_dark_surface_bright">#1A1C27</color>
+  <color name="color_droid_dark_surface_dim">#0C0D10</color>
+  <color name="color_droid_dark_surface_bright">#3A3F48</color>
 
-  <color name="color_droid_dark_surface_container_lowest">#0B0C12</color>
-  <color name="color_droid_dark_surface_container_low">#14151D</color>
-  <color name="color_droid_dark_surface_container">#1C1E29</color>
-  <color name="color_droid_dark_surface_container_high">#242632</color>
-  <color name="color_droid_dark_surface_container_highest">#2C2E3B</color>
+  <color name="color_droid_dark_surface_container_lowest">#0C0D10</color>
+  <color name="color_droid_dark_surface_container_low">#16181D</color>
+  <color name="color_droid_dark_surface_container">#1C1F25</color>
+  <color name="color_droid_dark_surface_container_high">#262A31</color>
+  <color name="color_droid_dark_surface_container_highest">#31363E</color>
 
-  <color name="color_droid_dark_outline">#757A85</color>
-  <color name="color_droid_dark_outline_variant">#393C47</color>
-  <color name="color_droid_dark_scrim">#80000000</color>
+  <color name="color_droid_dark_outline">#8A8A94</color>
+  <color name="color_droid_dark_outline_variant">#2A2A2F</color>
+  <color name="color_droid_dark_scrim">#000000</color>
 
-  <color name="color_droid_dark_inverse_surface">#E7E9F0</color>
-  <color name="color_droid_dark_inverse_on_surface">#0B0C12</color>
-  <color name="color_droid_dark_inverse_primary">#1460C8</color>
+  <color name="color_droid_dark_inverse_surface">#F6F7F9</color>
+  <color name="color_droid_dark_inverse_on_surface">#1C1C1E</color>
+  <color name="color_droid_dark_inverse_primary">#2E6FAE</color>
 </resources>

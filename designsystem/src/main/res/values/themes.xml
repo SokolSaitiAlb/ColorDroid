@@ -3,8 +3,11 @@
   <!--
     ColorDroid design tokens — theme resources.
 
-    Two themes: Theme.ColorDroid.Light and Theme.ColorDroid.Dark, resolving
-    the color roles from values/colors.xml.
+    Two themes: Theme.ColorDroid.Light and Theme.ColorDroid.Dark. Only
+    android:-namespace attributes are set: the module depends on the
+    framework theme alone (no AppCompat / Material-XML dependency), so
+    unqualified design-token attrs would not resolve at resource-link time.
+    Color roles are applied at runtime by the Compose theme engine.
 
     Original ColorDroid identity. These values are not derived from OPPO
     ColorOS and no OPPO assets, branding or source code were used.
@@ -23,81 +26,11 @@
 
   <!-- Light theme -->
   <style name="Theme.ColorDroid.Light" parent="android:Theme.Material.Light.NoActionBar">
-    <item name="colorPrimary">@color/color_droid_light_primary</item>
-    <item name="colorOnPrimary">@color/color_droid_light_on_primary</item>
-    <item name="colorPrimaryContainer">@color/color_droid_light_primary_container</item>
-    <item name="colorOnPrimaryContainer">@color/color_droid_light_on_primary_container</item>
-
-    <item name="colorSecondary">@color/color_droid_light_secondary</item>
-    <item name="colorOnSecondary">@color/color_droid_light_on_secondary</item>
-    <item name="colorSecondaryContainer">@color/color_droid_light_secondary_container</item>
-    <item name="colorOnSecondaryContainer">@color/color_droid_light_on_secondary_container</item>
-
-    <item name="colorTertiary">@color/color_droid_light_tertiary</item>
-    <item name="colorOnTertiary">@color/color_droid_light_on_tertiary</item>
-    <item name="colorTertiaryContainer">@color/color_droid_light_tertiary_container</item>
-    <item name="colorOnTertiaryContainer">@color/color_droid_light_on_tertiary_container</item>
-
-    <item name="colorError">@color/color_droid_light_error</item>
-    <item name="colorOnError">@color/color_droid_light_on_error</item>
-    <item name="colorErrorContainer">@color/color_droid_light_error_container</item>
-    <item name="colorOnErrorContainer">@color/color_droid_light_on_error_container</item>
-
-    <item name="android:colorBackground">@color/color_droid_light_background</item>
-    <item name="colorOnBackground">@color/color_droid_light_on_background</item>
-
-    <item name="android:colorBackgroundFallback">@color/color_droid_light_background</item>
-    <item name="colorSurface">@color/color_droid_light_surface</item>
-    <item name="colorOnSurface">@color/color_droid_light_on_surface</item>
-    <item name="colorSurfaceVariant">@color/color_droid_light_surface_variant</item>
-    <item name="colorOnSurfaceVariant">@color/color_droid_light_on_surface_variant</item>
-
-    <item name="colorOutline">@color/color_droid_light_outline</item>
-    <item name="colorOutlineVariant">@color/color_droid_light_outline_variant</item>
-    <item name="colorScrim">@color/color_droid_light_scrim</item>
-
-    <item name="colorInverseSurface">@color/color_droid_light_inverse_surface</item>
-    <item name="colorInverseOnSurface">@color/color_droid_light_inverse_on_surface</item>
-    <item name="colorInversePrimary">@color/color_droid_light_inverse_primary</item>
+    <item name="android:colorBackground">#FFFFFFFF</item>
   </style>
 
   <!-- Dark theme -->
   <style name="Theme.ColorDroid.Dark" parent="android:Theme.Material.NoActionBar">
-    <item name="colorPrimary">@color/color_droid_dark_primary</item>
-    <item name="colorOnPrimary">@color/color_droid_dark_on_primary</item>
-    <item name="colorPrimaryContainer">@color/color_droid_dark_primary_container</item>
-    <item name="colorOnPrimaryContainer">@color/color_droid_dark_on_primary_container</item>
-
-    <item name="colorSecondary">@color/color_droid_dark_secondary</item>
-    <item name="colorOnSecondary">@color/color_droid_dark_on_secondary</item>
-    <item name="colorSecondaryContainer">@color/color_droid_dark_secondary_container</item>
-    <item name="colorOnSecondaryContainer">@color/color_droid_dark_on_secondary_container</item>
-
-    <item name="colorTertiary">@color/color_droid_dark_tertiary</item>
-    <item name="colorOnTertiary">@color/color_droid_dark_on_tertiary</item>
-    <item name="colorTertiaryContainer">@color/color_droid_dark_tertiary_container</item>
-    <item name="colorOnTertiaryContainer">@color/color_droid_dark_on_tertiary_container</item>
-
-    <item name="colorError">@color/color_droid_dark_error</item>
-    <item name="colorOnError">@color/color_droid_dark_on_error</item>
-    <item name="colorErrorContainer">@color/color_droid_dark_error_container</item>
-    <item name="colorOnErrorContainer">@color/color_droid_dark_on_error_container</item>
-
-    <item name="android:colorBackground">@color/color_droid_dark_background</item>
-    <item name="colorOnBackground">@color/color_droid_dark_on_background</item>
-
-    <item name="android:colorBackgroundFallback">@color/color_droid_dark_background</item>
-    <item name="colorSurface">@color/color_droid_dark_surface</item>
-    <item name="colorOnSurface">@color/color_droid_dark_on_surface</item>
-    <item name="colorSurfaceVariant">@color/color_droid_dark_surface_variant</item>
-    <item name="colorOnSurfaceVariant">@color/color_droid_dark_on_surface_variant</item>
-
-    <item name="colorOutline">@color/color_droid_dark_outline</item>
-    <item name="colorOutlineVariant">@color/color_droid_dark_outline_variant</item>
-    <item name="colorScrim">@color/color_droid_dark_scrim</item>
-
-    <item name="colorInverseSurface">@color/color_droid_dark_inverse_surface</item>
-    <item name="colorInverseOnSurface">@color/color_droid_dark_inverse_on_surface</item>
-    <item name="colorInversePrimary">@color/color_droid_dark_inverse_primary</item>
+    <item name="android:colorBackground">#FF0F0F11</item>
   </style>
 </resources>

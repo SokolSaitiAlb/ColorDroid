@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.IconButton
@@ -46,6 +47,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.colordroid.app.data.repository.ThemeMode
+import com.colordroid.app.launcher.LauncherViewModel
 import com.colordroid.designsystem.components.ColorDroidText
 
 /**
@@ -111,6 +113,10 @@ fun SettingsScreen(
 
                 SettingsCategory("Theme") {
                     ColorDroidText("Preset: ${settings.themePreset}", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    SettingsHandoffButton("Open theme settings") {
+                        viewModel.openOverlay(LauncherViewModel.LauncherOverlay.ThemeSettings)
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                     ThemeModeRow("System", settings.themeMode == ThemeMode.SYSTEM) { viewModel.setThemeMode(ThemeMode.SYSTEM) }
                     ThemeModeRow("Light", settings.themeMode == ThemeMode.LIGHT) { viewModel.setThemeMode(ThemeMode.LIGHT) }
@@ -196,14 +202,17 @@ private fun SettingsCategory(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun ThemeModeRow(label: String, selected: Boolean, onSelect: () -> Unit) {
+    // APP-03: selectable() carries the selection state and the radio
+    // role through the standard accessibility path (no manual semantics).
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp)
-            .semantics(mergeDescendants = true) {
-                contentDescription = label
-                role = Role.RadioButton
-            },
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
+                onClick = onSelect,
+            )
+            .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ColorDroidText(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))

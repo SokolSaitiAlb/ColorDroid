@@ -16,9 +16,12 @@
 
 package com.colordroid.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.BorderStroke
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
@@ -28,10 +31,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
-import com.colordroid.designsystem.Accessibility.minimumTouchTarget
-import com.colordroid.designsystem.theme.ColorDroidColorScheme
+import com.colordroid.designsystem.minimumTouchTarget
+import com.colordroid.designsystem.theme.Current
+import com.colordroid.designsystem.tokens.ColorDroidColorScheme
 import com.colordroid.designsystem.tokens.ColorDroidTokens
 
 /**
@@ -64,42 +70,57 @@ fun ColorDroidCard(
   shape: Shape = RoundedCornerShape(ColorDroidTokens.Shape.Medium),
   elevation: Dp = ColorDroidTokens.Elevation.Level1,
   containerColor: Color = ColorDroidColorScheme.Current.surfaceVariant,
-  contentPadding: PaddingValues = ColorDroidTokens.Spacing.M,
+  contentPadding: PaddingValues = PaddingValues(ColorDroidTokens.Spacing.M),
   border: BorderStroke? = null,
   role: Role = Role.Button,
   stateDescription: String? = null,
   content: @Composable () -> Unit,
 ) {
-  val interactive = onClick != null
-
-  Card(
-    modifier = modifier
-      .minimumTouchTarget()
-      .then(
-        if (interactive) {
-          androidx.compose.ui.Modifier.semantics {
-            role = role
-            stateDescription = stateDescription
-          }
-        } else {
-          androidx.compose.ui.Modifier
+  val cardModifier =
+    // DS-10: the 48 dp minimum touch target and the accessibility semantics
+    // apply only when the card is actually interactive, matching the KDoc
+    // above.
+    if (onClick != null) {
+      modifier
+        .minimumTouchTarget()
+        .semantics {
+          this.role = role
+          if (stateDescription != null) this.stateDescription = stateDescription
         }
-      ),
-    shape = shape,
-    elevation = CardDefaults.cardElevation(
-      default = elevation,
-      hovered = elevation,
-      focused = elevation,
-      pressed = elevation,
-      dragged = elevation,
-    ),
-    containerColor = containerColor,
-    contentPadding = contentPadding,
-    border = border,
-    onClick = onClick,
-    content = content,
-    colors = CardDefaults.cardColors(containerColor = containerColor),
+    } else {
+      modifier
+    }
+  val cardElevation = CardDefaults.cardElevation(
+    defaultElevation = elevation,
+    pressedElevation = elevation,
+    focusedElevation = elevation,
+    hoveredElevation = elevation,
+    draggedElevation = elevation,
   )
+  val cardColors = CardDefaults.cardColors(containerColor = containerColor)
+
+  if (onClick != null) {
+    Card(
+      onClick = onClick,
+      modifier = cardModifier,
+      shape = shape,
+      colors = cardColors,
+      elevation = cardElevation,
+      border = border,
+    ) {
+      Box(Modifier.padding(contentPadding)) { content() }
+    }
+  } else {
+    Card(
+      modifier = cardModifier,
+      shape = shape,
+      colors = cardColors,
+      elevation = cardElevation,
+      border = border,
+    ) {
+      Box(Modifier.padding(contentPadding)) { content() }
+    }
+  }
 }
 
 /** Pre-built corner shapes for cards. */

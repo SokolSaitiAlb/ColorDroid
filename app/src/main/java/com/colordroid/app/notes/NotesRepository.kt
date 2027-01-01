@@ -76,14 +76,26 @@ abstract class NotesDatabase : RoomDatabase() {
         private const val NAME = "colordroid_notes.db"
 
         fun build(context: Context): NotesDatabase =
-            Room.databaseBuilder(context, NotesDatabase::class.java, NAME).build()
+            Room.databaseBuilder(context.applicationContext, NotesDatabase::class.java, NAME)
+                .build()
     }
 }
 
-/** Domain-facing notes repository over [NotesDatabase]. */
-class NotesRepository(context: Context) {
+/**
+ * Domain-facing notes repository over [NotesDatabase].
+ *
+ * APP-16 / ARCH-26: app-scoped singleton built on the application
+ * context, so every consumer shares one Room instance.
+ */
+class NotesRepository internal constructor(private val dao: NoteDao) {
 
-    private val dao: NoteDao = NotesDatabase.build(context).noteDao()
+    /**
+     * Test seam (suite 6, Wave 3b): the production entry point keeps
+     * building the disk-backed [NotesDatabase] from [context], while
+     * tests inject a [NoteDao] backed by an in-memory database through
+     * the private constructor.
+     */
+    constructor(context: Context) : this(NotesDatabase.build(context).noteDao())
 
     /** Observes non-archived notes, pinned first, newest first. */
     val notes: Flow<List<NoteEntity>> =
@@ -111,4 +123,14 @@ class NotesRepository(context: Context) {
 
     suspend fun setArchived(note: NoteEntity, archived: Boolean) =
         update(note.copy(isArchived = archived))
+
+    companion object {
+        @Volatile
+        private var instance: NotesRepository? = null
+
+        fun getInstance(context: Context): NotesRepository =
+            instance ?: synchronized(this) {
+                instance ?: NotesRepository(context).also { instance = it }
+            }
+    }
 }

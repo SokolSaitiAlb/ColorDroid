@@ -16,70 +16,45 @@
 
 package com.colordroid.app.launcher
 
-import android.content.ComponentName
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
-import androidx.compose.foundation.shape.CornerRadius
-import androidx.compose.ui.drawscope.DrawScope
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.graphics.painter.Painter
-import com.colordroid.designsystem.theme.ColorDroidColorScheme
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 
 /**
  * A launcher app model: label, package name, component name, icon and category.
  *
- * The icon is converted to a [BitmapPainter] once at discovery time so that
+ * The icon is converted to an [ImageBitmap] once at discovery time so that
  * Compose UI stays free of Android framework [Drawable] handling. Packages
- * without a usable icon fall back to the ColorDroid brand mark, which is an
- * original ColorDroid asset — not derived from OPPO ColorOS.
+ * without a usable icon have a null [icon] and are rendered with a neutral
+ * placeholder by the caller.
  */
 data class LauncherApp(
+  val id: String,
   val label: String,
   val packageName: String,
-  val componentName: ComponentName?,
-  val icon: Drawable?,
-  val category: String = DrawerCategory.Other.id,
+  val activityName: String,
+  val icon: ImageBitmap? = null,
+  val category: String? = null,
   val isSystemApp: Boolean = false,
-) {
-  /** Painter used to render this app's icon in Compose UI. */
-  val iconPainter: Painter = icon?.let { it.toBitmap() }.let { BitmapPainter(it) } ?: BrandMarkPainter
-}
-
-/** Converts a framework [Drawable] to an Android [Bitmap] for Compose rendering. */
-private fun Drawable.toBitmap(): Bitmap {
-  val width = intrinsicWidth.coerceAtLeast(1)
-  val height = intrinsicHeight.coerceAtLeast(1)
-  val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-  Canvas(bitmap).apply {
-    drawable.setBounds(0, 0, width, height)
-    drawable.draw(this)
-  }
-  return bitmap
-}
+  val isInstalledApp: Boolean = false,
+)
 
 /**
- * Fallback brand mark for packages without a usable icon.
- *
- * Original ColorDroid mark — not derived from OPPO ColorOS.
+ * Converts a framework [Drawable] to a Compose [ImageBitmap] drawn at the
+ * given square [size] (pixels). Returns null when conversion fails
+ * (for example a zero-size drawable or a draw error).
  */
-private object BrandMarkPainter : Painter() {
-  override val intrinsicSize: Size = Size(48f, 48f)
-
-  override fun draw(DrawScope scope, alpha: Float) {
-    val center = Offset(scope.size.width / 2, scope.size.height / 2)
-    val radius = minOf(scope.size.width, scope.size.height) * 0.45f
-    scope.drawRoundRect(
-      color = ColorDroidColorScheme.Current.primary.copy(alpha = alpha),
-      size = scope.size,
-      cornerRadius = CornerRadius(radius * 0.5f),
-    )
-    scope.drawCircle(
-      center = center,
-      radius = radius,
-      color = ColorDroidColorScheme.Current.onPrimary.copy(alpha = alpha),
-    )
+fun Drawable.asLauncherImageBitmap(size: Int): ImageBitmap? {
+  val side = size.coerceAtLeast(1)
+  return try {
+    val bitmap = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    setBounds(0, 0, side, side)
+    draw(canvas)
+    bitmap.asImageBitmap()
+  } catch (_: Exception) {
+    null
   }
 }

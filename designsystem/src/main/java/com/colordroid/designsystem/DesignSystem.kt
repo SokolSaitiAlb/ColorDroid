@@ -16,15 +16,7 @@
 
 package com.colordroid.designsystem
 
-import com.colordroid.designsystem.theme.ColorDroidTheme
-import com.colordroid.designsystem.tokens.ColorDroidColor
-import com.colordroid.designsystem.tokens.ColorDroidColorScheme
-import com.colordroid.designsystem.tokens.ColorDroidElevation
-import com.colordroid.designsystem.tokens.ColorDroidMotion
-import com.colordroid.designsystem.tokens.ColorDroidShape
-import com.colordroid.designsystem.tokens.ColorDroidSpacing
 import com.colordroid.designsystem.tokens.ColorDroidTokens
-import com.colordroid.designsystem.tokens.ColorDroidType
 
 /**
  * ColorDroid design system entry point.
@@ -34,6 +26,10 @@ import com.colordroid.designsystem.tokens.ColorDroidType
  * helpers so that every module consumes a single, consistent visual
  * identity.
  *
+ * Every token has exactly one definition: all re-exports here point at the
+ * [ColorDroidTokens] objects (DS-01/DS-02); there are no parallel token
+ * families in this module.
+ *
  * Original ColorDroid identity — not derived from OPPO ColorOS.
  */
 object DesignSystem {
@@ -41,27 +37,24 @@ object DesignSystem {
   /** Design tokens — color, spacing, shape, elevation, motion, typography. */
   val Tokens = ColorDroidTokens
 
-  /** Color roles (light + dark semantic roles). */
-  val Color = ColorDroidColor
+  /** Color roles (canonical blue palette; light values + dark scheme). */
+  val Color = ColorDroidTokens.Color
 
-  /** Theme entry point — wraps MaterialTheme with ColorDroid tokens. */
-  val Theme = ColorDroidTheme
-
-  /** Color scheme (light/dark) backed by design tokens. */
-  val ColorScheme = ColorDroidColorScheme
+  // The Compose theme entry point is ColorDroidTheme (com.colordroid.designsystem.theme);
+  // it is a @Composable function and cannot be re-exported as a value here.
 
   /** Spacing tokens (8 dp grid). */
-  val Spacing = ColorDroidSpacing
+  val Spacing = ColorDroidTokens.Spacing
 
   /** Shape tokens (corner radii). */
-  val Shape = ColorDroidShape
+  val Shape = ColorDroidTokens.Shape
 
-  /** Elevation tokens (levels 0-6). */
-  val Elevation = ColorDroidElevation
+  /** Elevation tokens (levels 0-9). */
+  val Elevation = ColorDroidTokens.Elevation
 
   /** Motion tokens (durations, easings, springs). */
-  val Motion = ColorDroidMotion
+  val Motion = ColorDroidTokens.Motion
 
   /** Typography tokens (Material 3 type scale). */
-  val Type = ColorDroidType
+  val Type = ColorDroidTokens.ColorDroidTypography
 }

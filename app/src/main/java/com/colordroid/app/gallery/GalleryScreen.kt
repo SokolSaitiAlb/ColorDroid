@@ -16,6 +16,8 @@
 
 package com.colordroid.app.gallery
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,7 +59,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.colordroid.designsystem.components.ColorDroidText
 
@@ -66,6 +74,10 @@ import com.colordroid.designsystem.components.ColorDroidText
  * with album grouping. Uses the runtime media permission when needed and
  * prefers the Android photo picker for user-driven selection. No cloud
  * upload; basic non-destructive viewing only.
+ *
+ * ARCH-13 / APP-04: without the media permission the screen shows an
+ * explicit permission state — never fabricated data — and the empty
+ * states distinguish "permission missing" from "no media".
  */
 @Composable
 fun GalleryScreen(onClose: () -> Unit) {
@@ -76,9 +88,28 @@ fun GalleryScreen(onClose: () -> Unit) {
     var selectedTab by remember { mutableStateOf(0) }
     var selectedAlbum by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) {
-        images = repository.loadImages()
-        videos = repository.loadVideos()
+    val mediaPermissions = remember {
+        if (Build.VERSION.SDK_INT >= 33) {
+            arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
+        } else {
+            arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
+    }
+    var mediaGranted by remember { mutableStateOf(hasGalleryPermission(context, mediaPermissions)) }
+    var permissionDenied by remember { mutableStateOf(false) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) { result ->
+        mediaGranted = result.values.all { it }
+        permissionDenied = !mediaGranted
+    }
+
+    LaunchedEffect(mediaGranted) {
+        if (mediaGranted) {
+            images = repository.loadImages()
+            videos = repository.loadVideos()
+        }
     }
 
     val tabs = listOf("Photos", "Videos", "Albums")
@@ -123,7 +154,17 @@ fun GalleryScreen(onClose: () -> Unit) {
                 }
             }
 
-            when {
+            if (!mediaGranted) {
+                // ARCH-13: explicit permission state, never fabricated data.
+                PermissionState(
+                    title = if (permissionDenied) "Media access needed" else "Photos and videos",
+                    message = "ColorDroid needs media access to show your photos and videos. " +
+                        "Nothing is displayed until you grant it.",
+                    onRequest = {
+                        permissionLauncher.launch(mediaPermissions)
+                    },
+                )
+            } else when {
                 selectedTab == 2 -> {
                     val albums = repository.groupByAlbum(images)
                     if (albums.isEmpty()) {
@@ -201,12 +242,58 @@ private fun MediaTile(item: GalleryRepository.MediaItem) {
 }
 
 private fun openWithViewer(context: android.content.Context, item: GalleryRepository.MediaItem) {
-    runCatching {
+    // APP-17: a missing viewer app is surfaced honestly; other failures
+    // (SecurityException etc.) stay in a generic catch without pretending
+    // anything launched.
+    try {
         context.startActivity(
             Intent(Intent.ACTION_VIEW)
                 .setDataAndType(item.uri, if (item.isVideo) "video/*" else "image/*")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
         )
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(context, "No app can open this", Toast.LENGTH_SHORT).show()
+    }
+}
+
+/** True when the media permissions relevant on this API level are granted. */
+private fun hasGalleryPermission(context: android.content.Context, permissions: Array<String>): Boolean =
+    permissions.all { permission ->
+        ContextCompat.checkSelfPermission(context, permission) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+@Composable
+private fun PermissionState(title: String, message: String, onRequest: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(32.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            ColorDroidText(title, style = MaterialTheme.typography.titleMedium)
+            Spacer(modifier = Modifier.height(8.dp))
+            ColorDroidText(
+                message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Surface(
+                onClick = onRequest,
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+            ) {
+                Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                    Text(
+                        "Grant access",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
+            }
+        }
     }
 }
 

@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!--
+      Package visibility (API 30+): the launcher must be able to query
+      launchable activities through the MAIN/LAUNCHER intent filter or it
+      lists nothing on Android 11 and newer.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!--
+      ARCH-13 / APP-04: media permissions for the Gallery and Music apps.
+      API 33+ uses the granular READ_MEDIA_* grants; READ_EXTERNAL_STORAGE
+      is capped at API 32 where it is the correct runtime permission.
+      ColorDroid shows honest permission states — it never fabricates
+      media data when access is missing.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_launcher"
@@ -10,9 +36,9 @@
         android:theme="@style/Theme.ColorDroid">
         <activity
             android:name=".MainActivity"
-            android:enabled="true"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:clearTaskOnLaunch="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -24,8 +50,10 @@
     </application>
 
     <!--
-    Intentional omissions for Phase 1 / Phase 2:
-    - No <uses-permission> entries at all (no INTERNET, no runtime grants).
+    Intentional omissions and permission policy:
+    - Only the media permissions above (no INTERNET, no CAMERA, no
+      runtime grants beyond what the Gallery and Music apps request
+      explicitly through their own permission UX).
     - No proprietary OPPO permissions or signature-level permissions.
     - No Shizuku/root-related permissions (not authorized for the initial APK).
     - Default-launcher role is requested only through the system

@@ -20,11 +20,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageVector
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Icon
-import com.colordroid.designsystem.theme.ColorDroidColorScheme
+import com.colordroid.designsystem.theme.Current
+import com.colordroid.designsystem.tokens.ColorDroidColorScheme
 
 /**
  * A ColorDroid icon with accessibility semantics.

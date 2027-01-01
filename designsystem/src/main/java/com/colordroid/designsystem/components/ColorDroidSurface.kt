@@ -24,8 +24,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
-import com.colordroid.designsystem.theme.ColorDroidColorScheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import com.colordroid.designsystem.theme.Current
+import com.colordroid.designsystem.tokens.ColorDroidColorScheme
 import com.colordroid.designsystem.tokens.ColorDroidTokens
+import androidx.compose.ui.unit.dp
 
 /**
  * A ColorDroid surface that applies token-backed elevation, shape and color.
@@ -56,11 +60,11 @@ fun ColorDroidSurface(
   Surface(
     modifier = modifier,
     shape = shape,
-    elevation = elevation,
-    containerColor = color,
-    contentPadding = contentPadding,
-    content = content,
-  )
+    shadowElevation = elevation,
+    color = color,
+  ) {
+    Box(Modifier.padding(contentPadding)) { content() }
+  }
 }
 
 /** Pre-built corner shapes for surfaces. */

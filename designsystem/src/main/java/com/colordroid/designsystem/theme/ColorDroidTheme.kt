@@ -28,10 +28,10 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadonlyComposable
-import androidx.compose.runtime.StaticProvidableCompositionLocal
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -46,15 +46,16 @@ import com.colordroid.designsystem.tokens.ColorDroidTokens
  * surface.
  */
 val LocalColorDroidColors =
-  StaticProvidableCompositionLocal<ColorDroidColorScheme> { ColorDroidTokens.Light }
+  staticCompositionLocalOf<ColorDroidColorScheme> { ColorDroidTokens.Light }
 
 /**
  * The active token-backed color scheme, available inside composition.
  *
  * Usage: `val colors = ColorDroidColorScheme.Current`
  */
-val ColorDroidColorScheme.Current: ColorDroidColorScheme
-  @ReadonlyComposable
+val ColorDroidColorScheme.Companion.Current: ColorDroidColorScheme
+  @Composable
+  @ReadOnlyComposable
   get() = LocalColorDroidColors.current
 
 /**
@@ -66,7 +67,9 @@ fun ColorDroidColorScheme.toMaterial3Scheme(): ColorScheme = toMaterial3()
 /**
  * Maps a [ColorDroidColorScheme] (design tokens) to a Material3
  * [ColorScheme] so that Compose Material primitives consumed by ColorDroid
- * components are backed by the same token values.
+ * components are backed by the same token values. Every surface role is
+ * mapped explicitly so no `surfaceContainer*` read falls back to stock
+ * Material3 colors (ARCH-18).
  */
 private fun ColorDroidColorScheme.toMaterial3(): ColorScheme =
   ColorScheme(
@@ -74,6 +77,7 @@ private fun ColorDroidColorScheme.toMaterial3(): ColorScheme =
     onPrimary = onPrimary,
     primaryContainer = primaryContainer,
     onPrimaryContainer = onPrimaryContainer,
+    inversePrimary = inversePrimary,
     secondary = secondary,
     onSecondary = onSecondary,
     secondaryContainer = secondaryContainer,
@@ -82,22 +86,29 @@ private fun ColorDroidColorScheme.toMaterial3(): ColorScheme =
     onTertiary = onTertiary,
     tertiaryContainer = tertiaryContainer,
     onTertiaryContainer = onTertiaryContainer,
-    error = error,
-    onError = onError,
-    errorContainer = errorContainer,
-    onErrorContainer = onErrorContainer,
     background = background,
     onBackground = onBackground,
     surface = surface,
     onSurface = onSurface,
     surfaceVariant = surfaceVariant,
     onSurfaceVariant = onSurfaceVariant,
-    outline = outline,
-    outlineVariant = outlineVariant,
     surfaceTint = surfaceTint,
     inverseSurface = inverseSurface,
     inverseOnSurface = inverseOnSurface,
-    inversePrimary = inversePrimary,
+    error = error,
+    onError = onError,
+    errorContainer = errorContainer,
+    onErrorContainer = onErrorContainer,
+    outline = outline,
+    outlineVariant = outlineVariant,
+    scrim = Color.Black,
+    surfaceDim = surfaceDim,
+    surfaceBright = surfaceBright,
+    surfaceContainerLowest = surfaceContainerLowest,
+    surfaceContainerLow = surfaceContainerLow,
+    surfaceContainer = surfaceContainer,
+    surfaceContainerHigh = surfaceContainerHigh,
+    surfaceContainerHighest = surfaceContainerHighest,
   )
 
 /**
@@ -120,29 +131,54 @@ val ColorDroidShapes = Shapes(
  * @param dynamicColor When true, uses Material You dynamic color on Android
  *   12 (API 31) and higher where it is available, falling back to the
  *   static ColorDroid scheme otherwise. Dynamic color is never mandatory.
+ *   Ignored when an explicit [colorScheme] or [tokenScheme] is provided.
+ * @param colorScheme Optional explicit Material3 [ColorScheme]. When
+ *   provided it is applied to [MaterialTheme] verbatim, and a matching
+ *   token scheme is derived for [LocalColorDroidColors] via
+ *   [ColorDroidColorScheme.fromMaterial3] so that
+ *   `ColorDroidColorScheme.Current` always agrees with
+ *   `MaterialTheme.colorScheme` (DS-07).
+ * @param tokenScheme Optional explicit [ColorDroidColorScheme]. When
+ *   provided it backs [LocalColorDroidColors] and (unless [colorScheme] is
+ *   also provided) is mapped to Material3 for [MaterialTheme]. Providing it
+ *   bypasses dynamic color.
  * @param content The composable content to theme.
  */
 @Composable
 fun ColorDroidTheme(
   darkTheme: Boolean = isSystemInDarkTheme(),
   dynamicColor: Boolean = true,
+  colorScheme: ColorScheme? = null,
+  tokenScheme: ColorDroidColorScheme? = null,
   content: @Composable () -> Unit,
 ) {
   val context = LocalContext.current
-  val tokenScheme = if (darkTheme) ColorDroidTokens.Dark else ColorDroidTokens.Light
-  val colorScheme = when {
-    dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-      val dynamic = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-      dynamic ?: tokenScheme.toMaterial3()
+
+  // DS-07: an explicit scheme always wins and both views of the colors
+  // (MaterialTheme + LocalColorDroidColors) are kept in agreement.
+  val effectiveTokenScheme: ColorDroidColorScheme
+  val effectiveColorScheme: ColorScheme
+  if (tokenScheme != null || colorScheme != null) {
+    effectiveTokenScheme = tokenScheme
+      ?: ColorDroidColorScheme.fromMaterial3(requireNotNull(colorScheme))
+    effectiveColorScheme = colorScheme ?: effectiveTokenScheme.toMaterial3()
+  } else {
+    // Default path: static token scheme, optionally replaced by dynamic
+    // color (dynamic color generators are non-null; no elvis needed).
+    val defaultTokenScheme = if (darkTheme) ColorDroidTokens.Dark else ColorDroidTokens.Light
+    effectiveTokenScheme = defaultTokenScheme
+    effectiveColorScheme = when {
+      dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+      else -> defaultTokenScheme.toMaterial3()
     }
-    else -> tokenScheme.toMaterial3()
   }
 
   CompositionLocalProvider(
-    LocalColorDroidColors provides tokenScheme,
+    LocalColorDroidColors provides effectiveTokenScheme,
     content = {
       MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = effectiveColorScheme,
         typography = ColorDroidTokens.ColorDroidTypography,
         shapes = ColorDroidShapes,
         content = content,

@@ -18,21 +18,25 @@ package com.colordroid.designsystem.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Alignment
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.Dp
-import com.colordroid.designsystem.Accessibility.minimumTouchTarget
-import com.colordroid.designsystem.theme.ColorDroidColorScheme
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.dp
+import com.colordroid.designsystem.minimumTouchTarget
+import com.colordroid.designsystem.theme.Current
+import com.colordroid.designsystem.tokens.ColorDroidColorScheme
 import com.colordroid.designsystem.tokens.ColorDroidTokens
 
 /**
@@ -62,57 +66,41 @@ enum class ColorDroidButtonSize {
 }
 
 /**
- * Token-backed colors for a [ColorDroidButton]. All colors are sourced
- * from the active [ColorDroidColorScheme]; no colors are hard-coded here.
+ * Token-backed defaults for a [ColorDroidButton], sourced from the active
+ * [ColorDroidColorScheme]; no colors are hard-coded here.
  */
-@Immutable
-data class ColorDroidButtonColors(
-  val containerColor: Color,
-  val contentColor: Color,
-  val borderColor: Color? = null,
-  val disabledContainerColor: Color,
-  val disabledContentColor: Color,
-  val disabledBorderColor: Color? = null,
-)
-
-object ColorDroidButtonColors {
-  fun defaults(variant: ColorDroidButtonVariant, scheme: ColorDroidColorScheme): ButtonColors {
-    return when (variant) {
-      ColorDroidButtonVariant.Filled -> ButtonDefaults.filledButtonColors(
+object ColorDroidButtonColorsDefaults {
+  @Composable
+  fun defaults(variant: ColorDroidButtonVariant, scheme: ColorDroidColorScheme): ButtonColors =
+    when (variant) {
+      ColorDroidButtonVariant.Filled -> ButtonDefaults.buttonColors(
         containerColor = scheme.primary,
         contentColor = scheme.onPrimary,
         disabledContainerColor = scheme.outlineVariant,
         disabledContentColor = scheme.onSurfaceVariant,
       )
-      ColorDroidButtonVariant.Tonal -> ButtonDefaults.tonalButtonColors(
+      ColorDroidButtonVariant.Tonal -> ButtonDefaults.filledTonalButtonColors(
         containerColor = scheme.secondaryContainer,
         contentColor = scheme.onSecondaryContainer,
         disabledContainerColor = scheme.outlineVariant,
         disabledContentColor = scheme.onSurfaceVariant,
       )
       ColorDroidButtonVariant.Outlined -> ButtonDefaults.outlinedButtonColors(
-        containerColor = Color.Transparent,
         contentColor = scheme.primary,
-        borderColor = scheme.outline,
-        disabledContainerColor = Color.Transparent,
         disabledContentColor = scheme.onSurfaceVariant,
-        disabledBorderColor = scheme.outlineVariant,
       )
       ColorDroidButtonVariant.Text -> ButtonDefaults.textButtonColors(
-        containerColor = Color.Transparent,
         contentColor = scheme.primary,
-        disabledContainerColor = Color.Transparent,
         disabledContentColor = scheme.onSurfaceVariant,
       )
     }
-  }
 }
 
 /**
  * A ColorDroid button in one of four variants ([ColorDroidButtonVariant]).
  *
  * Colors, shape and elevation are derived from [ColorDroidTokens] and the
- * active [ColorDroidTheme]. Every variant enforces the 48 dp minimum touch
+ * active ColorDroid theme. Every variant enforces the 48 dp minimum touch
  * target and exposes accessibility role and state description.
  *
  * @param onClick Click handler.
@@ -135,41 +123,42 @@ fun ColorDroidButton(
   enabled: Boolean = true,
   variant: ColorDroidButtonVariant = ColorDroidButtonVariant.Filled,
   size: ColorDroidButtonSize = ColorDroidButtonSize.Default,
-  label: @Composable RowScope.() -> Unit,
-  icon: @Composable RowScope.() -> Unit? = null,
+  icon: (@Composable RowScope.() -> Unit)? = null,
   shape: Shape = RoundedCornerShape(ColorDroidTokens.Shape.Medium),
   interactionSource: MutableInteractionSource? = null,
   role: Role = Role.Button,
   stateDescription: String? = null,
-  colors: ButtonColors = ColorDroidButtonColors.defaults(variant, ColorDroidColorScheme.Current),
+  colors: ButtonColors = ColorDroidButtonColorsDefaults.defaults(variant, ColorDroidColorScheme.Current),
+  label: @Composable RowScope.() -> Unit,
 ) {
   val contentPadding = when (size) {
     ColorDroidButtonSize.Small ->
-      ButtonDefaults.ContentPadding(horizontal = 12.dp, vertical = 8.dp)
+      PaddingValues(horizontal = 12.dp, vertical = 8.dp)
     ColorDroidButtonSize.Default ->
-      ButtonDefaults.ContentPadding(horizontal = 16.dp, vertical = 12.dp)
+      PaddingValues(horizontal = 16.dp, vertical = 12.dp)
     ColorDroidButtonSize.Large ->
-      ButtonDefaults.ContentPadding(horizontal = 20.dp, vertical = 16.dp)
+      PaddingValues(horizontal = 20.dp, vertical = 16.dp)
   }
 
   Button(
-    modifier = modifier.minimumTouchTarget(),
     onClick = onClick,
+    modifier = modifier
+      .minimumTouchTarget()
+      .semantics {
+        this.role = role
+        if (stateDescription != null) this.stateDescription = stateDescription
+      },
     enabled = enabled,
     colors = colors,
     shape = shape,
     interactionSource = interactionSource,
-    role = role,
-    stateDescription = stateDescription,
     contentPadding = contentPadding,
   ) {
     Row(
-      modifier = androidx.compose.ui.Modifier,
-      modifier = Modifier,
       horizontalArrangement = Arrangement.Center,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      icon?.invoke()
+      icon?.invoke(this)
       label()
     }
   }

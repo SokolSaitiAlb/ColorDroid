@@ -52,6 +52,13 @@ interface WorkspaceDao {
     @Query("DELETE FROM workspace_pages")
     suspend fun clearPages()
 
+    /** Deletes a page and every item placed on it (ARCH-14 cascade). */
+    @Transaction
+    suspend fun deletePageCascade(pageId: String) {
+        clearItemsForPage(pageId)
+        deletePage(pageId)
+    }
+
     // ---- Items ------------------------------------------------------------
 
     @Query("SELECT * FROM workspace_items ORDER BY position")
@@ -75,6 +82,9 @@ interface WorkspaceDao {
     @Query("DELETE FROM workspace_items")
     suspend fun clearItems()
 
+    @Query("DELETE FROM workspace_items WHERE pageId = :pageId")
+    suspend fun clearItemsForPage(pageId: String)
+
     // ---- Folders ----------------------------------------------------------
 
     @Query("SELECT * FROM workspace_folders ORDER BY title")
@@ -89,8 +99,14 @@ interface WorkspaceDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFolder(folder: WorkspaceFolderEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFolders(folders: List<WorkspaceFolderEntity>)
+
     @Query("DELETE FROM workspace_folders WHERE id = :folderId")
     suspend fun deleteFolder(folderId: String)
+
+    @Query("DELETE FROM workspace_folders")
+    suspend fun clearFolders()
 
     // ---- Folder items -----------------------------------------------------
 
@@ -109,6 +125,9 @@ interface WorkspaceDao {
     @Query("DELETE FROM folder_items WHERE folderId = :folderId")
     suspend fun clearFolderItems(folderId: String)
 
+    @Query("DELETE FROM folder_items")
+    suspend fun clearAllFolderItems()
+
     // ---- Metadata ---------------------------------------------------------
 
     @Query("SELECT * FROM workspace_metadata WHERE `key` = :key")
@@ -122,6 +141,11 @@ interface WorkspaceDao {
     /**
      * Atomically replaces the whole workspace contents. Used for
      * first-run bootstrap and for layout restore.
+     *
+     * ARCH-14: clears all four content tables (items, folder items,
+     * folders, pages) — not just items+pages — so a restore can never
+     * leave stale folder rows behind. Deletion order respects the
+     * items→folders FK and insert order re-creates parents first.
      */
     @Transaction
     suspend fun replaceWorkspace(
@@ -131,12 +155,12 @@ interface WorkspaceDao {
         folderItems: List<FolderItemEntity>,
     ) {
         clearItems()
+        clearAllFolderItems()
+        clearFolders()
         clearPages()
         insertPages(pages)
+        insertFolders(folders)
         insertItems(items)
-        for (folder in folders) {
-            insertFolder(folder)
-        }
         insertFolderItems(folderItems)
     }
 }

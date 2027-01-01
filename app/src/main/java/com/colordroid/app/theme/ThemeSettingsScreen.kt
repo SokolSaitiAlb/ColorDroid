@@ -86,6 +86,16 @@ fun ThemeSettingsScreen(
             }
 
             LazyColumn(modifier = Modifier.fillMaxSize()) {
+                item {
+                    // APP-15: honest scope statement — presets persist, but
+                    // no preset palettes exist yet.
+                    ColorDroidText(
+                        "Preset palettes arrive with the design-token consolidation.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
                 items(ColorDroidPresets.All, key = { it.id }) { preset ->
                     ThemePresetRow(
                         preset = preset,

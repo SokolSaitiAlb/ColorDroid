@@ -16,10 +16,22 @@
 
 package com.colordroid.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.colordroid.app.data.LauncherRoleManager
+import com.colordroid.app.launcher.LauncherDependencies
 import com.colordroid.app.launcher.LauncherRoot
 import com.colordroid.app.launcher.LauncherViewModel
 
@@ -35,16 +47,57 @@ import com.colordroid.app.launcher.LauncherViewModel
  */
 class MainActivity : ComponentActivity() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent {
-            LauncherRoot()
+    /**
+     * Real factory (ARCH-03): the ViewModel is built once per Activity
+     * through [LauncherDependencies]; the launcher database is a cached
+     * application-scope singleton so Activity recreation never rebuilds
+     * Room.
+     */
+    private val viewModel: LauncherViewModel by viewModels {
+        viewModelFactory {
+            initializer {
+                val context = this[ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY]
+                    ?: error("APPLICATION_KEY missing from CreationExtras")
+                LauncherDependencies.buildViewModel(
+                    LauncherDependencies.database(context),
+                    context,
+                )
+            }
         }
     }
 
-    override fun onNewIntent(intent: android.content.Intent) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            LauncherRoot(viewModel = viewModel)
+
+            // ARCH-12: request the home role through the system flow on
+            // first composition. A decline never re-prompts on every
+            // recomposition — the asked-flag latches for this Activity
+            // instance, and a granted role satisfies isRoleHeld afterwards.
+            var roleAsked by remember { mutableStateOf(false) }
+            val roleLauncher = rememberLauncherForActivityResult(
+                contract = LauncherRoleManager.RequestHomeRole,
+            ) { _ ->
+                roleAsked = true
+            }
+            LaunchedEffect(Unit) {
+                if (!roleAsked &&
+                    !LauncherRoleManager.isRoleHeld(this@MainActivity) &&
+                    LauncherRoleManager.isRoleAvailable(this@MainActivity)
+                ) {
+                    roleAsked = true
+                    roleLauncher.launch(this@MainActivity)
+                }
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         // Home intent: collapse the active overlay before returning to the
-        // primary workspace page. The ViewModel exposes onHomeIntentReceived.
+        // primary workspace page (ARCH-08) and clear any stale search
+        // query (ARCH-10 remainder).
+        viewModel.onHomeIntentReceived()
     }
 }

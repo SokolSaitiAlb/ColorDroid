@@ -47,7 +47,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.colordroid.designsystem.Accessibility
+import com.colordroid.designsystem.ColorDroidAccessibility
 import com.colordroid.designsystem.components.ColorDroidText
 
 /**
@@ -128,7 +128,7 @@ object ColorDroidMotionEngine {
 
     @Composable
     fun transitionDuration(baseMs: Int): Int {
-        val reduced = Accessibility.shouldReduceMotion()
+        val reduced = ColorDroidAccessibility.shouldReduceMotion()
         return if (reduced) 0 else baseMs
     }
 }

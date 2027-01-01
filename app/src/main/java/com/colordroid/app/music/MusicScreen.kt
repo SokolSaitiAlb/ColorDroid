@@ -16,10 +16,17 @@
 
 package com.colordroid.app.music
 
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.MediaStore
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,6 +59,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.colordroid.designsystem.components.ColorDroidText
 
 /**
@@ -63,14 +71,37 @@ import com.colordroid.designsystem.components.ColorDroidText
  * focus and a foreground playback service are a follow-up iteration: they
  * add a justified dependency and require `FOREGROUND_SERVICE_MEDIA_PLAYBACK`
  * plus notification UX. This baseline invents no playback state.
+ *
+ * ARCH-13 / APP-04: without the audio permission the screen shows an
+ * explicit permission state — never fabricated data — and the empty
+ * state distinguishes "permission missing" from "no audio".
  */
 @Composable
 fun MusicScreen(onClose: () -> Unit) {
     val context = LocalContext.current
     var tracks by remember { mutableStateOf<List<Track>>(emptyList()) }
 
-    LaunchedEffect(Unit) {
-        tracks = queryAudioLibrary(context)
+    val audioPermissions = remember {
+        if (Build.VERSION.SDK_INT >= 33) {
+            arrayOf(Manifest.permission.READ_MEDIA_AUDIO)
+        } else {
+            arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
+    }
+    var audioGranted by remember { mutableStateOf(hasAudioPermission(context, audioPermissions)) }
+    var permissionDenied by remember { mutableStateOf(false) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) { result ->
+        audioGranted = result.values.all { it }
+        permissionDenied = !audioGranted
+    }
+
+    LaunchedEffect(audioGranted) {
+        if (audioGranted) {
+            tracks = queryAudioLibrary(context)
+        }
     }
 
     Surface(
@@ -95,7 +126,43 @@ fun MusicScreen(onClose: () -> Unit) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            if (tracks.isEmpty()) {
+            if (!audioGranted) {
+                // ARCH-13: explicit permission state, never fabricated data.
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(32.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        ColorDroidText(
+                            if (permissionDenied) "Audio access needed" else "Your music library",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        ColorDroidText(
+                            "ColorDroid needs audio access to browse your library. " +
+                                "Nothing is displayed until you grant it.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Surface(
+                            onClick = { permissionLauncher.launch(audioPermissions) },
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                        ) {
+                            Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                                Text(
+                                    "Grant access",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                )
+                            }
+                        }
+                    }
+                }
+            } else if (tracks.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -103,7 +170,7 @@ fun MusicScreen(onClose: () -> Unit) {
                     contentAlignment = Alignment.Center,
                 ) {
                     ColorDroidText(
-                        "No audio found. Grant media access to browse your library.",
+                        "No audio found on this device.",
                         style = MaterialTheme.typography.bodyLarge,
                     )
                 }
@@ -126,6 +193,13 @@ data class Track(
     val album: String,
     val durationMs: Long,
 )
+
+/** True when the audio permissions relevant on this API level are granted. */
+private fun hasAudioPermission(context: Context, permissions: Array<String>): Boolean =
+    permissions.all { permission ->
+        ContextCompat.checkSelfPermission(context, permission) ==
+            PackageManager.PERMISSION_GRANTED
+    }
 
 private suspend fun queryAudioLibrary(context: Context): List<Track> =
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -179,12 +253,20 @@ private fun TrackRow(track: Track) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable {
-                runCatching {
+                // APP-17: a missing player is surfaced honestly; other
+                // failures stay in a generic catch without pretending
+                // anything launched.
+                try {
                     context.startActivity(
                         Intent(Intent.ACTION_VIEW)
                             .setDataAndType(uri, "audio/*")
-                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
+                            .addFlags(
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                    Intent.FLAG_ACTIVITY_NEW_TASK,
+                            ),
                     )
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(context, "No app can open this", Toast.LENGTH_SHORT).show()
                 }
             }
             .semantics(mergeDescendants = true) {

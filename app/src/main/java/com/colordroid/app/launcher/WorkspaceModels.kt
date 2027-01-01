@@ -16,8 +16,6 @@
 
 package com.colordroid.app.launcher
 
-import com.colordroid.app.data.entity.WorkspaceItemType
-
 /**
  * Domain models for the launcher workspace (pages, items, folders).
  *

@@ -36,6 +36,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,10 @@ import java.time.format.DateTimeFormatter
 /**
  * ColorDroid Clock (Phase 5): clock, stopwatch and timer in one surface.
  *
+ * APP-10: the timer target and stopwatch start/elapsed live in
+ * [LauncherViewModel], so closing this overlay never loses a running
+ * timer. The UI tick is rate-gated to second boundaries.
+ *
  * Alarms are NOT implemented here: setting exact system alarms requires
  * `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` special access and a
  * dedicated scheduling flow, which is deferred to a follow-up iteration
@@ -64,17 +69,27 @@ import java.time.format.DateTimeFormatter
  * is set.
  */
 @Composable
-fun ClockScreen(onClose: () -> Unit) {
+fun ClockScreen(
+    viewModel: com.colordroid.app.launcher.LauncherViewModel,
+    onClose: () -> Unit,
+) {
+    val stopwatchStart by viewModel.stopwatchStart.collectAsState()
+    val stopwatchElapsed by viewModel.stopwatchElapsedMs.collectAsState()
+    val timerTargetMs by viewModel.timerTargetMs.collectAsState()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var stopwatchStart by remember { mutableStateOf<Long?>(null) }
-    var stopwatchElapsed by remember { mutableLongStateOf(0L) }
-    var timerTargetMs by remember { mutableStateOf<Long?>(null) }
 
+    // Rate-gated tick: state is only recomposed when the displayed second
+    // actually changes, never faster.
     LaunchedEffect(Unit) {
+        var lastSecond = -1L
         while (true) {
-            now = System.currentTimeMillis()
-            stopwatchStart?.let { start -> stopwatchElapsed = now - start }
-            kotlinx.coroutines.delay(1000L)
+            val nowMs = System.currentTimeMillis()
+            val second = nowMs / 1_000
+            if (second != lastSecond) {
+                lastSecond = second
+                now = nowMs
+            }
+            kotlinx.coroutines.delay(100L)
         }
     }
 
@@ -142,8 +157,8 @@ fun ClockScreen(onClose: () -> Unit) {
             Row {
                 Surface(
                     onClick = {
-                        if (stopwatchStart == null) stopwatchStart = System.currentTimeMillis()
-                        else stopwatchStart = null
+                        if (stopwatchStart == null) viewModel.startStopwatch()
+                        else viewModel.stopStopwatch()
                     },
                     modifier = Modifier.semantics(mergeDescendants = true) {
                         contentDescription = if (stopwatchStart == null) "Start stopwatch" else "Stop stopwatch"
@@ -161,7 +176,7 @@ fun ClockScreen(onClose: () -> Unit) {
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Surface(
-                    onClick = { stopwatchStart = null; stopwatchElapsed = 0 },
+                    onClick = { viewModel.resetStopwatch() },
                     modifier = Modifier.semantics(mergeDescendants = true) {
                         contentDescription = "Reset stopwatch"
                         role = Role.Button
@@ -192,7 +207,7 @@ fun ClockScreen(onClose: () -> Unit) {
                     onClick = {
                         val minutes = timerInput.toLongOrNull()
                         if (minutes != null && minutes > 0) {
-                            timerTargetMs = System.currentTimeMillis() + minutes * 60_000
+                            viewModel.startTimer(minutes)
                         }
                     },
                     modifier = Modifier.semantics(mergeDescendants = true) {

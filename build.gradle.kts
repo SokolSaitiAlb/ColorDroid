@@ -20,6 +20,17 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.compose.compiler) apply false
+    alias(libs.plugins.ksp) apply false
+
+    // Phase 0.5 (register DEP-01/dependency inventory): CycloneDX SBOM
+    // generation for :app and :designsystem. Version is a literal, verified
+    // against plugin metadata by Auditor C — deliberately NOT moved into
+    // gradle/libs.versions.toml (that catalog is concurrently owned by the
+    // Wave 3a test engineer; migrating the literal is a Wave 4 cleanup).
+    // Apply sites: :designsystem (applied, Phase 0.5) and :app (pending —
+    // app/build.gradle.kts is out of Phase 0.5 ownership; until it applies
+    // the plugin, `:app:cyclonedxBom` does not exist and the CI SBOM job
+    // only covers :designsystem).
+    id("org.cyclonedx.bom") version "3.6.1" apply false
 }

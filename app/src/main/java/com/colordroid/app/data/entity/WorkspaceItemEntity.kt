@@ -40,8 +40,30 @@ object WorkspaceItemType {
  * footprint.
  *
  * Dock items use their own coordinate space ([isDock] = true).
+ *
+ * Schema constraints (ARCH-14):
+ * - [folderId] has a real FK to `workspace_folders.id` with CASCADE
+ *   delete, so a folder deletion can never strand item rows.
+ * - [pageId] deliberately has **no** FK: layout restore and bootstrap
+ *   write items and pages in one transaction whose ordering must not be
+ *   constrained by FK evaluation against not-yet-inserted parent rows.
+ *   Integrity of pageId is owned by the repository layer instead.
  */
-@Entity(tableName = "workspace_items")
+@Entity(
+    tableName = "workspace_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = WorkspaceFolderEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["folderId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [
+        Index("pageId"),
+        Index("folderId"),
+    ],
+)
 data class WorkspaceItemEntity(
     @PrimaryKey val id: String,
     /** One of [WorkspaceItemType]. */

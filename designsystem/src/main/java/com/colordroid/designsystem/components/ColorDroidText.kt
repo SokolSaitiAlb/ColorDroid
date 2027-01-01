@@ -16,16 +16,17 @@
 
 package com.colordroid.designsystem.components
 
-import androidx.compose.foundation.text.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextAlign
-import androidx.compose.ui.text.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.material3.MaterialTheme
-import com.colordroid.designsystem.theme.ColorDroidColorScheme
-import com.colordroid.designsystem.tokens.ColorDroidTypography
+import com.colordroid.designsystem.theme.Current
+import com.colordroid.designsystem.tokens.ColorDroidColorScheme
+import com.colordroid.designsystem.tokens.ColorDroidTokens
 
 /**
  * A ColorDroid text element that renders with token-backed typography and
@@ -77,22 +78,19 @@ fun ColorDroidText(
  * Example: `ColorDroidText("Hello", style = ColorDroidTextStyle.titleLarge)`
  */
 object ColorDroidTextStyle {
-  val displayLarge: TextStyle = ColorDroidTypography.displayLarge
-  val displayMedium: TextStyle = ColorDroidTypography.displayMedium
-  val displaySmall: TextStyle = ColorDroidTypography.displaySmall
-  val headlineLarge: TextStyle = ColorDroidTypography.headlineLarge
-  val headlineMedium: TextStyle = ColorDroidTypography.headlineMedium
-  val headlineSmall: TextStyle = ColorDroidTypography.headlineSmall
-  val titleLarge: TextStyle = ColorDroidTypography.titleLarge
-  val titleMedium: TextStyle = ColorDroidTypography.titleMedium
-  val titleSmall: TextStyle = ColorDroidTypography.titleSmall
-  val bodyLarge: TextStyle = ColorDroidTypography.bodyLarge
-  val bodyMedium: TextStyle = ColorDroidTypography.bodyMedium
-  val bodySmall: TextStyle = ColorDroidTypography.bodySmall
-  val labelLarge: TextStyle = ColorDroidTypography.labelLarge
-  val labelMedium: TextStyle = ColorDroidTypography.labelMedium
-  val labelSmall: TextStyle = ColorDroidTypography.labelSmall
-  val captionLarge: TextStyle = ColorDroidTypography.captionLarge
-  val captionMedium: TextStyle = ColorDroidTypography.captionMedium
-  val captionSmall: TextStyle = ColorDroidTypography.captionSmall
+  val displayLarge: TextStyle = ColorDroidTokens.ColorDroidTypography.displayLarge
+  val displayMedium: TextStyle = ColorDroidTokens.ColorDroidTypography.displayMedium
+  val displaySmall: TextStyle = ColorDroidTokens.ColorDroidTypography.displaySmall
+  val headlineLarge: TextStyle = ColorDroidTokens.ColorDroidTypography.headlineLarge
+  val headlineMedium: TextStyle = ColorDroidTokens.ColorDroidTypography.headlineMedium
+  val headlineSmall: TextStyle = ColorDroidTokens.ColorDroidTypography.headlineSmall
+  val titleLarge: TextStyle = ColorDroidTokens.ColorDroidTypography.titleLarge
+  val titleMedium: TextStyle = ColorDroidTokens.ColorDroidTypography.titleMedium
+  val titleSmall: TextStyle = ColorDroidTokens.ColorDroidTypography.titleSmall
+  val bodyLarge: TextStyle = ColorDroidTokens.ColorDroidTypography.bodyLarge
+  val bodyMedium: TextStyle = ColorDroidTokens.ColorDroidTypography.bodyMedium
+  val bodySmall: TextStyle = ColorDroidTokens.ColorDroidTypography.bodySmall
+  val labelLarge: TextStyle = ColorDroidTokens.ColorDroidTypography.labelLarge
+  val labelMedium: TextStyle = ColorDroidTokens.ColorDroidTypography.labelMedium
+  val labelSmall: TextStyle = ColorDroidTokens.ColorDroidTypography.labelSmall
 }

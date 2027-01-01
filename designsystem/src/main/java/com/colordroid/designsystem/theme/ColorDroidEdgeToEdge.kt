@@ -18,20 +18,20 @@ package com.colordroid.designsystem.theme
 
 import android.app.Activity
 import android.os.Build
-import android.view.View
 import android.view.WindowManager
-import androidx.compose.foundation.LocalConfiguration
-import androidx.compose.foundation.LocalWindowInsets
-import androidx.compose.foundation.calculateBottomPadding
-import androidx.compose.foundation.calculateTopPadding
-import androidx.compose.foundation.windowInsetsPadding
-import androidx.compose.material3.WindowHeightSizeClass
-import androidx.compose.material3.WindowSizeClass
-import androidx.compose.material3.WindowWidthSizeClass
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.WindowInsets
-import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.Dp
 
 /**
  * Edge-to-edge system bar treatment for ColorDroid activities.
@@ -41,38 +41,35 @@ import androidx.compose.ui.unit.dp
  * and system-bar icon appearance follows the theme. Bars remain visible —
  * this is edge-to-edge, not immersive/full-screen mode.
  *
- * Use the [colorDroidSystemBarsPadding] and related modifiers in Compose
- * layouts so interactive content stays clear of the system bars and the
- * display cutout.
+ * Use the system-bar padding modifiers from
+ * `androidx.compose.foundation.layout` (exposed here as colorDroid* aliases)
+ * so interactive content stays clear of the system bars and the display
+ * cutout.
  */
 object ColorDroidSystemBars {
 
     fun applyTo(activity: Activity, darkTheme: Boolean) {
         val window = activity.window
 
-        // Transparent bars: content draws behind them (edge-to-edge).
-        window.statusBarColor = android.graphics.Color.TRANSPARENT
-        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        // Edge-to-edge: content draws behind the system bars.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        val decorView = window.decorView
-        var visibility = decorView.systemUiVisibility
-        visibility = visibility or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-        visibility = visibility or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-        visibility = visibility or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-        // Light icons on light surfaces, dark icons on dark surfaces.
-        if (!darkTheme) {
-            visibility = visibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        } else {
-            visibility = visibility and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+        // DS-08: transparent bars via the deprecated color setters only on
+        // legacy OS levels; on API 35+ the platform enforces edge-to-edge
+        // and these setters are both deprecated and ignored.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            @Suppress("DEPRECATION")
+            window.statusBarColor = android.graphics.Color.TRANSPARENT
+            @Suppress("DEPRECATION")
+            window.navigationBarColor = android.graphics.Color.TRANSPARENT
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            if (!darkTheme) {
-                visibility = visibility or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-            } else {
-                visibility = visibility and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
-            }
-        }
-        decorView.systemUiVisibility = visibility
+
+        // DS-08: light icons on light surfaces, dark icons on dark surfaces,
+        // through WindowInsetsControllerCompat (androidx.core) instead of
+        // the deprecated systemUiVisibility flag path.
+        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+        insetsController.isAppearanceLightStatusBars = !darkTheme
+        insetsController.isAppearanceLightNavigationBars = !darkTheme
 
         // Default cutout policy: content may extend into the cutout, but the
         // colorDroidDisplayCutoutPadding modifier keeps content clear of it.
@@ -87,53 +84,49 @@ object ColorDroidSystemBars {
  * Padding modifier that avoids the system bars (status + navigation) in
  * edge-to-edge layouts.
  */
-@Composable
 fun Modifier.colorDroidSystemBarsPadding(): Modifier =
-    windowInsetsPadding(WindowInsets.systemBars)
+    this.then(Modifier.systemBarsPadding())
 
 /**
  * Padding modifier that avoids the status bar in edge-to-edge layouts.
  */
-@Composable
 fun Modifier.colorDroidStatusBarPadding(): Modifier =
-    windowInsetsPadding(WindowInsets.statusBars)
+    this.then(Modifier.statusBarsPadding())
 
 /**
  * Padding modifier that avoids the navigation bar in edge-to-edge layouts.
  */
-@Composable
 fun Modifier.colorDroidNavigationBarPadding(): Modifier =
-    windowInsetsPadding(WindowInsets.navigationBars)
+    this.then(Modifier.navigationBarsPadding())
 
 /**
  * Padding modifier that avoids the display cutout (notch / punch-hole).
  */
-@Composable
 fun Modifier.colorDroidDisplayCutoutPadding(): Modifier =
-    windowInsetsPadding(WindowInsets.displayCutout)
+    this.then(Modifier.displayCutoutPadding())
 
 /**
  * Status bar height as [Dp], or 0.dp when there is no status bar inset.
  */
-@Composable
+@androidx.compose.runtime.Composable
 fun colorDroidStatusBarHeight(): Dp =
-    LocalWindowInsets.current.statusBars.calculateTopPadding()
+    WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /**
  * Navigation bar height as [Dp], or 0.dp when there is none.
  */
-@Composable
+@androidx.compose.runtime.Composable
 fun colorDroidNavigationBarHeight(): Dp =
-    LocalWindowInsets.current.navigationBars.calculateBottomPadding()
+    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
 /**
  * Display cutout top height as [Dp], or 0.dp when there is no cutout.
  */
-@Composable
+@androidx.compose.runtime.Composable
 fun colorDroidDisplayCutoutTop(): Dp =
-    LocalWindowInsets.current.displayCutout?.calculateTopPadding() ?: 0.dp
+    WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
 
-// Material 3 window size class breakpoints (mirrored from
+// Window size class breakpoints (mirrored from
 // androidx.compose.material3.window.sizeclass so this module does not
 // depend on that artifact):
 //   width:  compact < 600dp, medium 600-839dp, expanded >= 840dp
@@ -143,41 +136,55 @@ private const val WidthExpandedBreakpoint = 840
 private const val HeightCompactBreakpoint = 480
 private const val HeightExpandedBreakpoint = 900
 
+/** Window size classes, mirroring Material 3's classification. */
+object ColorDroidWindowSizeClass {
+    const val Compact = 0
+    const val Medium = 1
+    const val Expanded = 2
+}
+
 /**
- * ColorDroid window size class derived from the current
- * [android.content.res.Configuration], so layouts can adapt to compact /
- * medium / expanded display sizes (phones, foldables, tablets, desktop).
+ * Result of classifying the current window size. Width and height hold
+ * [ColorDroidWindowSizeClass] constants (Compact / Medium / Expanded).
+ */
+data class ColorDroidWindowSizes(val widthSizeClass: Int, val heightSizeClass: Int)
+
+/**
+ * Classifies the current window size from the given configuration so
+ * layouts can adapt to compact / medium / expanded display sizes (phones,
+ * foldables, tablets, desktop).
  *
  * Thresholds match Material 3's
  * [androidx.compose.material3.window.sizeclass.calculateWindowSizeClass].
  */
-@Composable
-fun ColorDroidWindowSizeClass(): WindowSizeClass {
-    val configuration = LocalConfiguration.current
-    val widthSizeClass = when {
-        configuration.screenWidthDp < WidthCompactBreakpoint ->
-            WindowWidthSizeClass.Compact
-        configuration.screenWidthDp < WidthExpandedBreakpoint ->
-            WindowWidthSizeClass.Medium
-        else -> WindowWidthSizeClass.Expanded
-    }
-    val heightSizeClass = when {
-        configuration.screenHeightDp < HeightCompactBreakpoint ->
-            WindowHeightSizeClass.Compact
-        configuration.screenHeightDp < HeightExpandedBreakpoint ->
-            WindowHeightSizeClass.Medium
-        else -> WindowHeightSizeClass.Expanded
-    }
-    return WindowSizeClass(
-        widthSizeClass = widthSizeClass,
-        heightSizeClass = heightSizeClass
+fun colorDroidWindowSizes(configuration: android.content.res.Configuration): ColorDroidWindowSizes =
+    ColorDroidWindowSizes(
+        widthSizeClass = when {
+            configuration.screenWidthDp < WidthCompactBreakpoint -> ColorDroidWindowSizeClass.Compact
+            configuration.screenWidthDp < WidthExpandedBreakpoint -> ColorDroidWindowSizeClass.Medium
+            else -> ColorDroidWindowSizeClass.Expanded
+        },
+        heightSizeClass = when {
+            configuration.screenHeightDp < HeightCompactBreakpoint -> ColorDroidWindowSizeClass.Compact
+            configuration.screenHeightDp < HeightExpandedBreakpoint -> ColorDroidWindowSizeClass.Medium
+            else -> ColorDroidWindowSizeClass.Expanded
+        },
     )
-}
 
 /**
- * Remembers [ColorDroidWindowSizeClass] across recompositions. The value is
- * recomputed automatically when the configuration changes.
+ * Remembers the current [ColorDroidWindowSizes] across recompositions. The
+ * value is recomputed automatically when the configuration changes (the
+ * remember is keyed on [configuration], DS-11).
+ *
+ * DS-11 note: window metrics (androidx.window's
+ * `WindowMetricsCalculator`) would be more precise on multi-window/foldable
+ * devices, but that artifact is not part of this module's dependencies, so
+ * the classification stays on [android.content.Configuration] screen dp
+ * sizes — the same thresholds Material 3 uses for its configuration-based
+ * fallback.
  */
-@Composable
-fun rememberColorDroidWindowSizeClass(): WindowSizeClass =
-    remember { ColorDroidWindowSizeClass() }
+@androidx.compose.runtime.Composable
+fun rememberColorDroidWindowSizes(): ColorDroidWindowSizes {
+    val configuration = LocalConfiguration.current
+    return androidx.compose.runtime.remember(configuration) { colorDroidWindowSizes(configuration) }
+}
