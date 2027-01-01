@@ -50,7 +50,7 @@ Gradle 9.3.1 · AGP 9.1.1 · Kotlin 2.2.10 · KSP 2.3.6 · Compose BOM 2024.10.0
 
 ## 7. CI/CD (Phase 0.5)
 
-`.github/workflows/android-ci.yml` created: wrapper-validation → Temurin 17 → SDK 37 → assembleDebug (+SHA-256 artifact) → testDebugUnitTest (always-upload reports) → lintDebug (always-upload) → CycloneDX SBOM → PR dependency-review (fail-high) → least-privilege permissions. **Status: WIRED, NOT EXECUTED** — execution requires a push, which the program's Git policy prohibits; first CI run is lint's first independent evidence.
+.github/workflows/android-ci.yml wired and **EXECUTED GREEN** - first run 53132489253 (commit ded35cc, 2027-01-01): **all 16 steps success in 6m33s** after five evidence-backed CI corrections (dependency-review action removed - upstream 404; setup-android action dropped - obsolete tools package; sdkmanager via ANDROID_HOME absolute path; platforms;android-37.0 minor-API package; gradlew exec bit restored; **Temurin 21** - Robolectric SDK 37 sandbox requires Java 21+). Verified from CI's own artifacts: **101 tests / 0 failures / 0 skipped**, lint gate success, wrapper-validation accepted the committed jar, SBOM artifact CycloneDX 1.6 with **424 components** (both modules; local app-only verification was 416). Run URL: https://github.com/SokolSaitiAlb/ColorDroid/actions/runs/53132489253. Each CI correction committed with its first-run evidence; setup-java migrated v4->v5; Node-20 deprecation annotation on checkout/upload-artifact/wrapper-validation noted as cosmetic follow-up.
 
 ## 8. Security & privacy (Phase 0.7)
 
