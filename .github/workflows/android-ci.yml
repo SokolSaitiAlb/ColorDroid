@@ -11,7 +11,7 @@
 #     Gradle 9.3.1 / AGP 9.1.1 / Kotlin 2.2.10 are all JDK-17-compatible;
 #     the local JetBrains Runtime 25 is a workstation constraint (it is what
 #     Android Studio bundles on the dev machine), not a project constraint.
-#     A pinned Temurin 17 keeps CI reproducible and independent of whatever
+#     A pinned Temurin (currently 21 - see the REVISED decision below) keeps CI reproducible and independent of whatever
 #     JVM happens to be installed on a laptop. JAVA_HOME is set explicitly
 #     through actions/setup-java so ./gradlew cannot pick up another JVM.
 #
@@ -69,12 +69,18 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
 
-      # Decision (a): Temurin 17; JAVA_HOME pinned via setup-java.
-      - name: Set up JDK 17 (Temurin)
-        uses: actions/setup-java@v4
+      # Decision (a), REVISED 2027-01-01: Temurin 21. Robolectric's default
+      # sandbox for our target SDK 37 requires Java 21+ (first-run evidence,
+      # run 53131859966: "Android SDK 37 requires Java 21 (have Java 17)"
+      # blocked LauncherRoleManagerTest's 13 tests at class level). Gradle
+      # 9.3.1 / AGP 9.1.1 / Kotlin 2.2.10 all support Java 21. JAVA_HOME is
+      # pinned via setup-java@v5 (v4 is deprecated) so ./gradlew cannot pick
+      # up another JVM.
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       # Deterministic SDK: the hosted runner ships the Android SDK +
       # cmdline-tools preinstalled (ANDROID_HOME set), so no setup action is
