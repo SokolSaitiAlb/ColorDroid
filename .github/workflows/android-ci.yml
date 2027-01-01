@@ -176,13 +176,13 @@ jobs:
             docs/security/SBOM.sha256
           if-no-files-found: error
 
-      # Decision (c): GitHub-advisory diff gate for PRs only; does not fail
-      # for a missing advisory record — full scans are the durable mechanism.
-      - name: Dependency review (PR diff vs GitHub advisories)
-        if: github.event_name == 'pull_request'
-        uses: actions/dependency-review@v4
-        with:
-          fail-on-severity: high
+      # Decision (c), REVISED 2027-01-01: the PR dependency-diff gate was
+      # removed because the actions/dependency-review repository no longer
+      # exists upstream (404 at job setup - first CI run evidence, run
+      # 53131048482). The durable vulnerability mechanism remains a
+      # scheduled/periodic OWASP dependency-check, which is tracked as a
+      # deferred recommendation in the finding register. No advisory-diff
+      # gate is provided until a maintained replacement action is verified.
 
   # Verification notes for task names (Phase 0.5 task 3):
   # - :app:assembleDebug / :app:testDebugUnitTest / :app:lintDebug are the
