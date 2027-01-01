@@ -27,10 +27,14 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Local-first notes persistence (Phase 4).
@@ -90,6 +94,18 @@ abstract class NotesDatabase : RoomDatabase() {
 class NotesRepository internal constructor(private val dao: NoteDao) {
 
     /**
+     * DEV-01: application-scoped writer. UI code must never own the
+     * coroutine a DB write runs in — a `rememberCoroutineScope()` dies with
+     * the composition, so a save launched there is cancelled mid-flight the
+     * moment the editor closes ("coroutine scope left the composition").
+     * Writes go through [createAsync]/[updateAsync]/[deleteAsync]/
+     * [setPinnedAsync]/[setArchivedAsync], which launch into THIS scope and
+     * return immediately; the suspend API below stays for tests and
+     * programmatic callers that need to await the result.
+     */
+    private val writeScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
      * Test seam (suite 6, Wave 3b): the production entry point keeps
      * building the disk-backed [NotesDatabase] from [context], while
      * tests inject a [NoteDao] backed by an in-memory database through
@@ -123,6 +139,83 @@ class NotesRepository internal constructor(private val dao: NoteDao) {
 
     suspend fun setArchived(note: NoteEntity, archived: Boolean) =
         update(note.copy(isArchived = archived))
+
+    // ---- DEV-01: fire-and-forget writers used by the UI ---------------------
+    //
+    // Each launches into [writeScope] (never the caller's composition scope)
+    // and returns immediately, so closing the editor mid-save can no longer
+    // cancel the write. Errors are delivered to [onError] (from a background
+    // thread — the UI posts them to the main looper); success to [onSuccess].
+
+    /** Persists a new note without tying the write to the caller's scope. */
+    fun createAsync(
+        title: String,
+        body: String,
+        folderLabel: String? = null,
+        onSuccess: (Long) -> Unit = {},
+        onError: (Throwable) -> Unit = {},
+    ) {
+        writeScope.launch {
+            try {
+                val id = dao.insert(NoteEntity(title = title, body = body, folderLabel = folderLabel))
+                onSuccess(id)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Throwable) {
+                onError(failure)
+            }
+        }
+    }
+
+    /** Persists an edit without tying the write to the caller's scope. */
+    fun updateAsync(
+        note: NoteEntity,
+        onSuccess: () -> Unit = {},
+        onError: (Throwable) -> Unit = {},
+    ) {
+        writeScope.launch {
+            try {
+                dao.update(note.copy(updatedAtMs = System.currentTimeMillis()))
+                onSuccess()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Throwable) {
+                onError(failure)
+            }
+        }
+    }
+
+    /** Deletes a note without tying the write to the caller's scope. */
+    fun deleteAsync(note: NoteEntity, onError: (Throwable) -> Unit = {}) {
+        writeScope.launch {
+            try {
+                dao.delete(note)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Throwable) {
+                onError(failure)
+            }
+        }
+    }
+
+    /** Pins/unpins a note without tying the write to the caller's scope. */
+    fun setPinnedAsync(note: NoteEntity, pinned: Boolean, onError: (Throwable) -> Unit = {}) {
+        updateAsync(note.copy(isPinned = pinned), onError = onError)
+    }
+
+    /**
+     * Archives/unarchives a note without tying the write to the caller's
+     * scope; [onSuccess] lets the UI react after the write is durable
+     * (e.g. leave the Archived section after unarchiving — DEV-02).
+     */
+    fun setArchivedAsync(
+        note: NoteEntity,
+        archived: Boolean,
+        onSuccess: () -> Unit = {},
+        onError: (Throwable) -> Unit = {},
+    ) {
+        updateAsync(note.copy(isArchived = archived), onSuccess = onSuccess, onError = onError)
+    }
 
     companion object {
         @Volatile

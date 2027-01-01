@@ -16,6 +16,8 @@
 
 package com.colordroid.app.notes
 
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,13 +40,12 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -54,6 +55,21 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.colordroid.designsystem.components.ColorDroidText
+import kotlinx.coroutines.delay
+
+/** DEV-02: the shared search filter for both the active and archived lists. */
+internal fun filterNotes(notes: List<NoteEntity>, query: String): List<NoteEntity> =
+    if (query.isBlank()) {
+        notes
+    } else {
+        notes.filter {
+            it.title.contains(query, ignoreCase = true) ||
+                it.body.contains(query, ignoreCase = true)
+        }
+    }
+
+/** DEV-04: how long a save-failure banner stays visible before auto-dismissing. */
+private const val ERROR_BANNER_TIMEOUT_MS = 5_000L
 
 /**
  * ColorDroid Notes (Phase 4): local-first list, editor, pin and archive
@@ -63,12 +79,21 @@ import com.colordroid.designsystem.components.ColorDroidText
  * APP-05: delete requires an explicit confirmation, archived notes are
  * reachable through an in-app toggle, and save failures surface as a
  * visible message instead of a silent swallow.
+ *
+ * DEV-01: every DB write goes through the repository's application-scoped
+ * writer ([NotesRepository.createAsync] and friends) — no write is ever
+ * launched into a composition-owned coroutine, so closing the editor mid-save
+ * can no longer cancel it ("coroutine scope left the composition").
+ * DEV-02: search filters the selected section, and the empty states say which
+ * section they describe — an exact match in Notes is never reported as
+ * "No matches" merely because the Archived section is empty. Unarchiving
+ * returns to the Notes section so the note the user just restored is in view.
+ * DEV-04: the error banner auto-dismisses and clears on the next success.
  */
 @Composable
 fun NotesScreen(onClose: () -> Unit) {
     val context = LocalContext.current
     val repository = remember { NotesRepository.getInstance(context) }
-    val scope = rememberCoroutineScope()
     val notes by repository.notes.collectAsState(initial = emptyList())
     val archivedNotes by repository.archived.collectAsState(initial = emptyList())
     var query by remember { mutableStateOf("") }
@@ -77,6 +102,21 @@ fun NotesScreen(onClose: () -> Unit) {
     var showArchived by remember { mutableStateOf(false) }
     var pendingDelete by remember { mutableStateOf<NoteEntity?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    // The repository's writer callbacks fire on its IO dispatcher; Compose
+    // state is marshalled back to the main looper here (DEV-01).
+    val mainHandler = remember { Handler(Looper.getMainLooper()) }
+    val showError: (String) -> Unit = { message -> mainHandler.post { errorMessage = message } }
+
+    // DEV-04: the save-failure banner never sticks — it auto-dismisses after
+    // a timeout, is replaced by newer errors, and the next successful save
+    // clears it immediately (repository onSuccess -> errorMessage = null).
+    LaunchedEffect(errorMessage) {
+        if (errorMessage != null) {
+            delay(ERROR_BANNER_TIMEOUT_MS)
+            errorMessage = null
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -180,7 +220,8 @@ fun NotesScreen(onClose: () -> Unit) {
                     notes = archivedNotes,
                     query = query,
                     repository = repository,
-                    onError = { errorMessage = it },
+                    onError = showError,
+                    onUnarchived = { mainHandler.post { showArchived = false } },
                     onEdit = { editing = it; showEditor = true },
                 )
             } else {
@@ -202,14 +243,7 @@ fun NotesScreen(onClose: () -> Unit) {
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                val filtered = if (query.isBlank()) {
-                    notes
-                } else {
-                    notes.filter {
-                        it.title.contains(query, ignoreCase = true) ||
-                            it.body.contains(query, ignoreCase = true)
-                    }
-                }
+                val filtered = filterNotes(notes, query)
 
                 if (filtered.isEmpty()) {
                     Box(
@@ -218,8 +252,10 @@ fun NotesScreen(onClose: () -> Unit) {
                             .padding(32.dp),
                         contentAlignment = Alignment.Center,
                     ) {
+                        // DEV-02: the message names its section — an empty
+                        // Notes section is "no notes", not "no matches".
                         ColorDroidText(
-                            if (query.isBlank()) "No notes yet" else "No matches for \"$query\"",
+                            if (notes.isEmpty()) "No notes yet" else "No matches for \"$query\"",
                             style = MaterialTheme.typography.bodyLarge,
                         )
                     }
@@ -229,7 +265,7 @@ fun NotesScreen(onClose: () -> Unit) {
                             NoteRow(
                                 note = note,
                                 repository = repository,
-                                onError = { errorMessage = it },
+                                onError = showError,
                                 onEdit = { editing = note; showEditor = true },
                                 onDelete = { pendingDelete = note },
                             )
@@ -244,7 +280,8 @@ fun NotesScreen(onClose: () -> Unit) {
         NoteEditorDialog(
             note = editing,
             repository = repository,
-            onError = { errorMessage = it },
+            onError = showError,
+            onSaved = { mainHandler.post { errorMessage = null } },
             onDismiss = { showEditor = false; editing = null },
         )
     }
@@ -264,9 +301,8 @@ fun NotesScreen(onClose: () -> Unit) {
                 TextButton(onClick = {
                     val target = note
                     pendingDelete = null
-                    scope.launch {
-                        runCatching { repository.delete(target) }
-                            .onFailure { errorMessage = "Couldn't delete note: ${it.message}" }
+                    repository.deleteAsync(target) { failure ->
+                        showError("Couldn't delete note: ${failure.message}")
                     }
                 }) { Text("Delete") }
             },
@@ -283,16 +319,10 @@ private fun ArchivedList(
     query: String,
     repository: NotesRepository,
     onError: (String) -> Unit,
+    onUnarchived: () -> Unit,
     onEdit: (NoteEntity) -> Unit,
 ) {
-    val filtered = if (query.isBlank()) {
-        notes
-    } else {
-        notes.filter {
-            it.title.contains(query, ignoreCase = true) ||
-                it.body.contains(query, ignoreCase = true)
-        }
-    }
+    val filtered = filterNotes(notes, query)
     if (filtered.isEmpty()) {
         Box(
             modifier = Modifier
@@ -300,8 +330,13 @@ private fun ArchivedList(
                 .padding(32.dp),
             contentAlignment = Alignment.Center,
         ) {
+            // DEV-02: an empty Archived section is "no archived notes" —
+            // never "No matches" for a query that nothing existed to match.
+            // The device FAIL this fixes: after unarchiving, the user stayed
+            // on this (now empty) section and read "No matches for "Phase""
+            // for their note sitting one section away.
             ColorDroidText(
-                if (query.isBlank()) "No archived notes" else "No matches for \"$query\"",
+                if (notes.isEmpty()) "No archived notes" else "No matches for \"$query\"",
                 style = MaterialTheme.typography.bodyLarge,
             )
         }
@@ -314,6 +349,9 @@ private fun ArchivedList(
                     onError = onError,
                     onEdit = { onEdit(note) },
                     onDelete = { onError("Delete is available from the active notes list.") },
+                    // DEV-02: unarchiving from this section returns to the
+                    // Notes section, where the restored note is now visible.
+                    onUnarchived = onUnarchived,
                 )
             }
         }
@@ -327,8 +365,8 @@ private fun NoteRow(
     onError: (String) -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onUnarchived: () -> Unit = {},
 ) {
-    val scope = rememberCoroutineScope()
     Surface(
         onClick = onEdit,
         modifier = Modifier
@@ -356,9 +394,8 @@ private fun NoteRow(
                 Switch(
                     checked = note.isPinned,
                     onCheckedChange = { checked ->
-                        scope.launch {
-                            runCatching { repository.setPinned(note, checked) }
-                                .onFailure { onError("Couldn't update note: ${it.message}") }
+                        repository.setPinnedAsync(note, checked) { failure ->
+                            onError("Couldn't update note: ${failure.message}")
                         }
                     },
                 )
@@ -368,9 +405,12 @@ private fun NoteRow(
                 Switch(
                     checked = note.isArchived,
                     onCheckedChange = { checked ->
-                        scope.launch {
-                            runCatching { repository.setArchived(note, checked) }
-                                .onFailure { onError("Couldn't update note: ${it.message}") }
+                        repository.setArchivedAsync(
+                            note = note,
+                            archived = checked,
+                            onSuccess = { if (!checked) onUnarchived() },
+                        ) { failure ->
+                            onError("Couldn't update note: ${failure.message}")
                         }
                     },
                 )
@@ -398,9 +438,9 @@ private fun NoteEditorDialog(
     note: NoteEntity?,
     repository: NotesRepository,
     onError: (String) -> Unit,
+    onSaved: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     var title by remember(note) { mutableStateOf(note?.title ?: "") }
     var body by remember(note) { mutableStateOf(note?.body ?: "") }
 
@@ -414,15 +454,24 @@ private fun NoteEditorDialog(
                 IconButton(
                     onClick = {
                         // APP-05: save failures surface as a visible
-                        // message, never a silent swallow.
-                        scope.launch {
-                            runCatching {
-                                if (note == null) {
-                                    repository.create(title = title, body = body)
-                                } else {
-                                    repository.update(note.copy(title = title, body = body))
-                                }
-                            }.onFailure { onError("Couldn't save note: ${it.message}") }
+                        // message, never a silent swallow. DEV-01: the
+                        // write runs in the repository's application scope,
+                        // so dismissing this dialog cannot cancel it.
+                        if (note == null) {
+                            repository.createAsync(
+                                title = title,
+                                body = body,
+                                onSuccess = { onSaved() },
+                            ) { failure ->
+                                onError("Couldn't save note: ${failure.message}")
+                            }
+                        } else {
+                            repository.updateAsync(
+                                note = note.copy(title = title, body = body),
+                                onSuccess = { onSaved() },
+                            ) { failure ->
+                                onError("Couldn't save note: ${failure.message}")
+                            }
                         }
                         onDismiss()
                     },

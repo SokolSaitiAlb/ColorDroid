@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -58,10 +59,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.colordroid.designsystem.components.ColorDroidText
 
@@ -116,6 +120,17 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            // DEV-05: TalkBack cannot perform the swipe-up gesture, so the
+            // drawer gets an explicit custom accessibility action on the
+            // home-screen root node. The gesture stays for sighted users.
+            .semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(label = "Open app drawer") {
+                        onOpenDrawer()
+                        true
+                    },
+                )
+            }
             .pointerInput(Unit) {
                 detectDragGestures(
                     onDrag = { change, dragAmount ->
@@ -288,6 +303,12 @@ fun AppIcon(app: LauncherApp, onClick: () -> Unit, modifier: Modifier = Modifier
         ColorDroidText(
             text = app.label,
             style = MaterialTheme.typography.labelSmall,
+            // DEV-06: at 200% font scale an unconstrained label wrapped one
+            // character per line in the dock. One line, ellipsized, and
+            // capped at the 56dp icon-box width.
+            modifier = Modifier.widthIn(max = 56.dp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -352,6 +373,10 @@ fun FolderIcon(
         ColorDroidText(
             text = folder.title,
             style = MaterialTheme.typography.labelSmall,
+            // DEV-06: same single-line ellipsis contract as [AppIcon].
+            modifier = Modifier.widthIn(max = 56.dp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

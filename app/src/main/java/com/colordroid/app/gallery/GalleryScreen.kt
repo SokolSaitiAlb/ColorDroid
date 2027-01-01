@@ -18,6 +18,7 @@ package com.colordroid.app.gallery
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,11 +48,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
@@ -64,6 +68,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.util.Size
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
@@ -214,6 +219,19 @@ fun GalleryScreen(onClose: () -> Unit) {
 @Composable
 private fun MediaTile(item: GalleryRepository.MediaItem) {
     val context = LocalContext.current
+    // DEV-03: load the framework thumbnail off the main thread (API 29+),
+    // through the bounded cache. null -> filename-text fallback tile.
+    val thumbnail by produceState<ImageBitmap?>(initialValue = null, item.uri) {
+        value = Thumbnails.load(key = item.uri.toString()) { key ->
+            if (Build.VERSION.SDK_INT >= 29) {
+                context.contentResolver
+                    .loadThumbnail(key.toUri(), Size(256, 256), null)
+                    .asImageBitmap()
+            } else {
+                null // minSdk 24: no framework thumbnail API below API 29.
+            }
+        }
+    }
     Box(
         modifier = Modifier
             .aspectRatio(1f)
@@ -226,16 +244,26 @@ private fun MediaTile(item: GalleryRepository.MediaItem) {
             .clickable { openWithViewer(context, item) },
         contentAlignment = Alignment.Center,
     ) {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                ColorDroidText(
-                    text = if (item.isVideo) "▶ ${item.displayName}" else item.displayName,
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.padding(4.dp),
-                )
+        val bitmap = thumbnail
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = null, // label carries meaning
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+            )
+        } else {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    ColorDroidText(
+                        text = if (item.isVideo) "▶ ${item.displayName}" else item.displayName,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(4.dp),
+                    )
+                }
             }
         }
     }

@@ -20,8 +20,20 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -224,5 +236,101 @@ class NotesRepositoryTest {
         }
 
         assertThat(thrown).isNotNull()
+    }
+
+    // ---- DEV-01: UI writes survive the caller's composition scope --------------------
+
+    // These tests await REAL work on the repository's Dispatchers.IO writer
+    // scope, so they use runBlocking (real time) — runTest's virtual clock
+    // would elapse any withTimeout instantly without the IO write landing.
+
+    @Test
+    fun createAsync_persistsEvenWhenTheCallerScopeIsCancelled() = runBlocking {
+        // The device FAIL (T06, bug 1): the save coroutine lived in a
+        // rememberCoroutineScope that died with the editor dialog, so the
+        // write was cancelled mid-flight. createAsync launches into the
+        // repository's own application scope instead — cancelling the caller
+        // immediately after the call must NOT cancel the write.
+        val callerScope = CoroutineScope(Dispatchers.Default)
+        val callerJob = callerScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            repository.createAsync(title = "Survivor", body = "kept")
+        }
+
+        callerJob.cancelAndJoin()
+
+        withTimeout(5_000) { awaitNoteWithTitle("Survivor") }
+        callerScope.cancel()
+    }
+
+    @Test
+    fun createAsync_reportsWriteFailureThroughOnError_notToTheCaller() = runBlocking {
+        // The write failure comes from a DAO whose insert always throws —
+        // deterministic (a closed Robolectric in-memory DB can block the
+        // second connection instead of throwing on the async path).
+        val failingDao = object : NoteDao {
+            override fun observeNotes(): Flow<List<NoteEntity>> = flowOf(emptyList())
+            override suspend fun getNote(id: Long): NoteEntity? = null
+            override suspend fun insert(note: NoteEntity): Long =
+                throw IllegalStateException("doomed")
+
+            override suspend fun update(note: NoteEntity) = throw IllegalStateException("doomed")
+            override suspend fun delete(note: NoteEntity) = throw IllegalStateException("doomed")
+        }
+        val doomedRepository = NotesRepository(failingDao)
+
+        val reported = CompletableDeferred<Throwable?>()
+        val callerScope = CoroutineScope(Dispatchers.Default)
+        val callerJob = callerScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            doomedRepository.createAsync(
+                title = "Doomed",
+                body = "unwritable",
+                onError = { reported.complete(it) },
+            )
+        }
+        callerJob.cancelAndJoin()
+
+        val thrown = withTimeout(5_000) { reported.await() }
+
+        assertThat(thrown).isInstanceOf(IllegalStateException::class.java)
+        callerScope.cancel()
+    }
+
+    @Test
+    fun updateAsync_reportsSuccessThroughOnSuccess() = runBlocking {
+        val id = newNote("Editable")
+        val note = dao.getNote(id)!!
+
+        val saved = CompletableDeferred<Unit>()
+        val callerScope = CoroutineScope(Dispatchers.Default)
+        val callerJob = callerScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            // No suspension in the caller body before updateAsync: the whole
+            // point is that the WRITE leaves the caller's scope immediately.
+            repository.updateAsync(
+                note = note.copy(title = "Edited"),
+                onSuccess = { saved.complete(Unit) },
+            )
+        }
+        callerJob.cancelAndJoin()
+
+        withTimeout(5_000) { saved.await() }
+
+        assertThat(dao.getNote(id)?.title).isEqualTo("Edited")
+        callerScope.cancel()
+    }
+
+    /**
+     * Polls the notes flow on real time (each [kotlinx.coroutines.flow.first]
+     * re-runs the query), so the assertion never depends on Room's
+     * invalidation-tracker re-emission timing under Robolectric.
+     */
+    private suspend fun awaitNoteWithTitle(title: String): List<NoteEntity> {
+        var notes: List<NoteEntity> = emptyList()
+        while (notes.none { it.title == title }) {
+            notes = repository.notes.first()
+            if (notes.none { it.title == title }) {
+                delay(50)
+            }
+        }
+        return notes
     }
 }
