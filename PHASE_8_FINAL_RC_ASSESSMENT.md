@@ -129,3 +129,20 @@ No Git operations were performed beyond read-only inspection (`git status`, `git
 
 ---
 *No Git operations were performed. Files left uncommitted. Owner authorization required for commits, build execution, device validation, and release signing.*
+---
+
+## Post-audit corrections (stabilization program, 2027-01-01)
+
+Appended by the ARCH-27 documentation truth sweep; the RC assessment above was honest when written (NOT RUN was never converted to PASS) and its "RC NOT READY" verdict was **correct and remains correct** — device validation is still blocked. Corrections and current ground truth:
+
+| Item above | Correction / current state |
+|---|---|
+| "Back press and the Home intent collapse overlays" (integration summary) | **Wrong at publication** — `onNewIntent` was empty (ARCH-08). Fixed in Wave 2a and verified in its STEP E review; device check pending (Phase 0.6 BLOCKED). |
+| "Stable navigation PASS (code review) — overlay state machine, back handling, home intent" | Downgraded to PARTIAL at audit time; now genuinely code-verified plus unit-tested (ViewModel suite 3), pending device. |
+| "Stable persistence PASS (code review) — Room v1 + DataStore with validated reads" | Superseded by real evidence: schema JSONs exported, indices/FKs added (ARCH-14), bootstrap contract unit-tested (suite 1); SEC-04 themePreset validation remains an OPEN gap pinned by a named test. |
+| "Widget hosting deferred (ADR-003)" | ADR-003 never existed — corrected per `docs/adr/README.md` (register follow-up, not an ADR). |
+| Build instructions "Gradle 8.14.1 / AGP 8.14.0 / Kotlin 2.1.20" and the wrapper generation command | **Stale** — actual stack is Gradle 9.3.1 wrapper (committed and CI-validated), AGP 9.1.1, Kotlin 2.2.10; see README "Building and testing". |
+| "Successful RC compilation — NOT MET" | Now met: `:app:assembleDebug` green; 101/101 unit tests pass; CI pipeline wired (wrapper validation, artifact + SBOM uploads, dependency review). **Device verification and lint-first-run evidence remain NOT MET.** |
+| "Test reports — NOT MET" | Partially met: 101 unit-test reports exist (11 suites, 0 failures); instrumentation reports remain NOT MET (no device). |
+| "Dependency inventory PASS — version catalog is the single dependency source" | **Corrected** — CycloneDX 3.6.1 is registered in the root build as a literal (not the catalog, deliberately, since the catalog was concurrently owned); see `docs/security/DEPENDENCY_AUDIT.md` and register SBOM-L1/L2/L3 for SBOM limitations. |
+| Verification matrix rows still accurate today | Compilation/device/security-scan rows: device validation and vulnerability scanning (beyond advisory review) remain NOT RUN — never upgrade them without evidence. |

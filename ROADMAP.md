@@ -46,15 +46,15 @@ Track B must not block ordinary Track A application work unless a feature explic
 
 | Phase | Name | Main deliverable | Status |
 |---|---|---|---|
-| 0 | Technical Feasibility & Source Audit | Evidence-backed feasibility, platform, Shizuku, and licensing report | Authorized — not yet audited |
-| 1 | Design System & ColorDroid UI Foundation | Original design tokens, components, typography, themes, and motion foundations | Not started |
-| 2 | Launcher + Theme Engine | Installable launcher prototype and user-controlled theme engine | Not started |
-| 3 | Settings + Control Center | Settings companion surfaces and supported quick-control experience | Not started |
-| 4 | Gallery + File Manager + Notes | Three independently implemented productivity/media applications | Not started |
-| 5 | Clock + Weather + Music | Clock, weather, and music applications | Not started |
-| 6 | Aqua Dynamics + Motion Engine | Contextual activity surface and shared motion/transition system | Not started |
-| 7 | Shizuku Bridge | Optional permission-aware bridge for individually verified operations | Not started — Phase 0 gate |
-| 8 | Integration & Pixel 8a Validation | Integrated build, compatibility matrix, test evidence, and release-readiness report | Not started |
+| 0 | Technical Feasibility & Source Audit | Evidence-backed feasibility, platform, Shizuku, and licensing report | **Complete** — three independent audits integrated (`docs/audit/MASTER_BLOCKERS_REGISTER.md`); Shizuku formally deferred (PHASE_7) |
+| 1 | Design System & ColorDroid UI Foundation | Original design tokens, components, typography, themes, and motion foundations | **Delivered** — `:designsystem` module; token consolidation completed in the stabilization program |
+| 2 | Launcher + Theme Engine | Installable launcher prototype and user-controlled theme engine | **Delivered** — with the audit-corrected wiring (factory, home intent, live search, theme engine); device validation pending |
+| 3 | Settings + Control Center | Settings companion surfaces and supported quick-control experience | **Delivered** — real writes behind WRITE_SETTINGS, honest handoff labels |
+| 4 | Gallery + File Manager + Notes | Three independently implemented productivity/media applications | **Delivered** — contextual media permissions; SAF listing bug fixed in stabilization |
+| 5 | Clock + Weather + Music | Clock, weather, and music applications | **Delivered** — honest no-provider weather; alarms/playback deferred |
+| 6 | Aqua Dynamics + Motion Engine | Contextual activity surface and shared motion/transition system | **Delivered** — capsule + Compose tests; system-wide dynamic island documented as not feasible |
+| 7 | Shizuku Bridge | Optional permission-aware bridge for individually verified operations | **Deferred** (PHASE_7_SHIZUKU_DEFERRED.md) |
+| 8 | Integration & Pixel 8a Validation | Integrated build, compatibility matrix, test evidence, and release-readiness report | **Partial** — integration, 101 unit tests, CI and SBOM complete; **device validation BLOCKED** (no Pixel 8a attached, Phase 0.6) |
 
 ---
 

@@ -1,0 +1,1 @@
+01-01 09:57:35.229  1563  4525 I ActivityTaskManager: START u0 {act=android.app.role.action.REQUEST_ROLE xflg=0x4 pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.role.ui.RequestRoleActivi

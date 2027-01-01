@@ -106,3 +106,19 @@ Phase 3 (Settings + Control Center) can proceed: the DataStore settings reposito
 
 ---
 *No Git operations were performed. Files left uncommitted. Owner authorization required for commits.*
+---
+
+## Post-audit corrections (stabilization program, 2027-01-01)
+
+This addendum is appended by the ARCH-27 documentation truth sweep. Claims in the body above were honest at publication time (compilation was NOT RUN) but the stabilization audits found several of them contradicted by code; the original wording is preserved above, the corrections are recorded here. Ground truth: `docs/audit/MASTER_BLOCKERS_REGISTER.md`; review evidence: `docs/audit/APPENDIX_WAVE*_INDEPENDENT_REVIEW.md`.
+
+| Claim above | Status at publication (audit-verified) | Resolution |
+|---|---|---|
+| "Home intent collapse (onNewIntent) — Implemented (hooks wired; overlay reset delegated to VM)" | **Wrong** — `onNewIntent` was an empty override; the hook was never invoked | Wave 2a (ARCH-08): `onNewIntent` calls `viewModel.onHomeIntentReceived()`; verified in STEP E review. Device re-check pending (Phase 0.6 BLOCKED). |
+| "Gesture navigation (swipe up for drawer) — Implemented" | **Did not compile** — `detectDragGestures(onDragEnd = { dragAmount -> ... })` has wrong lambda arity and no drag accumulation | Wave 0 (ARCH-02): accumulate + consume + dp threshold via `LocalDensity`; device check pending. |
+| "Icon decode (Drawable to ImageBitmap, off main thread) — Implemented - LauncherApp.kt" | **Wrong** — `asLauncherImageBitmap` did not exist anywhere; `LauncherApp.kt` carried a conflicting model that broke compilation | Wave 0 (ARCH-01): model rewritten to the repository/UI shape with `Drawable.asLauncherImageBitmap(size)`. |
+| "Light / Dark / System theme selection — Implemented" and "Wallpaper-aware dynamic color (... opt-in) — Implemented" | **Wrong in effect** — ThemeEngine was dead code; `ColorDroidTheme` used defaults (system dark, dynamic color unconditionally on); theme-mode rows were not clickable | Wave 2b (DS-07 theme API) + coordinator integration: `LauncherRoot` passes `ThemeEngine.resolveDarkTheme(...)` / `ThemeEngine.colorScheme(...)`; rows made selectable. Device check pending. |
+| "Default launcher role request (RoleManager.ROLE_HOME) — Implemented" | **Wrong** — `LauncherRoleManager` had zero callers; the fallback intent opened the competing home app | Wave 2a (ARCH-12): role request launched on first composition; fallback = `Settings.ACTION_HOME_SETTINGS`; unit-tested (suite 5). Device check pending. |
+| "widget hosting ... (ADR-003 deferred ...)" | **ADR-003 never existed** | Corrected per `docs/adr/README.md`: widget hosting is a documented follow-up in the program register; do not cite ADR-003. |
+| Build toolchain "(Gradle 8.14.1 / AGP 8.14.0 / Kotlin 2.1.20)" (also PHASE_8 section 4 wrapper command) | **Stale** | Actual stack: Gradle 9.3.1 wrapper (included), AGP 9.1.1, Kotlin 2.2.10, KSP 2.3.6; build instructions in README "Building and testing". |
+| "Compilation NOT RUN" | Honest at publication | Superseded: `:app:assembleDebug` is green and 101 unit tests pass (CHANGELOG Unreleased). Device validation remains NOT RUN (Phase 0.6 BLOCKED). |

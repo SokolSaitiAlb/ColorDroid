@@ -1,8 +1,8 @@
 # Architecture overview
 
-## Current state
+## Current state (updated during the stabilization program)
 
-This document describes a proposed architecture. The initial repository does not yet implement these modules.
+Two modules are **implemented**: `:designsystem` (original ColorDroid design tokens — color/spacing/shape/elevation/motion/type — plus the Compose `ColorDroidTheme` and shared components) and `:app` (launcher with home grid/dock/drawer/search/folders behind a sealed overlay state machine, theme engine over DataStore-backed settings, settings + Control Center with honest capability handoffs, gallery/files/notes/clock/weather/music, manual DI via `viewModelFactory` in `MainActivity` with a process-wide cached Room singleton). Persistence is Room v1 (workspace + notes, schema JSONs exported under `app/schemas/`) plus DataStore preferences. 101 unit tests cover the data, domain and Compose layers; CI builds, tests, lints and generates a CycloneDX SBOM. The remaining modules below (runtime, container, graphics, drivers, bridges, firmware) are **research-only placeholders** — see `docs/audit/MASTER_BLOCKERS_REGISTER.md` for verified status per claim.
 
 ## Separation of concerns
 

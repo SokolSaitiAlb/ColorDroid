@@ -1,0 +1,1 @@
+01-01 10:37:07.662  1537  1743 I ActivityTaskManager: Displayed com.albkestrel.Coloros/com.colordroid.app.MainActivity for user 0: +690ms

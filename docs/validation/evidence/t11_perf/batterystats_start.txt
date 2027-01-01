@@ -1,0 +1,5 @@
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 18.0 mAh
+  Screen on: 4m 14s 114ms (100.0%) 0x, Interactive: 4m 14s 114ms (100.0%)
+  Screen brightnesses:

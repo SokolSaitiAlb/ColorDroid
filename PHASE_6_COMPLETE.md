@@ -53,3 +53,15 @@ A normal application cannot reproduce every OEM-level dynamic island, lock-scree
 
 ---
 *No Git operations were performed.*
+---
+
+## Post-audit corrections (stabilization program, 2027-01-01)
+
+Appended by the ARCH-27 documentation truth sweep; original wording above is preserved for the audit trail. Ground truth: `docs/audit/MASTER_BLOCKERS_REGISTER.md`.
+
+| Claim above | Status at publication (audit-verified) | Current resolution |
+|---|---|---|
+| "AquaCapsule contextual surface — Implemented — Compact capsule, expand/collapse, timer/stopwatch/music state" | **Component-only at publication** — zero call sites; nothing embedded it in the launcher, and no state producer existed | The capsule is implemented and now has Compose UI tests (Wave 3b suite 9: collapsed/expand/null-state/semantics), but it is **still not embedded in `LauncherRoot` and has no state producer** — the integration gap (register ARCH-20) remains OPEN. Do not read this report's "Implemented" as launcher-visible behavior. |
+| "Expand/collapse interaction — Animated with design-system durations" | **Wrong at publication** — animations used raw `tween()`, not the motion tokens; `ColorDroidMotionEngine` had zero callers | Motion tokens exist and DS-09 (state-backed reduced motion) landed in Wave 2b, but **AquaCapsule still uses `tween()` directly and reduced motion still does not gate its animations** (verified 2027-01-01). OPEN; escalate to the app-module/design lane rather than treating this report as current. |
+| "Reduced-motion support — Implemented — `Accessibility.shouldReduceMotion()` gates durations" | **Wrong at publication** — nothing consulted it | DS-09 made the helper state-backed and used by the designsystem, but the Aqua surface itself is still not wired to it (see above). |
+| "Haptic feedback — Deferred — wire to existing haptics preference in Phase 8 integration" | Honest | Resolved beyond the claim: Wave 2a (APP-03) wired real haptics on overlay open/close and app launch, gated on the persisted preference. Device check pending. |

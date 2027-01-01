@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.albkestrel.Coloros/com.colordroid.app.MainActivity
+TotalTime: 519
+WaitTime: 521
+Complete

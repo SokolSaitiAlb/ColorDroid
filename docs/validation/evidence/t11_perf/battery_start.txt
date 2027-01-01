@@ -1,0 +1,8 @@
+
+  USB powered: true
+  Charge counter: 3466000
+  status: 2
+  level: 91
+  temperature: 311
+  Capacity level: 2
+

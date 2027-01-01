@@ -1,0 +1,706 @@
+--------- beginning of main
+01-01 09:59:24.659  1267  1267 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am force-stop com.albkestrel.Coloros'
+--------- beginning of system
+01-01 09:59:24.770  1563  4538 I ActivityManager: Force stopping com.albkestrel.Coloros appid=10398 user=0: from pid 25031
+01-01 09:59:24.776  1563  4538 I ActivityManager: Killing 24752:com.albkestrel.Coloros/u0a398 (adj 0): stop com.albkestrel.Coloros due to from pid 25031
+01-01 09:59:24.780  1563  1860 D HintManagerService: Uid gone for 10398
+01-01 09:59:24.788   651   651 W libprocessgroup: Failed to apply SCHED_QOS_NONE task profile
+01-01 09:59:24.788   651   651 E powerhal-libperfmgr: Failed to remove task profiles for tid:24778
+01-01 09:59:24.788   651   651 W libprocessgroup: Failed to apply SCHED_QOS_NONE task profile
+01-01 09:59:24.788   651   651 E powerhal-libperfmgr: Failed to remove task profiles for tid:24779
+01-01 09:59:24.789   651   651 W libprocessgroup: Failed to apply SCHED_QOS_NONE task profile
+01-01 09:59:24.789   651   651 E powerhal-libperfmgr: Failed to remove task profiles for tid:24770
+01-01 09:59:24.791  1563  4538 W ActivityTaskManager: Force removing ActivityRecord{251504045 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity t13631 f}: app died, no saved state
+01-01 09:59:24.795  1563  4538 D DifferentDisplayCheck: Focus lost for Task Task{b4870e2 #13631 type=home A=10398:com.albkestrel.Coloros nonResizable} on display 0
+01-01 09:59:24.796  2350  2370 V WindowManagerShell: Transition requested (#7727): android.os.BinderProxy@42cceee TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=13631 effectiveUid=10398 seqId=0 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=240246474 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@d763a38} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 7727 }
+01-01 09:59:24.796  1563  4538 W ActivityTaskManager: Force removing ActivityRecord{232372880 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity t13630 f}: app died, no saved state
+01-01 09:59:24.796  1563  4538 W TransitionChain: Combining appDied into #7727(CLOSE|R|0x0) from appDied
+01-01 09:59:24.797  2350  2370 V ShellDesktopMode: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+01-01 09:59:24.801  1563  2168 W UsageStatsService: Unexpected activity event reported! (com.albkestrel.Coloros/com.colordroid.app.MainActivity event : 23 instanceId : 193215374)
+01-01 09:59:24.804  1563  4538 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-01 09:59:24.804   542  2805 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400007230195080) with descriptor: '(not cached)'
+01-01 09:59:24.804  1563  4538 W ActivityStartInterceptor: Starting home with component specified, uid=0
+01-01 09:59:24.806  1563  4538 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@4a71017e does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 09:59:24.807  1563  4538 W TransitionChain: Combining startHomeAct into #7727(CLOSE|R|0x0) from appDied
+01-01 09:59:24.812  1563  4538 D CorePackageUpdate: onRecentTaskRemoved Removing task: 13631
+01-01 09:59:24.812  1563  4538 D CorePackageUpdate: Couldn't find a persistent state for task= 13631
+01-01 09:59:24.812  1563  4538 D ActivityTaskManager: validateAndAddPrecomputedCallerInfo: passed caller info is null
+01-01 09:59:24.812  1563  4538 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{62102cd #13632 type=home A=10398:com.albkestrel.Coloros nonResizable} activity=ActivityRecord{20246628 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity t-1} display-area-token-from-option=DefaultTaskDisplayArea@31477610 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@31477610 non-freeform-task-display-area display-area=DefaultTaskDisplayArea@31477610 skip-bounds-fullscreen
+01-01 09:59:24.812  1563  4538 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ROOT_UID) result code=0
+01-01 09:59:24.814  1563  4538 V WindowManager: Defer transition id=7727 for TaskFragmentTransaction=android.os.Binder@5c7fec9 organizer (pid=18165, uid=10250)
+01-01 09:59:24.815 18165 18165 D BaseActivity: Launcher flags updated: [state_started] +[state_started]
+01-01 09:59:24.817  1563  4538 W ProcessStats: Tracking association SourceState{d65763d com.android.settings/1000 Service #415230} whose proc state 8 is better than process ProcessState{e436961 com.google.android.apps.wellbeing/10184 pkg=com.google.android.apps.wellbeing} proc state 15 (0 skipped)
+01-01 09:59:24.818  2350  2370 V RecentTasksController: Notify recent tasks changed: 1
+01-01 09:59:24.818 18165 18165 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[state_resumed|state_user_active]
+01-01 09:59:24.818 18165 18165 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[state_deferred_resumed]
+01-01 09:59:24.818 18165 18165 D StatsLog: LAUNCHER_ONRESUME
+01-01 09:59:24.820  2350  2370 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=495
+01-01 09:59:24.820  1563  4538 I AppsFilter: interaction: PackageSetting{9935324 com.aistudio.takvimi.kwtp/10392} -> PackageSetting{e3ee9ce com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.820  1563  4538 I AppsFilter: interaction: PackageSetting{53f54c0 com.aistudio.oshealth.albks/10347} -> PackageSetting{e3ee9ce com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.820  1979  1979 I pixel-thermal: VIRTUAL-USB-UI:0 raw data: USB-MINUS-CHARGER:-2738 VIRTUAL-USB-UI:0 charger_therm:33130 usb_conn_therm:30392 
+01-01 09:59:24.820  1563  4538 I AppsFilter: interaction: PackageSetting{449c5f9 com.google.android.microdroid.empty_payload/10309} -> PackageSetting{e3ee9ce com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.820  1563  4538 I AppsFilter: interaction: PackageSetting{551593e com.albkestrel.islamicglass/10311} -> PackageSetting{e3ee9ce com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.820  1979  1979 I pixel-thermal: VIRTUAL-USB-THROTTLING:0 raw data: USB-MINUS-CHARGER:-2738 VIRTUAL-USB-THROTTLING:0 usb_conn_therm:30392 
+01-01 09:59:24.820  1563  4538 I AppsFilter: interaction: PackageSetting{c8139f com.albkestrel.contacts/10349} -> PackageSetting{e3ee9ce com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.820  1563  4538 I AppsFilter: interaction: PackageSetting{adf8835 dev.idroid.panel/10338} -> PackageSetting{e3ee9ce com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.820  4112  4475 I AiAiEcho: (REDACTED) AppPredictionInputConnectorImpl#onRequestPredictionUpdate uiSurface=%s
+01-01 09:59:24.823 18165 18187 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+01-01 09:59:24.823  2589  2589 D CarrierSvcBindHelper: onHandleForceStop: [com.albkestrel.Coloros]
+01-01 09:59:24.823  2589  2889 D EuiccConnector: handleMessage: E msg.what=1
+01-01 09:59:24.823  2589  2889 D EuiccConnector: processMsg: AvailableState
+01-01 09:59:24.823  2589  2889 D EuiccConnector: processMsg: UnavailableState
+01-01 09:59:24.824  1979  1979 I pixel-thermal: VIRTUAL-SKIN-SPEAKER:31.3903 raw data: VIRTUAL-SKIN-SPEAKER:31390.3 VIRTUAL-SKIN-SPEAKER-SUB-1:28155.4 VIRTUAL-SKIN-SPEAKER-SUB-2:31390.3 battery:29900 gnss_tcxo_therm:30949 quiet_therm:30503 soc_therm:30815 usb_conn_therm:30392 
+01-01 09:59:24.824  2589  2589 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 09:59:24.824  2589  2589 D CarrierSvcBindHelper: No carrier app for: 1
+01-01 09:59:24.824  2465  2515 W Binder  : Caught a RuntimeException from the binder stub implementation.
+01-01 09:59:24.824  2465  2515 W Binder  : java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+01-01 09:59:24.824  2465  2515 W Binder  : 	at com.google.android.apps.pixel.impulse.statesources.AppTaskStateSource$AppTaskPlatformConnection$AppTaskListener.onTaskCreated(go/retraceme 2a3c83efaba88fed8d4135f7d613ba010be905cdf2774685573994fb92ad07be:0)
+01-01 09:59:24.824  2465  2515 W Binder  : 	at android.app.ITaskStackListener$Stub.onTransact(ITaskStackListener.java:443)
+01-01 09:59:24.824  2465  2515 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1347)
+01-01 09:59:24.824  2465  2515 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1301)
+01-01 09:59:24.824  1979  1979 I pixel-thermal: cellular-emergency:30.6129 raw data: VIRTUAL-SKIN:30612.9 VIRTUAL-SKIN-SUB-1:30612.9 VIRTUAL-SKIN-SUB-2:27832.5 VIRTUAL-SKIN-SUB-3:29905.2 cellular-emergency:30612.9 charger_therm:33130 gnss_tcxo_therm:30949 modem_therm:31995 quiet_therm:30503 rffe_therm:30548 soc_therm:30815 usb_conn_therm:30392 
+01-01 09:59:24.825  1563  1863 W ActivityManager: ProcessRecord{d0c829a 0:com.albkestrel.Coloros/u0a398} is attached to a previous process 24752
+01-01 09:59:24.825  1979  1979 I pixel-thermal: VIRTUAL-SKIN-CHARGE:31.5999 raw data: VIRTUAL-SKIN-CHARGE:31599.9 VIRTUAL-SKIN-CHARGE-SUB-1:31108.3 VIRTUAL-SKIN-CHARGE-SUB-2:31599.9 charger_therm:33130 modem_therm:31995 quiet_therm:30503 rffe_therm:30548 soc_therm:30815 
+01-01 09:59:24.826  2350  2370 V RecentTasksController: Notify recent tasks changed: 1
+01-01 09:59:24.826  2350  2370 V RecentTasksController: onRecentTaskRemovedForAddTask; removing task=13631
+01-01 09:59:24.826  1979  1979 I pixel-thermal: VIRTUAL-SKIN-CHARGE-WLC:31.6108 raw data: VIRTUAL-SKIN-CHARGE-WLC:31610.8 charger_therm:33130 modem_therm:31995 rffe_therm:30548 soc_therm:30815 
+01-01 09:59:24.826  2350  2370 D ShellDesktopMode: (0): Removes freeform task: taskId=13631
+01-01 09:59:24.826  2350  2370 W ShellDesktopMode: (0): No display id found for task: taskId=13631
+01-01 09:59:24.826  2350  2370 V RecentTasksController: Notify recent tasks changed: 1
+01-01 09:59:24.826 18165 18165 I Surface : Creating surface for consumer unnamed-18165-1055 with slotExpansion=1 for 64 slots
+01-01 09:59:24.826  1563  1863 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@4a71017e does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 09:59:24.826  2589  2889 D EuiccConnector: transitionTo: destState=AvailableState
+01-01 09:59:24.827 18165 18165 I Surface : Creating surface for consumer VRI[NexusLauncherActivity]#831(BLAST Consumer)831 with slotExpansion=1 for 64 slots
+01-01 09:59:24.827 18165 18165 D BaseDepthController: setSurface:
+01-01 09:59:24.827 18165 18165 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+01-01 09:59:24.827 18165 18165 D BaseDepthController: 	mBaseSurface: Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#84208)/@0x4ebd6e5
+01-01 09:59:24.827 18165 18165 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#84208)/@0x4ebd6e5 applyImmediately: false
+01-01 09:59:24.827  1563  4538 D WindowManager: setClientSurface Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#84208)/@0x9c94283 for 5783792 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+01-01 09:59:24.827 18165 18165 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{e0275ba V.ED..... ......ID 0,0-1080,2400 #7f0a0499 app:id/workspace}, com.android.launcher3.Hotseat{ec6fc6b V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+01-01 09:59:24.828  1979  1979 I pixel-thermal: VIRTUAL-SKIN:30.6129 raw data: VIRTUAL-SKIN:30612.9 
+01-01 09:59:24.829  2589  2889 D EuiccConnector: handleMessage: new destination call exit/enter
+01-01 09:59:24.829  2589  2889 D EuiccConnector: setupTempStateStackWithStatesToEnter: X mTempStateStackCount=1,curStateInfo: state=UnavailableState,active=true,parent=null
+01-01 09:59:24.829  2589  2889 D EuiccConnector: invokeExitMethods: AvailableState
+01-01 09:59:24.829  2589  2889 D EuiccConnector: moveTempStackToStateStack: i=0,j=1
+01-01 09:59:24.829  2589  2889 D EuiccConnector: moveTempStackToStateStack: X mStateStackTop=1,startingIndex=1,Top=AvailableState
+01-01 09:59:24.829  2589  2889 D EuiccConnector: invokeEnterMethods: AvailableState
+01-01 09:59:24.829  2589  2889 D EuiccConnector: handleMessage: X
+01-01 09:59:24.831  2589  2889 D EuiccConnector: handleMessage: E msg.what=103
+01-01 09:59:24.831  2589  2889 D EuiccConnector: processMsg: AvailableState
+01-01 09:59:24.831  2589  2889 D EuiccConnector: deferMessage: msg=103
+01-01 09:59:24.831  2589  2889 D EuiccConnector: transitionTo: destState=BindingState
+01-01 09:59:24.831  2589  2889 D EuiccConnector: handleMessage: new destination call exit/enter
+01-01 09:59:24.831  2589  2889 D EuiccConnector: setupTempStateStackWithStatesToEnter: X mTempStateStackCount=1,curStateInfo: null
+01-01 09:59:24.831  2589  2889 D EuiccConnector: invokeExitMethods: AvailableState
+01-01 09:59:24.831  2589  2889 D EuiccConnector: invokeExitMethods: UnavailableState
+01-01 09:59:24.831  2589  2889 D EuiccConnector: moveTempStackToStateStack: i=0,j=0
+01-01 09:59:24.831  2589  2889 D EuiccConnector: moveTempStackToStateStack: X mStateStackTop=0,startingIndex=0,Top=BindingState
+01-01 09:59:24.831  2589  2889 D EuiccConnector: invokeEnterMethods: BindingState
+01-01 09:59:24.835  1563  2627 D ActivityManager: sync unfroze 23082 com.google.android.euicc for 6
+01-01 09:59:24.837 18165 18165 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+01-01 09:59:24.837 18165 18165 D BaseActivity: Launcher flags updated: [state_started|state_user_active] -[state_resumed|state_deferred_resumed]
+01-01 09:59:24.837 18165 18165 W SplitSelectStateCtor: Missing session instanceIds
+01-01 09:59:24.837 18165 18165 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+01-01 09:59:24.838  1563  4519 I AppsFilter: interaction: PackageSetting{9935324 com.aistudio.takvimi.kwtp/10392} -> PackageSetting{9167efb com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.838  1563  4519 I AppsFilter: interaction: PackageSetting{53f54c0 com.aistudio.oshealth.albks/10347} -> PackageSetting{9167efb com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.838  1563  4519 I AppsFilter: interaction: PackageSetting{449c5f9 com.google.android.microdroid.empty_payload/10309} -> PackageSetting{9167efb com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.838  1563  4519 I AppsFilter: interaction: PackageSetting{551593e com.albkestrel.islamicglass/10311} -> PackageSetting{9167efb com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.838  1563  4519 I AppsFilter: interaction: PackageSetting{c8139f com.albkestrel.contacts/10349} -> PackageSetting{9167efb com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.838  1563  4519 I AppsFilter: interaction: PackageSetting{adf8835 dev.idroid.panel/10338} -> PackageSetting{9167efb com.albkestrel.Coloros/10398} BLOCKED
+01-01 09:59:24.838  1563  4519 D DifferentDisplayCheck: Focus gained for Task Task{62102cd #13632 type=home A=10398:com.albkestrel.Coloros nonResizable} on display 0
+01-01 09:59:24.839  2589  2889 D EuiccConnector: transitionTo: destState=DisconnectedState
+01-01 09:59:24.839  2589  2889 D EuiccConnector: moveDeferredMessageAtFrontOfQueue; what=103
+01-01 09:59:24.839  2589  2889 D EuiccConnector: handleMessage: new destination call exit/enter
+01-01 09:59:24.839  2589  2889 D EuiccConnector: setupTempStateStackWithStatesToEnter: X mTempStateStackCount=1,curStateInfo: null
+01-01 09:59:24.839  2589  2889 D EuiccConnector: invokeExitMethods: BindingState
+01-01 09:59:24.839  2589  2889 D EuiccConnector: moveTempStackToStateStack: i=0,j=0
+01-01 09:59:24.839  2589  2889 D EuiccConnector: moveTempStackToStateStack: X mStateStackTop=0,startingIndex=0,Top=DisconnectedState
+01-01 09:59:24.839  2589  2889 D EuiccConnector: invokeEnterMethods: DisconnectedState
+01-01 09:59:24.839  2589  2889 D EuiccConnector: handleMessage: X
+01-01 09:59:24.839  2589  2889 D EuiccConnector: handleMessage: E msg.what=103
+01-01 09:59:24.839  2589  2889 D EuiccConnector: processMsg: DisconnectedState
+01-01 09:59:24.839  2589  2889 D EuiccConnector: deferMessage: msg=103
+01-01 09:59:24.839  2589  2889 D EuiccConnector: handleMessage: X
+01-01 09:59:24.840  1563  4519 V WindowManager: Defer transition id=7727 for TaskFragmentTransaction=android.os.Binder@a66bb18 organizer (pid=18165, uid=10250)
+01-01 09:59:24.840 18165 18165 D RecentsView: onTaskDisplayChanged: 13632, new displayId = 0
+01-01 09:59:24.840  1563  4527 V WindowManager: Continue transition id=7727 for TaskFragmentTransaction=android.os.Binder@5c7fec9
+01-01 09:59:24.841 18165 18165 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=13632 effectiveUid=10398 seqId=0 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity } baseActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} topActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=240350240 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@f111d55} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 121 - 0, 0) topActivityInfo=ActivityInfo{5f7936a com.colordroid.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+01-01 09:59:24.841 18165 18165 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+01-01 09:59:24.841 18165 18165 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+01-01 09:59:24.843  1979  1979 I pixel-thermal: VIRTUAL-SKIN:30.6129 raw data: VIRTUAL-SKIN:30612.9 
+01-01 09:59:24.843  2589  2889 D EuiccConnector: handleMessage: E msg.what=4
+01-01 09:59:24.843  2589  2889 D EuiccConnector: processMsg: DisconnectedState
+01-01 09:59:24.843  2589  2889 D EuiccConnector: transitionTo: destState=ConnectedState
+01-01 09:59:24.843  2589  2889 D EuiccConnector: handleMessage: new destination call exit/enter
+01-01 09:59:24.843  2589  2889 D EuiccConnector: setupTempStateStackWithStatesToEnter: X mTempStateStackCount=1,curStateInfo: state=DisconnectedState,active=true,parent=null
+01-01 09:59:24.843  2589  2889 D EuiccConnector: moveTempStackToStateStack: i=0,j=1
+01-01 09:59:24.843  2589  2889 D EuiccConnector: moveTempStackToStateStack: X mStateStackTop=1,startingIndex=1,Top=ConnectedState
+01-01 09:59:24.843  2589  2889 D EuiccConnector: invokeEnterMethods: ConnectedState
+01-01 09:59:24.843  2589  2889 D EuiccConnector: moveDeferredMessageAtFrontOfQueue; what=103
+01-01 09:59:24.843  2589  2889 D EuiccConnector: handleMessage: X
+01-01 09:59:24.843  2589  2889 D EuiccConnector: handleMessage: E msg.what=103
+01-01 09:59:24.843  2589  2889 D EuiccConnector: processMsg: ConnectedState
+01-01 09:59:24.843  2465 15660 D PowerRailBucketizer: Initialized power rail bucketizer with 24 channels for device akita
+01-01 09:59:24.843 23082 25036 I EuiccGoogle: [925] NetworkFetcher.getFirstActiveEuiccSlotId: isRemovableEsimDefault: false
+01-01 09:59:24.844  1563  2191 W InputDispatcher: channel 'ac9dc48 com.albkestrel.Coloros/com.colordroid.app.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+01-01 09:59:24.844  1563  2191 E InputDispatcher: channel 'ac9dc48 com.albkestrel.Coloros/com.colordroid.app.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+01-01 09:59:24.844  2589  2889 D EuiccConnector: handleMessage: X
+01-01 09:59:24.844  1563  2191 I WindowManager: WINDOW DIED Window{ac9dc48 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity}
+01-01 09:59:24.845 23082 25036 I EuiccGoogle: [925] ComponentActivity$$ExternalSyntheticLambda10.run: onCreate DSDS mode: simCardState is 11
+01-01 09:59:24.845 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: slotId = 0
+01-01 09:59:24.845 23082 25036 I EuiccGoogle: [925] Partner.getResourceEntry$ar$ds$ar$class_merging$ar$class_merging: Partner app=com.google.android.euiccoverlay, Resource name=esim_supported_countries, type=string, partnerResId = 0
+01-01 09:59:24.845 23082 25036 I EuiccGoogle: [925] Partner.getResourceEntry$ar$ds$ar$class_merging$ar$class_merging: Partner app=com.google.android.euiccoverlay, Resource name=esim_unsupported_countries, type=string, partnerResId = 2131755062
+01-01 09:59:24.846 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: slotId = 0, isRemovable = false
+01-01 09:59:24.846 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: isRemovable = false.
+01-01 09:59:24.846 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: getSimCardState for slotId: 0
+01-01 09:59:24.846 23082 25036 I EuiccGoogle: [925] SdkFullVersionCompat$Api36Impl.getOverrideCarrierInfoListForConversion: enableNewConversionApi: true, enableConversionXosCarrierIdFromTransferConfig: false
+01-01 09:59:24.846 23082 25036 I EuiccGoogle: [925] SdkFullVersionCompat$Api36Impl.getCarrierInfos: All carrier info overrides: []
+01-01 09:59:24.846 23082 25036 I EuiccGoogle: [925] PhenotypeUpdatedReceiver.setPsimConversionSupportedCarriers: setPsimConversionSupportedCarriers:[1, 3, 15, 16, 576, 1404, 1620, 1710, 2020, 2021, 2122, 27, 32, 850, 959, 1187, 1480, 1670, 2119, 2120, 2018, 2536, 1895]
+01-01 09:59:24.847 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: GetEuiccProfileInfoListResult: simCardState :11and simCardStateAtTelephony:11 for slot:0
+01-01 09:59:24.847 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.getProfileInfoList: getProfileInfoList: slotId = 0, includeTestProfiles = false
+01-01 09:59:24.847 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.getProfileInfoList: getProfileInfoList: slotId = 0, includeTestProfiles = false.
+01-01 09:59:24.847 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.getEidFromSlotId: getEidFromSlotId: slotId = 0.
+01-01 09:59:24.847 23082 25039 I EuiccGoogle: [928] NetworkFetcher.getEidForSlot: getEidForSlot: 0
+01-01 09:59:24.847  1563  4538 V ActivityManager: Got obituary of 24752:com.albkestrel.Coloros
+01-01 09:59:24.847  1563  4519 I ProtoLogConfigurationService: Unregistered ProtoLog client: PID:0 (PID 0, UID 10398)
+01-01 09:59:24.847 23082 25039 I EuiccGoogle: [928] BlockingEuiccCardManager.requestAllProfiles: requestAllProfiles: cardId = [_OvvWUPWI5RUAN20MpMPTw-9eC0]
+01-01 09:59:24.848  1563  2625 I WindowManager: WIN DEATH: Window{ac9dc48 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity EXITING}
+01-01 09:59:24.848  1563  4538 I ImeTracker: com.albkestrel.Coloros:9a037e0a: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false userId 0 displayId 0
+01-01 09:59:24.848  1563  4538 I ImeTracker: com.albkestrel.Coloros:9a037e0a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:59:24.848  1563  2625 I WindowManager: WIN DEATH: Window{b367d03 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity}
+01-01 09:59:24.848  1267  1267 I adbd    : Remote process closed the socket (on MSG_PEEK)
+01-01 09:59:24.848  1563  1863 W ActivityManager: setHasOverlayUi called on unknown pid: 24752
+01-01 09:59:24.849 30982 30982 W InputChannel-JNI: Channel already disposed.
+01-01 09:59:24.849 30982 30982 I SubtypeOperator: SubtypeOperator$1.onUnbindInput():64 
+01-01 09:59:24.851   544   544 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:24.852  1563  1877 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10398/pid_24752
+01-01 09:59:24.855  1563  1863 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+01-01 09:59:24.858  1563  2634 V WindowManager: Continue transition id=7727 for TaskFragmentTransaction=android.os.Binder@a66bb18
+01-01 09:59:24.860   970   970 D Zygote  : Forked child process 25040
+01-01 09:59:24.861   970   970 I Zygote  : Process 24752 exited due to signal 9 (Killed)
+01-01 09:59:24.862  1563  1876 I ActivityManager: Start proc 25040:com.albkestrel.Coloros/u0a398 for next-activity {com.albkestrel.Coloros/com.colordroid.app.MainActivity}
+01-01 09:59:24.863  1563  2634 W ApplicationInfo: Large ApplicationInfo parcel: size=16692 package=com.zhiliaoapp.musically splits=44 sharedLibs=10 resDirs=1 overlayPaths=1
+01-01 09:59:24.863  1563  2634 W ParceledListSlice: Element #71 is 17016 bytes.
+01-01 09:59:24.866  4112  4475 I AiAiEcho: (REDACTED) #postPredictionTargets: Sending updates to UISurface %s with targets# %s (types=[%s])
+01-01 09:59:24.868   544 11362 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:24.869 25040 25040 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10398/pid_25040
+01-01 09:59:24.870 18165 18165 D ConnectorStatusChecker: Connector enabled, isInitialLaunchDevice: false.
+01-01 09:59:24.882  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x04d6f5c9: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:24.882  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:24.883  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:24.886 25040 25040 I Zygote  : Process 25040 created for com.albkestrel.Coloros
+01-01 09:59:24.887 25040 25040 I kestrel.Coloros: Late-enabling -Xcheck:jni
+01-01 09:59:24.888  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:24.891  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 1 B/s • Online
+01-01 09:59:24.900   544   544 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:24.935 25040 25040 I kestrel.Coloros: Using generational CollectorTypeCMC GC.
+01-01 09:59:24.940  2350  2370 V RecentTasksController: Notify recent tasks changed: 1
+01-01 09:59:24.941 18165 18165 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+01-01 09:59:24.941  1267  1319 I adbd    : jdwp connection from 25040
+01-01 09:59:24.943  2350  2370 V RecentTasksController: generateList(getRecentTasks)
+01-01 09:59:24.943  2350  2370 V RecentTasksController: initializeDesksMap - allDeskIds: []
+01-01 09:59:24.943  2350  2370 V RecentTasksController: Task 13630 is not an active desktop task
+01-01 09:59:24.943  2350  2370 V RecentTasksController: Added fullscreen task: 13630
+01-01 09:59:24.943  2350  2370 V RecentTasksController: Task 13608 is not an active desktop task
+01-01 09:59:24.943  2350  2370 V RecentTasksController: Added fullscreen task: 13608
+01-01 09:59:24.943  2350  2370 V RecentTasksController: Task 13611 is not an active desktop task
+01-01 09:59:24.943  2350  2370 V RecentTasksController: Added fullscreen task: 13611
+01-01 09:59:24.943  2350  2370 V RecentTasksController: generateList - complete
+01-01 09:59:24.945 18165 18185 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=13611 windowingMode=1 user=0 lastActiveTime=239669389 lastFocusedTime=239560168] null, [id=13608 windowingMode=1 user=0 lastActiveTime=240069726 lastFocusedTime=239747034] null, [id=13630 windowingMode=1 user=0 lastActiveTime=240246468 lastFocusedTime=240240195] null]
+01-01 09:59:24.947 25040 25040 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+01-01 09:59:24.953  1042  1139 I WifiHAL : Creating message to get link statistics; iface = 47
+01-01 09:59:24.962 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: Profile nickname = IPKO.
+01-01 09:59:24.962 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: Profile info = EuiccProfileInfo (nickname=IPKO, serviceProviderName=IPKO, profileName=IPKO eSIM1, profileClass=2, state=1, CarrierIdentifier=CarrierIdentifier{mcc=221,mnc=02,spn=null,imsi=null,gid1=90FFFFFF,gid2=FFFFFFFF,carrierid=-1,specificCarrierId=-1}, policyRules=0, accessRules=null, iccid=893830202[****]).
+01-01 09:59:24.962 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: Profile nickname = Gjirafa Travel.
+01-01 09:59:24.962 23082 25039 I EuiccGoogle: [928] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: Profile info = EuiccProfileInfo (nickname=Gjirafa Travel, serviceProviderName=Gjirafa eSIM, profileName=Gjirafa eSIM, profileClass=2, state=0, CarrierIdentifier=CarrierIdentifier{mcc=260,mnc=01,spn=null,imsi=null,gid1=FFFFFFFFFFFFFFFFFFFF,gid2=FFFFFFFFFFFFFFFFFFFF,carrierid=-1,specificCarrierId=-1}, policyRules=0, accessRules=null, iccid=894801002[****]).
+01-01 09:59:24.963  2589  2889 D EuiccConnector: handleMessage: E msg.what=6
+01-01 09:59:24.963  2589  2889 D EuiccConnector: processMsg: ConnectedState
+01-01 09:59:24.963  2589  2889 D EuiccConnector: handleMessage: X
+01-01 09:59:24.985 25040 25040 D CompatChangeReporter: Compat change id reported: 333566037; UID 10398; state: ENABLED
+01-01 09:59:24.998  1042  3611 I WifiHAL : Getting cached scan results, iface handle = 0xb400006fea039710
+01-01 09:59:24.998  1042  3611 E WifiHAL : Creating message to get cached scan results
+01-01 09:59:25.003  1042  3611 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+01-01 09:59:25.019  1563  2239 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+01-01 09:59:25.019  1563  2239 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+01-01 09:59:25.019  1563  2239 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+01-01 09:59:25.148  1563  2177 D ActivityManager: freezing 24862 com.android.externalstorage
+01-01 09:59:25.154  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 09:59:25.156  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 09:59:25.156  1563  2246 D InetDiagMessage: Destroyed live tcp sockets for uids={10105} in 5ms
+01-01 09:59:25.208 25040 25040 D nativeloader: Configuring clns-9 for other apk /data/app/~~WAX97LNBE_rdsDuJPKa_9Q==/com.albkestrel.Coloros-t5nZabaWcv_d62WYPuVg3w==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~WAX97LNBE_rdsDuJPKa_9Q==/com.albkestrel.Coloros-t5nZabaWcv_d62WYPuVg3w==/lib/arm64:/data/app/~~WAX97LNBE_rdsDuJPKa_9Q==/com.albkestrel.Coloros-t5nZabaWcv_d62WYPuVg3w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.albkestrel.Coloros
+01-01 09:59:25.216 25040 25040 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.albkestrel.Coloros/cache
+01-01 09:59:25.221 25040 25040 V GraphicsEnvironment: Currently set values for:
+01-01 09:59:25.221 25040 25040 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle]
+01-01 09:59:25.221 25040 25040 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle]
+01-01 09:59:25.221 25040 25040 V GraphicsEnvironment: com.albkestrel.Coloros is not listed in per-application setting
+01-01 09:59:25.221 25040 25040 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+01-01 09:59:25.222 25040 25040 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 09:59:25.226 25040 25040 D CompatChangeReporter: Compat change id reported: 407952621; UID 10398; state: ENABLED
+01-01 09:59:25.226 25040 25040 D CompatChangeReporter: Compat change id reported: 419020719; UID 10398; state: ENABLED
+01-01 09:59:25.251  1563  2634 D CorePackageUpdate: Couldn't find a persistent state for task= 13632
+01-01 09:59:25.261 25040 25054 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+01-01 09:59:25.262 25040 25040 I ProtoLog: ProtoLog ready to log to logcat
+01-01 09:59:25.262 25040 25040 D kestrel.Coloros: Initializing ProtoLog
+01-01 09:59:25.262 25040 25040 D ProtoLog: Initializing ProtoLog DataSource
+01-01 09:59:25.262 25040 25054 D vulkan  : searching for layers in '/data/app/~~WAX97LNBE_rdsDuJPKa_9Q==/com.albkestrel.Coloros-t5nZabaWcv_d62WYPuVg3w==/lib/arm64'
+01-01 09:59:25.262 25040 25054 D vulkan  : searching for layers in '/data/app/~~WAX97LNBE_rdsDuJPKa_9Q==/com.albkestrel.Coloros-t5nZabaWcv_d62WYPuVg3w==/base.apk!/lib/arm64-v8a'
+01-01 09:59:25.263 25040 25040 I ProtoLogConfigListener: Connected and registered client with 1 groups to ProtoLogConfigurationService (viewerConfig=null)
+01-01 09:59:25.264  1563  4527 I ProtoLogConfigurationService: Registered ProtoLog client: PID:0 (PID 0, UID 10398) with 1 groups: [IME_TRACKER]
+01-01 09:59:25.325 20255 25024 I NearbySharing: Got package event: PackageReplaced(packageName=com.albkestrel.Coloros)
+01-01 09:59:25.331 25040 25040 D CompatChangeReporter: Compat change id reported: 418924588; UID 10398; state: ENABLED
+01-01 09:59:25.338  1563  4527 W InputChannel-JNI: Channel already disposed.
+01-01 09:59:25.354 25040 25040 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e885a0a
+01-01 09:59:25.356 25040 25065 D CompatChangeReporter: Compat change id reported: 458413887; UID 10398; state: ENABLED
+01-01 09:59:25.357 25040 25065 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.app.Activity$$ExternalSyntheticLambda0@e885a0a
+01-01 09:59:25.358  1563  4527 D CoreBackPreview: Window{2637dfb u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ea933c4, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-01 09:59:25.372   544   544 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:25.489 25040 25040 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,121,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,153,0,84] 
+01-01 09:59:25.495 25040 25040 I HWUI    : Using FreeType backend (prop=Auto)
+01-01 09:59:25.515 25040 25040 I Surface : Creating surface for consumer unnamed-25040-0 with slotExpansion=1 for 64 slots
+01-01 09:59:25.516 25040 25040 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+01-01 09:59:25.516  1563  4527 D WindowManager: setClientSurface Surface(name=VRI-com.albkestrel.Coloros/com.colordroid.app.MainActivity#84212)/@0xa6e39e2 for 2637dfb com.albkestrel.Coloros/com.colordroid.app.MainActivity
+01-01 09:59:25.544  1563  1860 I ActivityTaskManager: Displayed com.albkestrel.Coloros/com.colordroid.app.MainActivity for user 0: +737ms
+01-01 09:59:25.545  1563  1860 V WindowManager: Sent Transition (#7727) createdAt=01-01 09:59:24.792 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=13631 effectiveUid=10398 seqId=0 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=240246474 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{df2c7bf Task{b4870e2 #13631 type=home A=10398:com.albkestrel.Coloros nonResizable}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 7727 }
+01-01 09:59:25.545  1563  1860 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 09:59:25.545  1563  1860 V WindowManager:     info={id=7727 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 09:59:25.545  1563  1860 V WindowManager:         {WCT{RemoteToken{10bdbeb Task{62102cd #13632 type=home A=10398:com.albkestrel.Coloros nonResizable}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13632#84206)/@0x139375c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+01-01 09:59:25.545  1563  1860 V WindowManager:         {WCT{RemoteToken{df2c7bf Task{b4870e2 #13631 type=home A=10398:com.albkestrel.Coloros nonResizable}}} m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13631#84189)/@0x757f1cf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0}
+01-01 09:59:25.545  1563  1860 V WindowManager:     ]}
+01-01 09:59:25.545  1563  4527 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:59:25.549  2350  2856 V WindowManagerShell: onTransitionReady(transaction=6713034470992)
+01-01 09:59:25.550  2350  2370 V WindowManagerShell: onTransitionReady (#7727) android.os.BinderProxy@42cceee: {id=7727 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 09:59:25.550  2350  2370 V WindowManagerShell:         {m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13632#84206)/@0x8c08c20 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+01-01 09:59:25.550  2350  2370 V WindowManagerShell:         {m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13631#84189)/@0x56d99d9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0}
+01-01 09:59:25.550  2350  2370 V WindowManagerShell:     ]}
+01-01 09:59:25.550  2350  2370 V WindowManagerShell: FocusTransitionObserver: Updating focus state for transition #7727
+01-01 09:59:25.550  2350  2370 D WindowManagerShell: FocusTransitionObserver: Focus updated on displayId=0 to taskId=13632
+01-01 09:59:25.550  2350  2370 V WindowManagerShell: FocusTransitionObserver: Notifying local listeners of task focus change: taskId=1, isFocusedOnDisplay=false, isFocusedGlobally=false
+01-01 09:59:25.551  2350  2370 V WindowManagerShell: FocusTransitionObserver: Notifying local listeners of task focus change: taskId=13632, isFocusedOnDisplay=true, isFocusedGlobally=true
+01-01 09:59:25.551  2350  2370 V RecentTasksController: Notify recent tasks changed: 2
+01-01 09:59:25.552 18165 18165 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+01-01 09:59:25.552  1563  4238 D ActivityTaskManager: getDestinationPackage com.albkestrel.Coloros -> com.albkestrel.Coloros
+01-01 09:59:25.552  2350  2370 V ShellDesktopMode: Remembered bounds is cleared as task#13632 for package=com.albkestrel.Coloros is unresizable
+01-01 09:59:25.552  2350  2370 V ShellDesktopMode: DesktopModeLogger: taskInfo map after processing changes 0
+01-01 09:59:25.553  2350  2370 V WindowManagerShell: Playing animation for (#7727) android.os.BinderProxy@42cceee@0
+01-01 09:59:25.553  2350  2370 D ShellSplitScreen: startAnimation: transition=7727 isSplitActive=false
+01-01 09:59:25.553  2350  2370 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 09:59:25.553  2350  2370 V ShellDesktopMode: No pending desktop transition
+01-01 09:59:25.553  2350  2370 V ShellDesktopMode: DesktopHomeScreenPeekTransitionHandler: startAnimation
+01-01 09:59:25.553 18165 18165 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=13632 effectiveUid=10398 seqId=0 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity } baseActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} topActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=240350683 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@f111d55} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{e737c36 com.colordroid.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+01-01 09:59:25.553  2350  2370 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=7727 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13632#84206)/@0x8c08c20 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13631#84189)/@0x56d99d9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0}]}
+01-01 09:59:25.553  2350  2370 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@e8a20aa windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@43fe49b, appThread = android.app.IApplicationThread$Stub$Proxy@1bdc038, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@e8a20aa windowingMode=undefined isCrossDisplayMove=false}]} }}
+01-01 09:59:25.553  2350  2370 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@1ac1811, appThread = android.app.IApplicationThread$Stub$Proxy@3c19d76, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+01-01 09:59:25.553  2350  2370 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6ae2f77, appThread = android.app.IApplicationThread$Stub$Proxy@7aaa7e4, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+01-01 09:59:25.553  2350  2370 V WindowManagerShell:  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@129244d, appThread = null, debugName = DesktopWindowLimitUnminimize, filter = {types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+01-01 09:59:25.553  2350  2370 V WindowManagerShell:  Delegate animation for (#7727) to null
+01-01 09:59:25.553  2350  2370 V WindowManagerShell: start default transition animation, info = {id=7727 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13632#84206)/@0x8c08c20 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=13631#84189)/@0x56d99d9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0}]}
+01-01 09:59:25.554  2350  2370 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@a7e7f9b animAttr=0xb type=CLOSE isEntrance=false
+01-01 09:59:25.557  2350  2370 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b2d96e4 animAttr=0xa type=CLOSE isEntrance=true
+01-01 09:59:25.558  2350  2370 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@5675d17
+01-01 09:59:25.574   544   544 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:25.574  2350  2370 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#7727) android.os.BinderProxy@42cceee@0
+01-01 09:59:25.578  1563  4527 E libbinder.IPCThreadState: Binder transaction failure. id: 56310346, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+01-01 09:59:25.578  1563  4527 W ActivityManager: pid 1563 system sent binder code 7 with flags 1 and got error -32
+01-01 09:59:25.578  1563  1860 V WindowManager: Finish Transition (#7727): created at 01-01 09:59:24.792 collect-started=0.192ms request-sent=0.286ms started=22.141ms ready=459.762ms sent=750.428ms commit=31.721ms finished=785.166ms
+01-01 09:59:25.578  1563  4527 W WindowManager: Exception thrown during dispatchAppVisibility Window{ac9dc48 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity EXITING}
+01-01 09:59:25.578  1563  4527 W WindowManager: android.os.DeadObjectException
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:694)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:603)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3623)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1267)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:404)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5952)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1683)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1228)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:509)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:265)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:236)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1347)
+01-01 09:59:25.578  1563  4527 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1301)
+01-01 09:59:25.578  1563  4527 W Process : Unable to open /proc/24752/status
+01-01 09:59:25.581  1563  4527 I ImeTracker: system_server:217189d3: onRequestHide at ORIGIN_SERVER reason ISP_UPDATE_CONTROL_FOR_TARGET fromUser false displayId 0
+01-01 09:59:25.581  1563  2201 I ImeTracker: system_server:217189d3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:59:25.582  2350  2370 V WindowManagerShell: Track 0 became idle
+01-01 09:59:25.582  2350  2370 V WindowManagerShell: All active transition animations finished
+01-01 09:59:25.583 18165 18165 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 09:59:25.584  1563  2617 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:59:25.585  1563  2201 I ImeTracker: system_server:0861397a: onRequestHide at ORIGIN_SERVER reason ISP_UPDATE_CONTROL_FOR_TARGET fromUser false displayId 0
+01-01 09:59:25.585  1563  2201 I ImeTracker: com.albkestrel.Coloros:6bafd0ca: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+01-01 09:59:25.586  1563  2201 I ImeTracker: system_server:0861397a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:59:25.586 25040 25040 D InsetsController: hide(ime())
+01-01 09:59:25.586 25040 25040 I ImeTracker: com.albkestrel.Coloros:6bafd0ca: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 09:59:25.586  2350  2370 V ShellTaskOrganizer: Task vanished taskId=13630
+01-01 09:59:25.586  2350  2370 V ShellTaskOrganizer: Fullscreen Task Vanished: #13630
+01-01 09:59:25.586  2350  2370 V ShellDesktopMode: Task Vanished: #13630 closed=true
+01-01 09:59:25.586  2350  2370 D ShellDesktopMode: (0): calculateDesktopExclusionRegion: desktopExclusionRegions={}
+01-01 09:59:25.586  2350  2370 D ShellPackageUpdate: PackageUpdateController: Removing handlePackageUpdate for task: 13630
+01-01 09:59:25.587  1563  2617 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:59:25.587  1563  4540 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{7ec7f89 #13630 type=standard A=10398:com.albkestrel.Coloros}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@4e28f83
+01-01 09:59:25.587  2350  2370 V RecentTasksController: Notify recent tasks changed: 1
+01-01 09:59:25.587  2350  2370 D ShellDesktopMode: Task 13630 is vanishing. Removing task data from repository
+01-01 09:59:25.587 30982 30982 I SubtypeOperator: SubtypeOperator$1.onBindInput():53 
+01-01 09:59:25.587  2350  2370 V AppCompat: []
+01-01 09:59:25.587  2350  2370 V AppCompat: []
+01-01 09:59:25.587  2350  2370 V AppCompat: []
+01-01 09:59:25.587  2350  2370 V AppCompat: {}
+01-01 09:59:25.587  1563  4518 W InputChannel-JNI: Channel already disposed.
+01-01 09:59:25.589 30982 30982 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2530 
+01-01 09:59:25.590 30982 30982 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1658 onStartInput(EditorInfo{EditorInfo{packageName=com.albkestrel.Coloros, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[], initialToolType=0}}, false)
+01-01 09:59:25.590   544   544 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:25.590 30982 30982 I LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():347 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+01-01 09:59:25.593 18165 18165 D BaseActivity: Launcher flags updated: [] -[state_started|state_user_active]
+01-01 09:59:25.593 18165 18165 D BaseDepthController: setSurface:
+01-01 09:59:25.593 18165 18165 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+01-01 09:59:25.593 18165 18165 D BaseDepthController: 	mBaseSurface: null
+01-01 09:59:25.593 18165 18165 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+01-01 09:59:25.594  2350  2370 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=495
+01-01 09:59:25.594 18165 18165 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+01-01 09:59:25.594 18165 18165 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme e4de897aa57d514bfd0042e985773abc586352a67804a208ce4078d173f7da0d:26)
+01-01 09:59:25.594 18165 18165 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme e4de897aa57d514bfd0042e985773abc586352a67804a208ce4078d173f7da0d:35)
+01-01 09:59:25.594 18165 18165 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme e4de897aa57d514bfd0042e985773abc586352a67804a208ce4078d173f7da0d:31)
+01-01 09:59:25.594 18165 18165 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+01-01 09:59:25.594 18165 18165 D KeyboardStateManager: hideKeyboard
+01-01 09:59:25.594 18165 18165 D KeyboardStateManager: isImeShown: false
+01-01 09:59:25.594 18165 18165 D StatsLog: LAUNCHER_ONSTOP
+01-01 09:59:25.595 18165 18165 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+01-01 09:59:25.595 30982 25083 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+01-01 09:59:25.595 30982 25083 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+01-01 09:59:25.595 18165 18165 D RecentsView: onTaskRemoved: 13631, not handling task stack changes
+01-01 09:59:25.595 18165 18165 D TopTaskTracker: onTaskRemoved: 13631
+01-01 09:59:25.595 18165 18165 D RecentsView: onTaskRemoved: 13631, not handling task stack changes
+01-01 09:59:25.596 18165 18165 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+01-01 09:59:25.596 18165 18165 D RecentsView: onTaskRemoved: 13630, not handling task stack changes
+01-01 09:59:25.596 18165 18165 D TopTaskTracker: onTaskRemoved: 13630
+01-01 09:59:25.596 18165 18165 D RecentsView: onTaskRemoved: 13630, not handling task stack changes
+01-01 09:59:25.599  1563  4540 W ApplicationInfo: Large ApplicationInfo parcel: size=16692 package=com.zhiliaoapp.musically splits=44 sharedLibs=10 resDirs=1 overlayPaths=1
+01-01 09:59:25.599  1563  4540 W ParceledListSlice: Element #71 is 17056 bytes.
+01-01 09:59:25.607  1563  4527 W ApplicationInfo: Large ApplicationInfo parcel: size=16692 package=com.zhiliaoapp.musically splits=44 sharedLibs=10 resDirs=1 overlayPaths=1
+01-01 09:59:25.607  1563  4527 W ParceledListSlice: Element #71 is 17056 bytes.
+01-01 09:59:25.645   542   542 E BpTransactionCompletedListener: Failed to transact (-32)
+01-01 09:59:25.653 18165 18183 D LauncherAmbientCueVM: recalculateStates: isRootAttached=false (isTestMode=false, hasActions=false, isAmbientCueEnabled=true, isNotDeactivated=true, isTaskFocused=false [focusedId=13632, targetId=-1])
+01-01 09:59:25.672 25040 25045 I kestrel.Coloros: Compiler allocated 4558KB to compile void android.view.ViewRootImpl.performTraversals(long)
+01-01 09:59:25.820 12221 14899 I groz    : (REDACTED) HDM. appOpsListener %s %s
+01-01 09:59:25.820 12221 14899 I groz    : (REDACTED) HDM. Ignoring irrelevant audio permission changes for package %s
+01-01 09:59:25.836 20255 20296 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 09:59:25.837 20255 20296 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 09:59:25.838 20255 20296 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 09:59:25.841 20255 20292 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 09:59:25.844 20255 20292 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 09:59:25.896  1267  1267 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am start -W -n com.albkestrel.Coloros/com.colordroid.app.MainActivity'
+01-01 09:59:25.907  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x03f4efb6: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:25.907  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:25.907  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:25.920  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:25.925  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 5 B/s • Online
+01-01 09:59:25.985  1563  4527 W ActivityTaskManager: callingPackage for (uid=2000, pid=25088) has no WPC
+01-01 09:59:25.985  1563  4527 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@4a71017e does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 09:59:25.987  1563  4527 V WindowManager: Aborting Transition: 7728
+01-01 09:59:25.988  2350  2365 D KeyguardService: setOccluded(false)
+01-01 09:59:25.988   542   594 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb4000072301b16f0) with descriptor: '(not cached)'
+01-01 09:59:25.988  1563  4527 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{62102cd #13632 type=home A=10398:com.albkestrel.Coloros nonResizable} activity=ActivityRecord{244482991 u0 com.albkestrel.Coloros/com.colordroid.app.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@31477610 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@31477610 skip-bounds-fullscreen
+01-01 09:59:25.988  1563  4527 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.albkestrel.Coloros/com.colordroid.app.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_SHELL_UID) result code=3
+01-01 09:59:25.988  2350  2365 D WindowManagerOcclusion: #onKeyguardServiceSetOccluded(false)
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989 18165 18165 D TaskRestartedDuringLaunchListener: Detected activity restart during launch for task=13632
+01-01 09:59:25.989  2350  2370 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.albkestrel.Coloros/com.colordroid.app.MainActivity}, wasVisible=true, displayId=0, pipDisplayLayoutState#displayId=0
+01-01 09:59:26.000   544   544 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:26.983  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x00c5aac1: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:26.983  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:26.983  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:27.004  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:27.018  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 4 B/s • Online
+01-01 09:59:28.002  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x01c131fd: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:28.002  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:28.002  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:28.013  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:28.016  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 3 B/s • Online
+01-01 09:59:28.023  1042  3611 I WifiHAL : Creating message to get link statistics; iface = 47
+01-01 09:59:28.031  1267  1267 I adbd    : adbd service requested 'exec:screencap '-p''
+01-01 09:59:28.119  1042  1139 I WifiHAL : Getting cached scan results, iface handle = 0xb400006fea039710
+01-01 09:59:28.119  1042  1139 E WifiHAL : Creating message to get cached scan results
+01-01 09:59:28.123  1042  1139 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+01-01 09:59:28.124  1042  1139 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 100 ms
+01-01 09:59:28.145  1563  2239 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+01-01 09:59:28.146  1563  2239 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+01-01 09:59:28.146  1563  2239 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+01-01 09:59:28.342 25114 25114 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+01-01 09:59:28.343 25114 25114 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 09:59:28.343 25114 25114 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 09:59:29.048  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0ddfa83e: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:29.048  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:29.048  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:29.059  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:29.064  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 2 B/s • Online
+01-01 09:59:29.099  1267  1267 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d''
+01-01 09:59:29.748  1979  1979 I pixel-thermal: VIRTUAL-SKIN:30.6129 raw data: VIRTUAL-SKIN:30612.9 VIRTUAL-SKIN-SUB-1:30612.9 VIRTUAL-SKIN-SUB-2:27832.5 VIRTUAL-SKIN-SUB-3:29905.2 charger_therm:33130 gnss_tcxo_therm:30949 modem_therm:31995 quiet_therm:30503 rffe_therm:30548 soc_therm:30815 usb_conn_therm:30392 
+01-01 09:59:29.750  2465  3615 D TemperatureStateSource: TemperatureStateSource state changed to [30.612902].
+01-01 09:59:29.751  2465  3615 D ImpulseStateSource: onStateChange: sequenceNumber = 15922
+01-01 09:59:29.847  1563  4540 D ConnectivityService: Returning BLOCKED NetworkInfo to uid=10369
+01-01 09:59:29.849  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 09:59:29.856  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 09:59:29.856  1563  2246 D InetDiagMessage: Destroyed live tcp sockets for uids={10369} in 25ms
+01-01 09:59:29.861  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 09:59:29.862  4719  5010 E msgr.msys: E[C mem.context]_LogNetworkStateUpdate(7201)=>[Critical] network_state/prev/1/new/2/source/1
+01-01 09:59:29.863  4719  5010 E msgr.msys: E[C MEMConnectionManager]_NetworkDisconnectedConnectionEventHandler(1582)=>[Debug] Start _NetworkDisconnectedConnectionEventHandler.
+01-01 09:59:29.864  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 09:59:29.864  1563  2246 D InetDiagMessage: Destroyed live tcp sockets for uids={20369} in 7ms
+01-01 09:59:29.864  4719  5010 E msgr.msys: E[C 1]_MCCLogErrorInternal(303)=>8/1199/738/-1
+01-01 09:59:29.870  4719  5010 E msgr.msys: E[C MEMConnectionManager]_NetworkDisconnectedConnectionEventHandler(1602)=>[Debug] End _NetworkDisconnectedConnectionEventHandler.
+01-01 09:59:29.870  4719  4954 E msgr.msys: E[C MEMConnectionManager]__DisconnectIfNeededOnNetworkContextAsyncImpl(1351)=>[Critical] Call WCCConnectionMEMDisconnectImmediately with event id: 5
+01-01 09:59:29.871  4719  4954 E msgr.msys: E[N WCCConnectionMEM]_WCCConnectionMEMDoDisconnect(1985)=>[INFO] connection/disconnect/[internalState=5]
+01-01 09:59:29.871  4719  4954 E msgr.msys: E[N WA]WCCXMPPStreamDisconnectImmediately(935)=>[WARNING] xmpp/disconnect/immediate in state=2 reason={stateChangeSource: 0, stateChangeReason: 0}
+01-01 09:59:29.871  4719  4954 E msgr.msys: E[N WA]_WCCXMPPStreamDisconnectHandler(347)=>xmpp/disconnect - WCIStreamStateErrorCode: 1, domain: WCIStreamState, subdomain: happyeyeballs: Error Domain=WCIStreamState Code=1 UserInfo=0x1df9f44a00 {MCFErrorDirectUnderlyingErrorKey=0xb4000078b13d6110 "Error Domain=happyeyeballs Code=1"}
+01-01 09:59:29.872  4719  4954 E msgr.msys: E[N WCCConnectionMEM]_WCCConnectionMEMLifecycleEventHandler(2267)=>[INFO] connection/xmpp/lifecycle_event/not-connected, [158.0849s]
+01-01 09:59:29.872  4719  4954 E msgr.msys: E[N WA]_WCCXMPPStreamDoDisconnect(1361)=>xmpp/disconnect - flags: 0
+01-01 09:59:29.872  4719  4954 E msgr.msys: E[N WCCConnectionMEM]_WCCConnectionMEMEmitStateChange(3345)=>[INFO] connection/new_state/not-connected [connection_id=109765410, wcc_source=0, wcc_reason=0]
+01-01 09:59:29.873  4719  4954 E msgr.msys: E[C MEMConnectionManager]_MEMConnectionManagerStateChangeHandler(608)=>[Critical] MEMConnectionState updated to ID: 0 with connectionId: 109765410
+01-01 09:59:29.887  4719 24166 E MQTTBypassDGWStreamGroupCallbacks.cpp: onStreamGroupError Error Domain=MNSQUICConnection Code=0 UserInfo=0x1df9f46b40 {MCFErrorDirectLocalizedFailureReasonKey=Error on socket write Operation not permitted, }
+01-01 09:59:29.887  4719 24166 W MQTTBypassDGWStreamGroupConnection.cpp: Restarting due to reason: StreamError
+01-01 09:59:29.896  4719  4849 W msgr.JDGWNetworkRevalidatorBridge: No active network to report connectivity issue
+01-01 09:59:29.923  4719  4950 E msgr.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+01-01 09:59:29.924  4719  4950 E msgr.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+01-01 09:59:30.105  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x056198a2: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:30.106  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:30.106  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:30.130  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:30.131  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 1 B/s • Online
+01-01 09:59:30.467 25040 25128 D ProfileInstaller: Installing profile for com.albkestrel.Coloros
+01-01 09:59:30.911  4719  4950 E msgr.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+01-01 09:59:30.911  4719  4950 E msgr.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+01-01 09:59:31.153  1042  1139 I WifiHAL : Creating message to get link statistics; iface = 47
+01-01 09:59:31.164  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0cbb858f: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:31.164  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:31.164  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:31.181  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 5 B/s • Online
+01-01 09:59:31.184  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:31.265  1042  1139 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 111 ms
+01-01 09:59:31.265  1042  3611 I WifiHAL : Getting cached scan results, iface handle = 0xb400006fea039710
+01-01 09:59:31.265  1042  3611 E WifiHAL : Creating message to get cached scan results
+01-01 09:59:31.273  1042  3611 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+01-01 09:59:31.301  1563  2239 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+01-01 09:59:31.301  1563  2239 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+01-01 09:59:31.301  1563  2239 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+01-01 09:59:32.224  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x02cb9da1: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:32.224  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:32.224  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:32.238  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 4 B/s • Online
+01-01 09:59:32.245  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:32.387 20255 25131 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+01-01 09:59:32.445  1563  4238 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10296, SourcePkg: null, TargetUid: 10296, TargetPkg: com.google.android.gms
+01-01 09:59:33.272  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x096c7077: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:33.272  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:33.272  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:33.288  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:33.291  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 3 B/s • Online
+01-01 09:59:34.308  1042  3611 I WifiHAL : Creating message to get link statistics; iface = 47
+01-01 09:59:34.320  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x072d9d13: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:34.320  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:34.320  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:34.343  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:34.355  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 2 B/s • Online
+01-01 09:59:34.381  1042  1139 I WifiHAL : Getting cached scan results, iface handle = 0xb400006fea039710
+01-01 09:59:34.381  1042  1139 E WifiHAL : Creating message to get cached scan results
+01-01 09:59:34.385  1042  1139 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+01-01 09:59:34.416  1563  2239 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+01-01 09:59:34.417  1563  2239 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+01-01 09:59:34.417  1563  2239 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+01-01 09:59:34.764  2465  2672 D ImpulseConnection: timeout happen: com.google.android.apps.turbo
+01-01 09:59:34.764  2465  2672 D ImpulseConnection: unbindService for releasing a CONNECTED connection com.google.android.apps.turbo
+01-01 09:59:34.858  1563  2177 D ActivityManager: freezing 4719 com.facebook.orca
+01-01 09:59:34.860  1043 15587 D AudioFlinger: onStateChanged: pid:4719  uid:10369  state:frozen - no freeze activity
+01-01 09:59:34.892  1563  2246 D InetDiagMessage: Destroyed 2 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 09:59:34.895  1563  2246 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 09:59:34.895  1563  2246 D InetDiagMessage: Destroyed live tcp sockets for uids={10369} in 7ms
+01-01 09:59:34.896  1563  2246 D TcpMetricsLogger: connect: uid=10369 netId=174 dst=[31.13.84.40]:443 latencyMs=4968 err=110
+01-01 09:59:34.896  1563  2246 D TcpMetricsLogger: connect: uid=10369 netId=174 dst=[31.13.84.40]:443 latencyMs=3985 err=110
+01-01 09:59:35.363  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x03048081: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:35.363  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:35.363  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:35.380  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:35.385  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 0 B/s | ↑ 1 B/s • Online
+01-01 09:59:36.153  1563  4675 I AppSearchIcing: icing-search-engine.cc:2734: Persisting data to disk with mode 3
+01-01 09:59:36.161  1563  4675 I AppSearchIcing: icing-search-engine.cc:2749: PersistToDisk completed.
+01-01 09:59:36.289  1005  1005 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+01-01 09:59:36.290  1005  1005 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+01-01 09:59:36.292  1005  1005 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+01-01 09:59:36.298   988   988 I AUtl::Battery: UpdateProperty: update Battery Levelfrom 81 to 82
+01-01 09:59:36.303  1510  1517 E mitigation-adaptive: process: AdaptiveConfig SeverityWeights is missing 'NONE' entry.
+01-01 09:59:36.316  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xc5 [cntr = 44513]
+01-01 09:59:36.317  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xc5, rc: 0
+01-01 09:59:36.318  1005  1005 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+01-01 09:59:36.319  1005  1005 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+01-01 09:59:36.320  1005  1005 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+01-01 09:59:36.321  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xc6 [cntr = 44514]
+01-01 09:59:36.321  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xc6, rc: 0
+01-01 09:59:36.323  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xc7 [cntr = 44515]
+01-01 09:59:36.323  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xc7, rc: 0
+01-01 09:59:36.326  2350  2350 D DLObserver: onReceive(); android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.326  2350  2350 D DLObserver: plugged=2
+01-01 09:59:36.333  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xc8 [cntr = 44516]
+01-01 09:59:36.337  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xc8, rc: 0
+01-01 09:59:36.340  1043 15587 D AudioFlinger: onStateChanged: pid:28297  uid:1000  state:unfrozen - no freeze activity
+01-01 09:59:36.341  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xc9 [cntr = 44517]
+01-01 09:59:36.341  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xc9, rc: 0
+01-01 09:59:36.343  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xca [cntr = 44518]
+01-01 09:59:36.343  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xca, rc: 0
+01-01 09:59:36.349  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xcb [cntr = 44519]
+01-01 09:59:36.349  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xcb, rc: 0
+01-01 09:59:36.350  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xcc [cntr = 44520]
+01-01 09:59:36.351  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xcc, rc: 0
+01-01 09:59:36.351  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xcd [cntr = 44521]
+01-01 09:59:36.351  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xcd, rc: 0
+01-01 09:59:36.352  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xce [cntr = 44522]
+01-01 09:59:36.352  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xce, rc: 0
+01-01 09:59:36.353  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xcf [cntr = 44523]
+01-01 09:59:36.354  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xcf, rc: 0
+01-01 09:59:36.354  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xd0 [cntr = 44524]
+01-01 09:59:36.355  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xd0, rc: 0
+01-01 09:59:36.355  1563  1875 D ActivityManager: sync unfroze 28297 com.android.settings for 3
+01-01 09:59:36.356  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xd1 [cntr = 44525]
+01-01 09:59:36.356  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xd1, rc: 0
+01-01 09:59:36.358  1563  1875 D ActivityManager: sync unfroze 12279 com.google.android.apps.wellbeing for 3
+01-01 09:59:36.358  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xd2 [cntr = 44526]
+01-01 09:59:36.358  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xd2, rc: 0
+01-01 09:59:36.359  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xd3 [cntr = 44527]
+01-01 09:59:36.359  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xd3, rc: 0
+01-01 09:59:36.361  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xd4 [cntr = 44528]
+01-01 09:59:36.361  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xd4, rc: 0
+01-01 09:59:36.362  1241  1241 D AOC     : A3:MSG: controller.cc, 275: CNTRL: cmd ID: 0x000a, tag: 0xd5 [cntr = 44529]
+01-01 09:59:36.363  1241  1241 D AOC     : A3:MSG: controller.cc, 919: CNTRL: ipc: control, cmd ID: 0x000a, tag: 0xd5, rc: 0
+01-01 09:59:36.364   990  1061 I bthal.activitywatcher: getStateResidency: ActivityStat{0 : totalTimeMs 204579897 totalEntryCount 2251532730 lastEntryMs 210050879}
+01-01 09:59:36.365  1563  1875 W ProcessStats: Tracking association SourceState{d65763d com.android.settings/1000 Service #415275} whose proc state 8 is better than process ProcessState{e436961 com.google.android.apps.wellbeing/10184 pkg=com.google.android.apps.wellbeing} proc state 15 (12 skipped)
+01-01 09:59:36.366   990  1061 I bthal.activitywatcher: getStateResidency: ActivityStat{1 : totalTimeMs 30696502 totalEntryCount 24873708 lastEntryMs 210051677}
+01-01 09:59:36.366   990  1061 I bthal.activitywatcher: getStateResidency: ActivityStat{2 : totalTimeMs 740189 totalEntryCount 394584128 lastEntryMs 210086344}
+01-01 09:59:36.366   990  1061 I bthal.activitywatcher: getStateResidency: ActivityStat{3 : totalTimeMs 19349880 totalEntryCount 1856946703 lastEntryMs 210050839}
+01-01 09:59:36.373 20113 20113 W JobInfo : Job 'com.google.android.apps.turbo/.deadline.library.BatteryFlagService#201' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+01-01 09:59:36.375  1563  4238 W JobInfo : Job 'com.google.android.apps.turbo/.deadline.library.BatteryFlagService#201' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+01-01 09:59:36.376  2350  2407 D BatteryChargingRepository: onReceive: android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.376  2350  2350 D SystemEventDataSource: onReceive: android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.378  2350  2350 D PowerNotificationWarningsGoogleImpl: onReceive: android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.378  2350  2350 D PulsarController: dispatchIntent: android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.379   990  1061 I bthal.activitywatcher: send_hci_activities_vsc: Sent VSC <[4]{89, 253, 1, 1}>
+01-01 09:59:36.380   990  1983 I bthal.activitywatcher: filter_hci_activities_vse: Filtered <[103]{14, 101, 1, 89, 253, 0, 1, 60, 56, 1, 0, 130, 24, 2, 0, 87, 17, 48, 0, 0, 0, 0, 0, 211, 17, 48, 0, 0, 0, 0, 0, 223, 43, 0, 0, 8, 70, 0, 0, 211, 17, 48, 0, 0, 0, 0, 0, 87, 17, 48, 0, 0, 0, 0, 0, 193, 41, 0, 0, 0, 0, 0, 0, 69, 240, 47, 0, 0, 0, 0, 0, 69, 240, 47, 0, 0, 0, 0, 0, 122, 14, 1, 0, 123, 52, 0, 0, 202, 16, 48, 0, 0, 0, 0, 0, 68, 17, 48, 0, 0, 0, 0, 0}>
+01-01 09:59:36.380   990  1983 I bthal.flowcontrol: HciEventPreProcess: HCI Event 0xe Opcode 0xfd59 Length 103 handled by ControllerActivityWatcher
+01-01 09:59:36.381   990  1983 I bthal.bqr: Batt_Per: 82, Avg_Cur_Pwr: 1 mA, BEr_Tx_Plv: 0 dBm, Le_Tx_Plv: 12 dBm, Idle_Tm: 6274 ms, Act_Tm: 17928 ms, BEr_Tx_Tm: 0 ms, BEr_Rx_Tm: 0 ms, Le_Tx_Tm: 0 ms, Le_Rx_Tm: 13435 ms, total_Tm 19709 ms, Rx_1Ch_Tm 13435 ms, Rx_2Ch_Tm 0 ms, Tx_iPA_1Ch_Tm 0 ms, Tx_iPA_2Ch_Tm 0 ms, Tx_ePA_1Ch_Tm 0 ms, Tx_ePA_2Ch_Tm 0 ms, BEr_Rx_Scan_total_Tm 0, Le_Rx_Scan_total_Tm 13435
+01-01 09:59:36.381   990  1983 I bthal.bqr: update_bqr_energy_reportv7: Avg_Cur_Pwr: 1, BEr_Tx_Plv: 0 dBm, Le_Tx_Plv: 12
+01-01 09:59:36.383   990  1983 I bthal.flowcontrol: HciEventPreProcess: HCI Event 0xff Opcode 0 Length 92 unhandled by debug_VendorEvent
+01-01 09:59:36.384 28297 28297 D BatteryUsageBroadcastReceiver: onReceive:android.intent.action.BATTERY_LEVEL_CHANGED
+01-01 09:59:36.385 12796 12818 W btm_acl : system/stack/acl/btm_acl.cc:1321 BTM_ReadRemoteVersion: Unable to find active acl
+01-01 09:59:36.385 12796 12818 I bluetooth: system/btif/src/btif_bqr.cc:1069 bqr_delivery_event: len: 89, addr: ff:ff:ff:ff:ff:ff, lmp_ver: 0, manufacturer_id: 0, lmp_subver: 0
+01-01 09:59:36.386 12796 12829 I BluetoothQualityReportJni: android/app/jni/com_android_bluetooth_BluetoothQualityReport.cpp:52 bqr_delivery_callback: 
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback: BQR: {
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:   mAddr: XX:XX:XX:XX:FF:FF, mLmpVer: 0x00, mLmpSubVer: 0x0000, mManufacturerId: 0x0000, mName: , mBluetoothClass: 0,
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:   BqrCommon: {
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:     mQualityReportId: Energy Monitor(0x06), mPacketType: INVALID(0x00), mConnectionHandle: 0x0000, mConnectionRole: 0(0), mTxPowerLevel: 0, mRssi: 0, mSnr: 0, mUnusedAfhChannelCount: 0,
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:     mAfhSelectUnidealChannelCount: 0, mLsto: 0, mPiconetClock: 0x00000000, mRetransmissionCount: 0, mNoRxCount: 0, mNakCount: 0, mLastTxAckTimestamp: 0x00000000, mFlowOffCount: 0,
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:     mLastFlowOnTimestamp: 0x00000000, mOverflowCount: 0, mUnderflowCount: 0, mAddr: null, mCalFailedItemCount: 0,
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:     mTxTotalPackets: 0, mTxUnackPackets: 0, mTxFlushPackets: 0, mTxLastSubeventPackets: 0, mCrcErrorPackets: 0, mRxDupPackets: 0, mRxUnRecvPackets: 0, mCoexInfoMask: 0
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:   }
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:   BqrEnergyMonitor: {
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:     AvgCurrentConsume: 1, mIdleTotalTime: 137346, mIdleStateEnterCount: 216, mActiveTotalTime: 17928, mActiveStateEnterCount: 113,
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:     mBredrTxTotalTime: 0, mBredrTxStateEnterCount: 0, mBredrTxAvgPowerLevel: 0, mBredrRxTotalTime: 0, mBredrRxStateEnterCount: 0, mLeTxTotalTime: 0, mLeTxStateEnterCount: 16, mLeTxAvgPowerLevel: 12, mLeRxTotalTime: 13435, mLeRxStateEnterCount: 199, mReportTotalTime: 150781, mRxActiveOneChainTime: 13435, mRxActiveTwoChainTime: 0, mTxiPaActiveOneChainTime: 0, mTxiPaActiveTwoChainTime: 0, mTxePaActiveOneChainTime: 0, mTxePaActiveTwoChainTime: 0
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback:   }
+01-01 09:59:36.388 12796 12829 I BluetoothQualityReportNativeCallback: }
+01-01 09:59:36.389  2350  2350 D IncompatibleChargerNotification: dispatchIntent: android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.389  2350  2350 D PowerNotificationWarningsGoogleImpl: LotXReceiver onReceive: android.intent.action.BATTERY_CHANGED
+01-01 09:59:36.389  2350  2350 D ChargeLimitDiscoveryNotification: isPluggedIn = true
+01-01 09:59:36.389  1008  1008 W android.hardware.power.stats-service.pixel: getStateResidency latency for Bluetooth exceeded time allowed: 26059us
+01-01 09:59:36.392 20113 13324 W Turbo.OnDeviceBatteryHistory: addEvents: loaded 0 battery events.
+01-01 09:59:36.392 20113 13324 W Turbo.OnDeviceBatteryHistory: addEvents: loaded battery events completed.
+01-01 09:59:36.393  2350  2507 D GoogleBatteryDataSource: fetchDwellDefendStatus: CONNECTED
+01-01 09:59:36.393  2350  2350 D BatteryChargingInteractorImpl: plug = true, level = 82, status = 2, chargingStatus = 1, isFeatureEnabled = false
+01-01 09:59:36.393  2350  2350 D BatteryChargingInteractorImpl: Battery level > 50% and not enabled, level = 82
+01-01 09:59:36.393  2350  2498 D BatteryChargingInteractorImpl: plug = true, level = 82, status = 2, chargingStatus = 1, isFeatureEnabled = false
+01-01 09:59:36.393  2350  2498 D BatteryChargingInteractorImpl: Battery level > 50% and not enabled, level = 82
+01-01 09:59:36.396 20113 13324 W Turbo.RemainingTimeModelLoader: Start to load model for: [battery_remaining_time] model file with new version 20240701
+01-01 09:59:36.397  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0564bde5: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:36.397  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:36.397  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:36.397 20113 13324 W Turbo.EstimatedTimeRemainingProvider: queryTimeToDischarge: 47260780
+01-01 09:59:36.400  1563  4518 W JobInfo : Job 'com.google.android.apps.turbo/.deadline.library.DeadlineUpdateJobService#200' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+01-01 09:59:36.402  2350  7037 D PowerUI : can't show warning due to - plugged: true status unknown: false
+01-01 09:59:36.405  2350  2507 D GoogleBatteryDataSource: fetchTempDefendStatus: t_sum=0, time_sum=0 t_avg=0 lst_v=4271562 lst_t=299 lst_u=240361, dt=0, t=0 e=1
+01-01 09:59:36.407  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 5 B/s | ↑ 5 B/s • Online
+01-01 09:59:36.408  2350  2507 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=2), batteryScale=EventData(value=100), batteryLevel=EventData(value=82), chargingStatus=EventData(value=1), maxChargingCurrent=EventData(value=3000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-01 09:59:36.408  2350  2507 D ChargingLimitEventModule: validate()=false, chargingStatus=1
+01-01 09:59:36.408  2350  2507 D DwellDefendBatteryModule: validate: false -> false
+01-01 09:59:36.408  2350  2507 D TempDefendBatteryModule: validate: false -> false
+01-01 09:59:36.408  2350  2507 D BatteryEventService: collect BatteryEvents: BatteryEvents(eventTypes=[SCREEN_ON, FAST_CHARGING], batteryLevel=82, pluggedType=2)
+01-01 09:59:36.408  2350  2507 D BatteryEventService: notifyForBatteryEventsUpdate: BatteryEvents(eventTypes=[SCREEN_ON, FAST_CHARGING], batteryLevel=82, pluggedType=2)
+01-01 09:59:36.408  2350  2507 D BatteryEventService: AIDL callback listeners count: 1
+01-01 09:59:36.408  2350  2507 D BatteryEventService: aidlCallback: NOTIFICATION, events: []
+01-01 09:59:36.408  2350  2507 D BatteryEventClient: [PowerNotificationWarningsGoogleImpl] onBatteryEventChanged: [], batteryLevel: 82
+01-01 09:59:36.408  2350  2507 D PowerNotificationWarningsGoogleImpl: [onBatteryEventUpdate] []
+01-01 09:59:36.408  2350  2507 D BatteryDefenderNotification: onNonDefenderEvent: charged: false
+01-01 09:59:36.408  2350  2507 D BatteryEventService: notify AIDL callback to null, cost: 0 ms
+01-01 09:59:36.408  2350  2507 I BatteryEventService: notify all AIDL callbacks, cost: 0 ms
+01-01 09:59:36.408  2350  2507 D BatteryEventService: BatteryEventsListener (broadcast) count: 1
+01-01 09:59:36.408  2350  2507 D BatteryEventService: broadcastIntent(uid:0): Intent { act=com.google.android.battery_event.BATTERY_EVENTS_UPDATE cmp=com.google.android.apps.turbo/.batteryevent.BatteryEventUpdateReceiver (has extras) }, events:[SCREEN_ON]
+01-01 09:59:36.409  2350  2507 I BatteryEventService: notify all broadcast intent, cost: 1 ms
+01-01 09:59:36.409  2350  2507 D BatteryEventService: AIDL data callback listeners count: 0
+01-01 09:59:36.409   544 11362 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,742,8)
+01-01 09:59:36.412  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:36.423 20113 20113 W JobInfo : Job 'com.google.android.apps.turbo/.nudges.broadcasts.BatteryHistoryLoggerJobService#2' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+01-01 09:59:36.423  1563  4527 W JobInfo : Job 'com.google.android.apps.turbo/.nudges.broadcasts.BatteryHistoryLoggerJobService#2' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+01-01 09:59:36.425  1563  2617 D ActivityManager: sync unfroze 3060 com.google.android.turboadapter for 6
+01-01 09:59:36.455 20113 20903 W Turbo.RemainingTimeModelLoader: Start to load model for: [battery_remaining_time] model file with new version 20240701
+01-01 09:59:36.457 20113 20903 W Turbo.EstimatedTimeRemainingProvider: queryTimeToDischarge: 47260780
+01-01 09:59:36.844  1563  2246 W AppOps  : Noting op not finished: uid 10330 pkg org.kde.kdeconnect_tp code 169 startTime of in progress event=1798793366640
+01-01 09:59:37.423  1042  1139 I WifiHAL : Creating message to get link statistics; iface = 47
+01-01 09:59:37.447  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x04239fd4: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:37.452  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:37.452  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:37.473  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:37.481  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 4 B/s | ↑ 4 B/s • Online
+01-01 09:59:37.514  1042  3611 I WifiHAL : Getting cached scan results, iface handle = 0xb400006fea039710
+01-01 09:59:37.514  1042  3611 E WifiHAL : Creating message to get cached scan results
+01-01 09:59:37.524  1042  3611 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+01-01 09:59:37.524  1042  3611 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 101 ms
+01-01 09:59:37.558  1563  2239 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+01-01 09:59:37.559  1563  2239 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+01-01 09:59:37.559  1563  2239 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+01-01 09:59:38.495  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0004e540: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:38.495  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:38.495  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:38.516  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:38.527  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 3 B/s | ↑ 3 B/s • Online
+01-01 09:59:39.305  2438 25770 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 47 up
+01-01 09:59:39.532  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x03f3156c: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:39.532  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:39.532  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:39.552  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:39.562  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 2 B/s | ↑ 2 B/s • Online
+01-01 09:59:39.744  1563  1841 I system_server: NativeAlloc young concurrent mark compact GC freed 27MB AllocSpace bytes, 17(824KB) LOS objects, 83% free, 84MB/512MB, paused 394us,8.373ms total 193.566ms
+01-01 09:59:39.756  1979  1979 I pixel-thermal: VIRTUAL-SKIN:30.7484 raw data: VIRTUAL-SKIN:30748.3 VIRTUAL-SKIN-SUB-1:30748.3 VIRTUAL-SKIN-SUB-2:27935.9 VIRTUAL-SKIN-SUB-3:29968.6 charger_therm:33508 gnss_tcxo_therm:31171 modem_therm:32151 quiet_therm:30548 rffe_therm:30548 soc_therm:30926 usb_conn_therm:30392 
+01-01 09:59:39.757  2465  3615 D TemperatureStateSource: TemperatureStateSource state changed to [30.74835].
+01-01 09:59:39.759  1979  1979 I pixel-thermal: VIRTUAL-SKIN:30.7484 raw data: VIRTUAL-SKIN:30748.3 
+01-01 09:59:39.760  2465  2672 I TemperatureStateSource: temperature was set
+01-01 09:59:39.760  2465  2672 D ImpulseStateSource: onStateChange: sequenceNumber = 15923
+01-01 09:59:39.761  2465  2767 D ImpulseConnection: bindService: com.google.android.apps.turbo
+01-01 09:59:39.785  2465  2465 D ImpulseConnection: onServiceConnected: ComponentInfo{com.google.android.apps.turbo/com.google.android.apps.turbo.adaptiveplatform.impulse.ImpulseClientService} service is null false
+01-01 09:59:39.787  2465  2672 D ImpulseServer: Notify client 10161, events: {listenerName=adaptive_thermal, source=PIXEL_STATE_SOURCE_TEMPERATURE, timestampMs=1798793979757, cameraAvailabilityEvent=[0:true, 1:true], temperatureEvent=[30.74835]}
+01-01 09:59:39.787  2465  2672 D ImpulseServer: Sent PixelStateChange event to client 10161
+01-01 09:59:40.567  1042  3611 I WifiHAL : Creating message to get link statistics; iface = 47
+01-01 09:59:40.599  1563  1563 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x06b39834: pkg=org.proninyaroslav.libretorrent user=UserHandle{0} id=-1 tag=null importance=2 key=0|org.proninyaroslav.libretorrent|-1|null|10351: Notification(channel=org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=service actions=3 vis=PRIVATE template=null))
+01-01 09:59:40.600  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:40.600  1563  1563 I NotifAttentionHelper: StrategyAvalanche: active false
+01-01 09:59:40.627  5665  5665 I LogUte  : onNotificationPosted packageName =org.proninyaroslav.libretorrent,priority =0,flag =96,number =0,tickerText =Running in the background…,extrasTitle =Running in the background…,extrasText =↓ 1 B/s | ↑ 6 B/s • Online
+01-01 09:59:40.628  4112  4742 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 09:59:40.652  1042  1139 I WifiHAL : Getting cached scan results, iface handle = 0xb400006fea039710
+01-01 09:59:40.652  1042  1139 E WifiHAL : Creating message to get cached scan results
+01-01 09:59:40.655  1042  1139 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+01-01 09:59:40.669  1563  2239 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+01-01 09:59:40.670  1563  2239 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+01-01 09:59:40.670  1563  2239 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+01-01 09:59:40.706  1267  1267 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d''

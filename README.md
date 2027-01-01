@@ -10,7 +10,9 @@
 
 ## Project status
 
-**Pre-alpha / feasibility and repository-foundation stage.** This repository currently contains project documentation and structure. It does not yet provide an installable application, a ColorOS port, a guest operating system, or a working runtime.
+**Implemented Android experience track (Phases 1–8 scope), pre-release.** The repository contains a working Android application — `:designsystem` (original design tokens, theme, components) and `:app` (launcher, theme engine, settings/Control Center, gallery, files, notes, clock, weather, music) — with 101 passing unit tests, a wired CI pipeline, and a generated SBOM. It is **not** a ColorOS port, a guest operating system, or a working runtime: the userspace/graphics track remains research-only, and device validation is pending (no Pixel 8a attached; runtime behaviors are code-verified and test-verified, not device-verified).
+
+Honest limitation list (maintained in `docs/audit/MASTER_BLOCKERS_REGISTER.md`): device-side verification of runtime behaviors is BLOCKED until a Pixel 8a is attached; some documentation-era claims were corrected during the stabilization audits (see the "Post-audit corrections" addenda in the PHASE_* reports); Shizuku integration is formally deferred; widget hosting, alarms, in-app media playback, weather data and note export are documented follow-ups, not features.
 
 The project has two deliberately separate tracks:
 
@@ -88,29 +90,51 @@ ColorDroid Android app
         Stock Android host / Pixel 8a
 ```
 
-This is a conceptual architecture, not a statement that these modules are implemented.
+The experience layer (top two branches) is implemented as the `:designsystem` and `:app` modules; the runtime manager and everything under it remain conceptual research. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for what exists today.
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `app/` | Android host application |
-| `runtime/` | Native userspace runtime research |
-| `container/` | Filesystem and lifecycle isolation |
-| `compat/` | Compatibility abstractions |
-| `graphics/` | Mesa/Vulkan/OpenGL research |
-| `drivers/` | Device-specific driver integration research |
-| `bridges/` | Android service/API bridges |
+| `app/` | Android host application — launcher, theme engine, data layer, settings and ColorDroid apps (implemented) |
+| `designsystem/` | Original ColorDroid design tokens, theme and components (implemented) |
+| `runtime/` | Native userspace runtime research (placeholder) |
+| `container/` | Filesystem and lifecycle isolation (placeholder) |
+| `compat/` | Compatibility abstractions (placeholder) |
+| `graphics/` | Mesa/Vulkan/OpenGL research (placeholder) |
+| `drivers/` | Device-specific driver integration research (placeholder) |
+| `bridges/` | Android service/API bridges (placeholder) |
 | `firmware/` | Firmware provenance and import policy; no firmware committed |
-| `tools/` | Build, audit and diagnostic scripts |
-| `docs/` | Architecture, feasibility and device documentation |
-| `licenses/` | Third-party license texts |
-| `tests/` | Automated and device tests |
-| `.github/` | Issue templates, workflows and PR template |
+| `tools/` | Build, audit and diagnostic scripts (placeholder) |
+| `docs/` | Architecture, ADRs, audit appendices, security/privacy/dependency/license reports |
+| `licenses/` | Third-party license texts (populated as dependencies are shipped) |
+| `tests/` | Automated and device tests (device reports pending a real device) |
+| `.github/` | CI workflow, issue templates and PR template |
 
 ## Roadmap
 
-Read [ROADMAP.md](ROADMAP.md). The first engineering milestone is a read-only feasibility audit, not runtime implementation. The experience track may progress independently if it does not depend on proprietary ColorOS assets.
+Read [ROADMAP.md](ROADMAP.md). The experience track (Phases 1–8) is implemented with documented limitations; the runtime/graphics track remains behind the Phase 0 feasibility gate.
+
+## Building and testing
+
+Prerequisites: JDK 17 (CI) or any JDK 17+ the Gradle daemon accepts locally (the dev workstation uses Android Studio's JBR 25 — verified working with Robolectric 4.18.1), and an Android SDK with platform 37. Point `local.properties` (`sdk.dir=…`) at the SDK, then:
+
+```bash
+./gradlew :app:assembleDebug        # debug APK → app/build/outputs/apk/debug/
+./gradlew :app:testDebugUnitTest    # 101 unit tests (11 suites)
+./gradlew :app:lintDebug            # lint gate (CI; first run pending)
+```
+
+Toolchain: Gradle 9.3.1 (wrapper included and CI-validated), AGP 9.1.1, Kotlin 2.2.10, KSP 2.3.6, Compose BOM 2024.10.00, Room 2.7.0. Tests are JUnit 4 + Robolectric (suites 1–10); the instrumentation smoke suite (11) compiles but is NOT executed — no device is attached. CI (`.github/workflows/android-ci.yml`) validates the wrapper, builds, tests, lints, uploads the APK and SBOM artifacts, and runs a PR dependency-advisory review.
+
+## Identity and permissions
+
+- **applicationId:** `com.albkestrel.Coloros` (owner-specified); the code **namespace** remains `com.colordroid.app` — the two are deliberately distinct (see `docs/adr/0002-application-identity-coloros.md`).
+- **Permissions:** exactly three media permissions are declared — `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO` — requested contextually from the Gallery/Music screens only, plus `READ_EXTERNAL_STORAGE` capped at `maxSdkVersion="32"` for legacy devices. No `INTERNET`, no CAMERA, no location, no analytics. Full review: `docs/security/SECURITY_REVIEW.md`.
+
+## Testing
+
+101 unit tests across 11 suites (Room repository, DataStore settings, ViewModel, PackageManager, RoleManager, Notes, Gallery, Files, Compose UI for the Aqua capsule and the home screen) — all green; `app/src/androidTest` compiles but is not executed without a device. Robolectric 4.18.1 is verified working on OpenJDK 25. Test evidence is not device evidence: runtime behaviors on a Pixel 8a remain to be validated (Phase 0.6 BLOCKED).
 
 ## Contributing
 
