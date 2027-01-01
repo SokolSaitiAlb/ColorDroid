@@ -85,8 +85,10 @@ jobs:
       # 36.0.0) directly via the preinstalled sdkmanager.
       - name: Install SDK platform 37 and build-tools 36.0.0
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
 
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
