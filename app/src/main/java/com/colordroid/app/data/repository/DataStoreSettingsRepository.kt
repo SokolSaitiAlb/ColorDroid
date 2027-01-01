@@ -24,6 +24,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.colordroid.app.theme.ColorDroidPresets
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -64,7 +65,14 @@ class DataStoreSettingsRepository(
     override val settings: Flow<ColorDroidSettings> =
         dataStore.data.map { prefs ->
             ColorDroidSettings(
-                themePreset = prefs[Keys.ThemePreset] ?: ColorDroidSettings().themePreset,
+                // SEC-04: preset ids are validated against the registered
+                // presets at read time, mirroring the themeMode/iconSize
+                // fallback pattern — a corrupted or legacy unknown preset
+                // falls back to the default instead of reaching the theme
+                // engine.
+                themePreset = prefs[Keys.ThemePreset]?.takeIf { id ->
+                    ColorDroidPresets.All.any { it.id == id }
+                } ?: ColorDroidSettings().themePreset,
                 themeMode = prefs[Keys.ThemeMode]?.let { value ->
                     runCatching { ThemeMode.valueOf(value) }.getOrNull()
                 } ?: ThemeMode.SYSTEM,

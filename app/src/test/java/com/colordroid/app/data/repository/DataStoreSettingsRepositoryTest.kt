@@ -45,8 +45,8 @@ import org.robolectric.annotation.Config
  * `DataStore<Preferences>` is injected so tests never touch the real
  * preference file. Pins defaults, read-time validation fallbacks for
  * invalid enum/mode/size/grid values, and a full round-trip of every
- * setter. The themePreset gap (SEC-04: stored raw, not validated) is
- * pinned as current behavior in a test named to document it.
+ * setter. SEC-04: themePreset read-time validation is asserted (invalid
+ * ids fall back to the default preset; registered ids round-trip).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -88,7 +88,7 @@ class DataStoreSettingsRepositoryTest {
     fun setters_roundTripAllSevenPersistedSettings() = runTest {
         val (repository, _) = newRepository()
 
-        repository.setThemePreset("aurora")
+        repository.setThemePreset("living_dark")
         repository.setThemeMode(ThemeMode.DARK)
         repository.setWallpaperAwareColors(true)
         repository.setGridColumns(5)
@@ -99,7 +99,7 @@ class DataStoreSettingsRepositoryTest {
 
         val settings = repository.settings.first()
 
-        assertThat(settings.themePreset).isEqualTo("aurora")
+        assertThat(settings.themePreset).isEqualTo("living_dark")
         assertThat(settings.themeMode).isEqualTo(ThemeMode.DARK)
         assertThat(settings.wallpaperAwareColors).isTrue()
         assertThat(settings.gridColumns).isEqualTo(5)
@@ -152,18 +152,29 @@ class DataStoreSettingsRepositoryTest {
     }
 
     @Test
-    fun themePreset_isPersistedUnvalidated_currentBehaviorGap() = runTest {
-        // SEC-04 gap (documented, deliberately not fixed in this suite):
-        // themePreset is written and read back verbatim with no
-        // allow-list validation, unlike themeMode/iconSize/gridColumns.
-        // A unknown preset id reaches the theme engine unchanged. This
-        // test pins the CURRENT behavior so the future validation fix
-        // is a visible, intentional change.
+    fun invalidPersistedThemePreset_fallsBackToDefaultPreset() = runTest {
+        // SEC-04 fixed: themePreset is now validated at read time against
+        // the registered preset ids, mirroring the themeMode/iconSize
+        // fallback pattern. An unknown id falls back to the default preset
+        // and never reaches the theme engine.
+        val (repository, store) = newRepository()
+
+        // Corrupt the store directly (setters accept raw strings, which is
+        // exactly why read-time validation must repair them).
+        store.edit { prefs ->
+            prefs[stringPreferencesKey("theme_preset")] = "not-a-registered-preset"
+        }
+
+        assertThat(repository.settings.first().themePreset).isEqualTo("colordroid_default")
+    }
+
+    @Test
+    fun registeredThemePresets_roundTripUnchanged() = runTest {
         val (repository, _) = newRepository()
 
-        repository.setThemePreset("not-a-registered-preset")
-
-        assertThat(repository.settings.first().themePreset)
-            .isEqualTo("not-a-registered-preset")
+        for (preset in com.colordroid.app.theme.ColorDroidPresets.All) {
+            repository.setThemePreset(preset.id)
+            assertThat(repository.settings.first().themePreset).isEqualTo(preset.id)
+        }
     }
 }

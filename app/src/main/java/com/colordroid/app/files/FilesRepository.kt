@@ -19,6 +19,7 @@ package com.colordroid.app.files
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.StatFs
 import android.provider.DocumentsContract
 
@@ -91,17 +92,54 @@ class FilesRepository(private val context: Context) {
         } ?: emptyList()
     }.getOrDefault(emptyList())
 
-    /** Reads the primary external storage volume overview. */
+    /**
+     * Reads the primary storage volume overview through [StorageManager] /
+     * [StorageVolume] (SEC-05/ARCH-22: the deprecated
+     * `Environment.getExternalStorageDirectory()` call is gone from the
+     * modern path; pre-API 30 keeps a legacy primary fallback because
+     * [StorageVolume.getDirectory] did not exist yet).
+     */
     fun storageOverview(): StorageVolumeInfo = runCatching {
-        val stat = StatFs(android.os.Environment.getExternalStorageDirectory()?.path ?: "/storage")
+        val storageManager =
+            context.getSystemService(Context.STORAGE_SERVICE) as android.os.storage.StorageManager
+        val volumes = storageManager.storageVolumes
+        val volume = volumes.firstOrNull { it.isPrimary } ?: volumes.firstOrNull()
+        if (volume == null) {
+            return@runCatching StorageVolumeInfo("Internal storage", 0L, 0L)
+        }
+        // API 30+ exposes the volume mount point directly; legacy devices
+        // only ever exposed the primary path this way.
+        val statFile: java.io.File? = if (Build.VERSION.SDK_INT >= 30) {
+            volume.directory
+        } else {
+            @Suppress("DEPRECATION")
+            android.os.Environment.getExternalStorageDirectory()
+        }
+        if (statFile == null) {
+            return@runCatching StorageVolumeInfo(volumeLabel(volumes.size), 0L, 0L)
+        }
+        val stat = StatFs(statFile.path)
         StorageVolumeInfo(
-            label = "Internal storage",
+            label = volumeLabel(volumes.size),
             totalBytes = stat.totalBytes,
             availableBytes = stat.availableBytes,
         )
     }.getOrDefault(
         StorageVolumeInfo("Internal storage", 0L, 0L),
     )
+
+    /** Single-volume stays the honest "Internal storage"; multi-volume uses the system label. */
+    private fun volumeLabel(volumeCount: Int): String {
+        if (volumeCount <= 1) return "Internal storage"
+        return if (Build.VERSION.SDK_INT >= 28) {
+            val storageManager =
+                context.getSystemService(Context.STORAGE_SERVICE) as android.os.storage.StorageManager
+            val volume = storageManager.storageVolumes.firstOrNull { it.isPrimary }
+            volume?.getDescription(context) ?: "Internal storage"
+        } else {
+            "Internal storage"
+        }
+    }
 
     /** Builds a MIME-aware open intent for the given entry. */
     fun buildOpenIntent(entry: FileEntry): Intent? =
@@ -110,10 +148,20 @@ class FilesRepository(private val context: Context) {
         } else {
             Intent(Intent.ACTION_VIEW)
                 .setDataAndType(entry.uri, entry.mimeType)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                .addFlags(
+                    // SEC-05: NEW_TASK lets the overlay-launched screen start
+                    // the viewer without requiring an activity context.
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                )
         }
 
-    /** Builds a share intent for the given entry. */
+    /**
+     * Builds a share intent for the given entry. SEC-05: the READ grant
+     * flag now lives on BOTH the inner SEND intent and the chooser wrapper,
+     * so recipients resolved through the chooser get document access
+     * regardless of which intent the system resolves against.
+     */
     fun buildShareIntent(entry: FileEntry): Intent =
         Intent.createChooser(
             Intent(Intent.ACTION_SEND)
@@ -121,5 +169,5 @@ class FilesRepository(private val context: Context) {
                 .putExtra(Intent.EXTRA_STREAM, entry.uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
             "Share ${entry.name}",
-        )
+        ).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 }

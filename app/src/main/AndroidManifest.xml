@@ -14,21 +14,25 @@
     </queries>
 
     <!--
-      ARCH-13 / APP-04: media permissions for the Gallery and Music apps.
-      API 33+ uses the granular READ_MEDIA_* grants; READ_EXTERNAL_STORAGE
-      is capped at API 32 where it is the correct runtime permission.
-      ColorDroid shows honest permission states — it never fabricates
-      media data when access is missing.
+      ARCH-13 / APP-04 / W2A-N1: media permissions for the Gallery and Music
+      apps. API 33+ uses the granular READ_MEDIA_* grants; API 34+ adds
+      READ_MEDIA_VISUAL_USER_SELECTED so the partial "Select photos and
+      videos" grant is a first-class (limited) state, treated honestly in
+      the Gallery flow. READ_EXTERNAL_STORAGE is capped at API 32 where it
+      is the correct runtime permission. ColorDroid shows honest permission
+      states — it never fabricates media data when access is missing.
     -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@drawable/ic_launcher_round"

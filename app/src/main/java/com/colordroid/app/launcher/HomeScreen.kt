@@ -85,6 +85,7 @@ fun HomeScreen(
     onOpenSearch: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenFolder: (String) -> Unit,
+    activityState: com.colordroid.app.aqua.ActivityState? = null,
 ) {
     val pageCount = state.pages.size.coerceAtLeast(1)
     val pagerState = rememberPagerState(pageCount = { pageCount })
@@ -156,6 +157,7 @@ fun HomeScreen(
             onOpenSettings = onOpenSettings,
             onOpenFolder = onOpenFolder,
             onOpenDrawer = onOpenDrawer,
+            activityState = activityState,
         )
     }
 }
@@ -172,6 +174,7 @@ private fun HomeGrid(
     onOpenSettings: () -> Unit,
     onOpenFolder: (String) -> Unit,
     onOpenDrawer: () -> Unit,
+    activityState: com.colordroid.app.aqua.ActivityState? = null,
 ) {
     Column(
         modifier = Modifier
@@ -209,6 +212,13 @@ private fun HomeGrid(
         Spacer(modifier = Modifier.height(12.dp))
 
         PageIndicator(pageCount = pageCount)
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // ARCH-20: the AquaCapsule lives above the dock, driven by
+        // ColorDroid's own hoisted activity state (timer/stopwatch). A null
+        // state collapses it to nothing (honest empty state).
+        com.colordroid.app.aqua.AquaCapsule(state = activityState)
 
         Spacer(modifier = Modifier.height(8.dp))
 

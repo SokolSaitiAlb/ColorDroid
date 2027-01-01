@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,18 +37,26 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.colordroid.designsystem.components.ColorDroidText
+import kotlinx.coroutines.delay
+
+/** W2A-N2: debounce window before a keystroke change is persisted. */
+private const val LOCATION_SAVE_DEBOUNCE_MS = 500L
 
 /**
  * ColorDroid Weather (Phase 5).
@@ -66,8 +76,30 @@ fun WeatherScreen(
     manualLocation: String,
     onManualLocationChange: (String) -> Unit,
     onClose: () -> Unit,
+    /**
+     * Test seam: override the debounce window so tests can prove that
+     * keystrokes alone never persist. Production uses the 500 ms default.
+     */
+    locationSaveDebounceMs: Long = LOCATION_SAVE_DEBOUNCE_MS,
 ) {
     var locationText by remember { mutableStateOf(manualLocation) }
+    // W2A-N2: writes to DataStore are throttled — debounced after typing
+    // stops, plus immediate commit on IME done or focus loss. The persisted
+    // value still wins across restarts (initial value).
+    var locationFocused by remember { mutableStateOf(false) }
+
+    fun commitLocation() {
+        if (locationText != manualLocation) {
+            onManualLocationChange(locationText)
+        }
+    }
+
+    LaunchedEffect(locationText) {
+        if (locationText != manualLocation) {
+            delay(locationSaveDebounceMs)
+            onManualLocationChange(locationText)
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -124,17 +156,21 @@ fun WeatherScreen(
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
                 value = locationText,
-                onValueChange = { newValue ->
-                    locationText = newValue
-                    // APP-07: write-through to the persisted setting
-                    // (trimmed there); guard against no-op writes.
-                    if (newValue != manualLocation) {
-                        onManualLocationChange(newValue)
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
+                onValueChange = { locationText = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("weather_location_input")
+                    .onFocusChanged { state ->
+                        // Commit immediately when the field loses focus.
+                        if (locationFocused && !state.isFocused) {
+                            commitLocation()
+                        }
+                        locationFocused = state.isFocused
+                    },
                 placeholder = { ColorDroidText("e.g. Tirana") },
                 singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { commitLocation() }),
             )
 
             Spacer(modifier = Modifier.height(16.dp))

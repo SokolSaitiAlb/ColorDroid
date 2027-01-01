@@ -75,6 +75,75 @@ import androidx.core.net.toUri
 import com.colordroid.designsystem.components.ColorDroidText
 
 /**
+ * W2A-N1: gallery media access levels. API 34+ adds the partial
+ * "Select photos and videos" grant (READ_MEDIA_VISUAL_USER_SELECTED),
+ * which ColorDroid treats as a valid-but-limited state — never as full
+ * access, never as a denial.
+ */
+internal enum class MediaAccess { NONE, PARTIAL, FULL }
+
+/**
+ * The runtime permissions to request on this API level. On API 34+ the
+ * partial-grant permission is requested next to the granular media
+ * permissions so the system dialog can offer the limited path; the
+ * full-grant path is unchanged. (InlinedApi: the permission constants are
+ * plain String fields referenced through SDK-gated code paths; the
+ * manifest declares them.)
+ */
+@Suppress("InlinedApi")
+internal fun requestedMediaPermissions(sdkInt: Int): Array<String> = when {
+    sdkInt >= 34 -> arrayOf(
+        Manifest.permission.READ_MEDIA_IMAGES,
+        Manifest.permission.READ_MEDIA_VIDEO,
+        Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
+    )
+    sdkInt >= 33 -> arrayOf(
+        Manifest.permission.READ_MEDIA_IMAGES,
+        Manifest.permission.READ_MEDIA_VIDEO,
+    )
+    else -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+}
+
+/**
+ * Resolves the access level from a grant-result map (permission name ->
+ * granted). Full = both granular media grants (or legacy storage).
+ * Partial (API 34+) = only the user-selected grant. Anything else = none.
+ */
+@Suppress("InlinedApi")
+internal fun resolveMediaAccess(sdkInt: Int, grants: Map<String, Boolean>): MediaAccess {
+    val partialGranted =
+        sdkInt >= 34 &&
+            grants[Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED] == true
+    return when {
+        sdkInt >= 33 -> {
+            val fullGranted =
+                grants[Manifest.permission.READ_MEDIA_IMAGES] == true &&
+                    grants[Manifest.permission.READ_MEDIA_VIDEO] == true
+            when {
+                fullGranted -> MediaAccess.FULL
+                partialGranted -> MediaAccess.PARTIAL
+                else -> MediaAccess.NONE
+            }
+        }
+        else -> if (grants[Manifest.permission.READ_EXTERNAL_STORAGE] == true) {
+            MediaAccess.FULL
+        } else {
+            MediaAccess.NONE
+        }
+    }
+}
+
+/** Current access level straight from the OS grant state. */
+internal fun currentMediaAccess(context: android.content.Context, sdkInt: Int): MediaAccess =
+    resolveMediaAccess(
+        sdkInt,
+        requestedMediaPermissions(sdkInt).associateWith { permission ->
+            ContextCompat.checkSelfPermission(context, permission) ==
+                PackageManager.PERMISSION_GRANTED
+        },
+    )
+
+/**
  * ColorDroid Gallery (Phase 4): MediaStore-based image and video browsing
  * with album grouping. Uses the runtime media permission when needed and
  * prefers the Android photo picker for user-driven selection. No cloud
@@ -83,6 +152,9 @@ import com.colordroid.designsystem.components.ColorDroidText
  * ARCH-13 / APP-04: without the media permission the screen shows an
  * explicit permission state — never fabricated data — and the empty
  * states distinguish "permission missing" from "no media".
+ * W2A-N1: partial access (API 34+) is an honest limited state with a
+ * change-selection affordance; the limited MediaStore query results are
+ * shown as-is.
  */
 @Composable
 fun GalleryScreen(onClose: () -> Unit) {
@@ -93,27 +165,31 @@ fun GalleryScreen(onClose: () -> Unit) {
     var selectedTab by remember { mutableStateOf(0) }
     var selectedAlbum by remember { mutableStateOf<String?>(null) }
 
-    val mediaPermissions = remember {
-        if (Build.VERSION.SDK_INT >= 33) {
-            arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
-        } else {
-            arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
-        }
-    }
-    var mediaGranted by remember { mutableStateOf(hasGalleryPermission(context, mediaPermissions)) }
-    var permissionDenied by remember { mutableStateOf(false) }
+    val mediaPermissions = remember { requestedMediaPermissions(Build.VERSION.SDK_INT) }
+    var mediaAccess by remember { mutableStateOf(currentMediaAccess(context, Build.VERSION.SDK_INT)) }
+    var requestMade by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) { result ->
-        mediaGranted = result.values.all { it }
-        permissionDenied = !mediaGranted
+        mediaAccess = resolveMediaAccess(Build.VERSION.SDK_INT, result)
+        requestMade = true
     }
 
-    LaunchedEffect(mediaGranted) {
-        if (mediaGranted) {
-            images = repository.loadImages()
-            videos = repository.loadVideos()
+    LaunchedEffect(mediaAccess) {
+        when (mediaAccess) {
+            MediaAccess.FULL -> {
+                images = repository.loadImages()
+                videos = repository.loadVideos()
+            }
+            // W2A-N1: limited access still queries MediaStore — it returns
+            // exactly the user-selected items (or nothing if the user
+            // picked nothing, which the honest empty state then shows).
+            MediaAccess.PARTIAL -> {
+                images = repository.loadImages()
+                videos = repository.loadVideos()
+            }
+            MediaAccess.NONE -> Unit
         }
     }
 
@@ -159,55 +235,67 @@ fun GalleryScreen(onClose: () -> Unit) {
                 }
             }
 
-            if (!mediaGranted) {
+            if (mediaAccess == MediaAccess.NONE) {
                 // ARCH-13: explicit permission state, never fabricated data.
                 PermissionState(
-                    title = if (permissionDenied) "Media access needed" else "Photos and videos",
+                    title = if (requestMade) "Media access needed" else "Photos and videos",
                     message = "ColorDroid needs media access to show your photos and videos. " +
                         "Nothing is displayed until you grant it.",
                     onRequest = {
                         permissionLauncher.launch(mediaPermissions)
                     },
                 )
-            } else when {
-                selectedTab == 2 -> {
-                    val albums = repository.groupByAlbum(images)
-                    if (albums.isEmpty()) {
-                        EmptyState("No photos found")
-                    } else {
-                        LazyVerticalGrid(
-                            columns = GridCells.Fixed(3),
-                            modifier = Modifier.fillMaxSize(),
-                        ) {
-                            items(albums.keys.sorted()) { albumName ->
-                                AlbumCard(
-                                    name = albumName,
-                                    count = albums[albumName]?.size ?: 0,
-                                    onClick = { selectedAlbum = albumName },
-                                )
+            } else {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    if (mediaAccess == MediaAccess.PARTIAL) {
+                        // W2A-N1: honest limited state with a change-selection affordance.
+                        LimitedAccessBanner(
+                            onUpdateSelection = { permissionLauncher.launch(mediaPermissions) },
+                        )
+                    }
+                    when {
+                        selectedTab == 2 -> {
+                            val albums = repository.groupByAlbum(images)
+                            if (albums.isEmpty()) {
+                                EmptyState("No photos found")
+                            } else {
+                                LazyVerticalGrid(
+                                    columns = GridCells.Fixed(3),
+                                    modifier = Modifier.fillMaxSize(),
+                                ) {
+                                    items(albums.keys.sorted()) { albumName ->
+                                        AlbumCard(
+                                            name = albumName,
+                                            count = albums[albumName]?.size ?: 0,
+                                            onClick = { selectedAlbum = albumName },
+                                        )
+                                    }
+                                }
                             }
                         }
-                    }
-                }
-                selectedAlbum != null -> {
-                    val albumItems = images.filter { it.bucketDisplayName == selectedAlbum }
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(3),
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        items(albumItems, key = { it.id }) { item ->
-                            MediaTile(item = item)
+                        selectedAlbum != null -> {
+                            val albumItems = images.filter { it.bucketDisplayName == selectedAlbum }
+                            LazyVerticalGrid(
+                                columns = GridCells.Fixed(3),
+                                modifier = Modifier.fillMaxSize(),
+                            ) {
+                                items(albumItems, key = { it.id }) { item ->
+                                    MediaTile(item = item)
+                                }
+                            }
                         }
-                    }
-                }
-                activeList.isEmpty() -> EmptyState("No ${tabs[selectedTab].lowercase()} found")
-                else -> {
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(3),
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        items(activeList, key = { it.id }) { item ->
-                            MediaTile(item = item)
+                        activeList.isEmpty() -> EmptyState(
+                            "No ${tabs[selectedTab].lowercase()} found",
+                        )
+                        else -> {
+                            LazyVerticalGrid(
+                                columns = GridCells.Fixed(3),
+                                modifier = Modifier.fillMaxSize(),
+                            ) {
+                                items(activeList, key = { it.id }) { item ->
+                                    MediaTile(item = item)
+                                }
+                            }
                         }
                     }
                 }
@@ -284,12 +372,35 @@ private fun openWithViewer(context: android.content.Context, item: GalleryReposi
     }
 }
 
-/** True when the media permissions relevant on this API level are granted. */
-private fun hasGalleryPermission(context: android.content.Context, permissions: Array<String>): Boolean =
-    permissions.all { permission ->
-        ContextCompat.checkSelfPermission(context, permission) ==
-            PackageManager.PERMISSION_GRANTED
+/** W2A-N1: honest banner for the API 34+ partial "selected photos" grant. */
+@Composable
+private fun LimitedAccessBanner(onUpdateSelection: () -> Unit) {
+    Surface(
+        onClick = onUpdateSelection,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = "Limited photo access - change selection"
+                role = Role.Button
+            },
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            ColorDroidText(
+                "Limited access",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            ColorDroidText(
+                "Showing only the photos you selected. Tap to change the selection.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+        }
     }
+}
 
 @Composable
 private fun PermissionState(title: String, message: String, onRequest: () -> Unit) {

@@ -68,6 +68,8 @@ data class ActivityState(
  * Compact contextual capsule. Collapsed shows title only; expanded shows
  * title + subtitle and respects reduced motion.
  */
+private const val CAPTURE_MOTION_BASE_MS = 220
+
 @Composable
 fun AquaCapsule(
     state: ActivityState?,
@@ -75,10 +77,15 @@ fun AquaCapsule(
 ) {
     var expanded by remember { androidx.compose.runtime.mutableStateOf(false) }
 
+    // DS-09: every transition duration goes through the motion engine, so
+    // reduced motion collapses the animations to zero instead of the raw
+    // tween() default.
+    val durationMs = ColorDroidMotionEngine.transitionDuration(CAPTURE_MOTION_BASE_MS)
+
     AnimatedVisibility(
         visible = state != null,
-        enter = fadeIn(tween()) + expandVertically(tween()),
-        exit = fadeOut(tween()) + shrinkVertically(tween()),
+        enter = fadeIn(tween(durationMs)) + expandVertically(tween(durationMs)),
+        exit = fadeOut(tween(durationMs)) + shrinkVertically(tween(durationMs)),
     ) {
         Surface(
             onClick = { expanded = !expanded },
@@ -102,8 +109,8 @@ fun AquaCapsule(
                 }
                 AnimatedVisibility(
                     visible = expanded && state != null,
-                    enter = fadeIn(tween()) + expandVertically(tween()),
-                    exit = fadeOut(tween()) + shrinkVertically(tween()),
+                    enter = fadeIn(tween(durationMs)) + expandVertically(tween(durationMs)),
+                    exit = fadeOut(tween(durationMs)) + shrinkVertically(tween(durationMs)),
                 ) {
                     Column {
                         Spacer(modifier = Modifier.height(4.dp))

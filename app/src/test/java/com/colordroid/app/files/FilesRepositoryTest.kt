@@ -39,14 +39,12 @@ import org.robolectric.fakes.BaseCursor
  * Intent builders are tested directly; SAF listing runs against a fake
  * cursor on the shadow ContentResolver. `storageOverview()` is NOT RUN
  * in this suite on purpose: it reads real block-device statistics
- * ([android.os.StatFs] on the host storage path), which is device-bound
- * behavior the Robolectric environment cannot meaningfully fake.
+ * (StatFs on the host storage path), which is device-bound behavior the
+ * Robolectric environment cannot meaningfully fake.
  *
- * SEC-05 pin: `buildShareIntent` attaches the READ grant flag ONLY to
- * the inner SEND intent — the chooser intent itself carries no grant
- * flag. This test documents the auditor's finding against the CURRENT
- * behavior; recipients get access through the inner intent's flag
- * resolution, and any fix must be a deliberate, visible change.
+ * SEC-05 fixed: `buildShareIntent` now attaches the READ grant flag to the
+ * chooser wrapper as well as the inner SEND intent, and `buildOpenIntent`
+ * carries FLAG_ACTIVITY_NEW_TASK. The tests assert the fixed contract.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -153,6 +151,11 @@ class FilesRepositoryTest {
         assertThat(
             intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION,
         ).isEqualTo(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        // SEC-05: the overlay-launched screen can start the viewer without
+        // an activity context.
+        assertThat(
+            intent.flags and Intent.FLAG_ACTIVITY_NEW_TASK,
+        ).isEqualTo(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     // ---- buildShareIntent ----------------------------------------------------------
@@ -175,11 +178,11 @@ class FilesRepositoryTest {
         assertThat(
             inner.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION,
         ).isEqualTo(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        // SEC-05 (pinned current behavior): the chooser wrapper itself
-        // carries NO grant flag. See class KDoc.
+        // SEC-05 fixed: the chooser wrapper itself now carries the grant
+        // flag too, so recipients resolved against it keep document access.
         assertThat(
             chooser.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION,
-        ).isNotEqualTo(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        ).isEqualTo(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
     // ---- SAF listing via shadow ContentResolver -------------------------------------

@@ -17,6 +17,40 @@ Before importing, building, linking, modifying or distributing any external comp
 | Shizuku API | https://github.com/RikkaApps/Shizuku-API | Optional Android privileged API bridge | Reference only; verify current version and license before dependency adoption |
 | Shizuku fork | https://github.com/HSSkyBoy/Shizuku | Additional fork supplied as a research reference | Fork delta, upstream lineage and license require review |
 
+## Shipped and test-scope dependencies
+
+The app currently builds against the following third-party dependencies (versions pinned in `gradle/libs.versions.toml`). Rows follow the import-checklist format at the required minimum (component, upstream URL, version, license, scope). Artifact-level license findings are recorded in `docs/security/LEGAL_REVIEW_EVIDENCE.md` — nothing below claims a legal conclusion; the pending owner/legal determinations stand as documented there (SBOM-L2).
+
+### Shipped (release APK scope)
+
+| Component | Upstream | Version | License (artifact-level finding) | Scope |
+|---|---|---|---|---|
+| AndroidX Compose BOM family (ui, foundation, material3, runtime, animation, ui-tooling-preview) | https://androidx.dev / https://maven.google.com (per-artifact sources at androidx repos) | BOM 2024.10.00 | Apache-2.0 | Shipped |
+| androidx.activity:activity-compose + androidx.lifecycle (viewmodel/runtime compose) | https://developer.android.com/jetpack/androidx/releases | activity 1.10.1 / lifecycle 2.8.7 | Apache-2.0 | Shipped |
+| androidx.room (runtime, compiler via KSP) | https://developer.android.com/jetpack/androidx/releases/room | 2.7.0 | Apache-2.0 | Shipped |
+| androidx.datastore (preferences + core-okio) | https://developer.android.com/jetpack/androidx/releases/datastore | 1.1.7 | Apache-2.0 | Shipped |
+| kotlinx-coroutines (core, android) | https://github.com/Kotlin/kotlinx.coroutines | 1.10.2 | Apache-2.0 | Shipped |
+| org.jetbrains.kotlin:kotlin-stdlib (+ Compose compiler plugin) | https://github.com/JetBrains/kotlin | 2.2.10 | Apache-2.0 | Shipped |
+| com.android.tools:desugar_jdk_libs | https://github.com/google/desugar_jdk_libs | 2.0.4 | **GPL-2.0-with-classpath-exception** per the artifact's own hash-verified POM `<licenses>` block (jar embeds no license text); the widely-published Apache-2.0 claim is not supported by the artifact — **pending owner/legal confirmation** | Shipped (desugared library classes merged into the APK by `coreLibraryDesugaring`) |
+| com.android.tools:desugar_jdk_libs_configuration | https://github.com/google/desugar_jdk_libs | 2.0.4 | BSD-3-Clause (POM **and** full BSD text embedded in jar, © 2016 the R8 project authors — confirmed) | Build-time only (not a runtime APK component) |
+
+### Test-scope only (never shipped in the APK)
+
+| Component | Upstream | Version | License (artifact-level finding) | Scope |
+|---|---|---|---|---|
+| junit:junit | https://github.com/junit-team/junit4 | 4.13.2 | EPL-1.0 | Test only |
+| org.robolectric:robolectric | https://github.com/robolectric/robolectric | 4.18.1 | MIT (vendor POM `<licenses>`, confirmed; jar embeds no license file) | Test only |
+| org.robolectric:android-all-instrumented (framework runtimes, 6 jars) | https://github.com/robolectric/robolectric (POM points to https://source.android.com/) | 7.0.0_r1 … 17-robolectric | Apache-2.0 (POM `<licenses>` with the vendor's own AOSP SDK-EULA distribution comment); jars embed no license/NOTICE — **absent from the SBOM, recorded as a coverage gap** | Test runtime only |
+| javax.annotation:javax.annotation-api | https://github.com/javaee/javax.annotation | 1.3.2 | Dual `(CDDL-1.0 OR GPL-2.0-with-classpath-exception)` — full CDDL-1.0 text embedded in jar `META-INF/LICENSE.txt`, GPL-2.0+CE option in POM header (confirmed) | Test only (transitive via robolectric POM) |
+| com.google.truth:truth | https://github.com/google/truth | 1.4.5 | Apache-2.0 | Test only |
+| app.cash.turbine:turbine | https://github.com/cashapp/turbine | 1.2.1 | Apache-2.0 | Test only |
+| androidx.test (core / ext-junit / runner) + espresso | https://developer.android.com/testing | 1.7.0 / 1.3.0 / 1.7.0 / 3.7.0 | Apache-2.0 | Test only |
+| androidx.compose.ui-test-junit4 / ui-test-manifest | https://developer.android.com/jetpack/compose/testing | BOM 2024.10.00 | Apache-2.0 | Test only |
+| androidx.room:room-testing | https://developer.android.com/jetpack/androidx/releases/room | 2.7.0 | Apache-2.0 | Test only |
+| org.jetbrains.kotlinx:kotlinx-coroutines-test | https://github.com/Kotlin/kotlinx.coroutines | 1.10.2 | Apache-2.0 | Test only |
+
+Obligations follow `docs/security/LEGAL_REVIEW_EVIDENCE.md` §"Decision matrix for the owner": in particular, the desugar_jdk_libs GPL-2.0-with-classpath-exception characterization (including carrying the license text and copyright notices in distribution documentation, and source-availability expectations for the desugared subset) is an **owner/legal decision pending confirmation** — it is recorded here as an artifact-level finding only. Robolectric's `android-all-instrumented` runtime jars and the `javax.annotation-api` test-scope transitive never reach the shipped APK graph; the jna/jna-platform LGPL-2.1-only test-toolchain transitives recorded in the register (SBOM-L3) are likewise shipped-APK-excluded.
+
 ## Important license distinctions
 
 - Droidmony's own repository declares AGPL-3.0. Its own `THIRD_PARTY.md` separately identifies components and their respective licenses. Do not assume all Droidmony files share one license.

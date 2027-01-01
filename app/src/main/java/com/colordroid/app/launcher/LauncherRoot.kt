@@ -42,12 +42,14 @@ import androidx.compose.ui.graphics.Color
 import android.view.HapticFeedbackConstants
 import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.colordroid.app.aqua.buildLauncherActivityState
 import com.colordroid.app.data.LauncherDatabase
 import com.colordroid.app.data.repository.DataStoreSettingsRepository
 import com.colordroid.app.data.repository.PackageManagerAppRepository
 import com.colordroid.app.data.repository.RoomWorkspaceRepository
 import com.colordroid.app.theme.ThemeEngine
 import com.colordroid.designsystem.theme.ColorDroidTheme
+import kotlinx.coroutines.delay
 
 /**
  * Root of the ColorDroid launcher UI (Phase 2).
@@ -87,6 +89,33 @@ fun LauncherRoot(viewModel: LauncherViewModel = viewModel()) {
         }
     }
 
+    // ---- ARCH-20: AquaCapsule state (ColorDroid's own activity state) -----
+    // Driven by the hoisted Clock state (APP-10): running timer or
+    // stopwatch. This is NOT a notification-listener surface. A one-second
+    // ticker only runs while an activity is actually live.
+    val timerTargetMs by viewModel.timerTargetMs.collectAsState()
+    val stopwatchStart by viewModel.stopwatchStart.collectAsState()
+    val stopwatchElapsedMs by viewModel.stopwatchElapsedMs.collectAsState()
+    var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
+    val clockActivityLive = timerTargetMs != null || stopwatchStart != null
+    LaunchedEffect(clockActivityLive) {
+        while (clockActivityLive) {
+            nowMs = System.currentTimeMillis()
+            delay(1_000)
+        }
+    }
+    // Hidden while any overlay is open: the capsule is a home-surface element.
+    val capsuleState = if (overlay == LauncherViewModel.LauncherOverlay.None) {
+        buildLauncherActivityState(
+            timerTargetMs = timerTargetMs,
+            stopwatchStart = stopwatchStart,
+            stopwatchElapsedMs = stopwatchElapsedMs,
+            nowMs = nowMs,
+        )
+    } else {
+        null
+    }
+
     // Theme wiring (register DS-07/ARCH-11): persisted themeMode drives the
     // dark variant; wallpaperAwareColors opt-in drives Material You dynamic
     // color; the token scheme is the fallback. LocalColorDroidColors stays in
@@ -99,6 +128,7 @@ fun LauncherRoot(viewModel: LauncherViewModel = viewModel()) {
             HomeScreen(
                 state = state,
                 viewModel = viewModel,
+                activityState = capsuleState,
                 onOpenDrawer = { viewModel.openOverlay(LauncherViewModel.LauncherOverlay.AppDrawer) },
                 onOpenSearch = { viewModel.openOverlay(LauncherViewModel.LauncherOverlay.Search) },
                 onOpenSettings = { viewModel.openOverlay(LauncherViewModel.LauncherOverlay.Settings) },

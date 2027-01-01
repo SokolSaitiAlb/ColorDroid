@@ -38,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +54,8 @@ import androidx.compose.ui.unit.dp
 import android.content.ActivityNotFoundException
 import android.widget.Toast
 import com.colordroid.designsystem.components.ColorDroidText
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * ColorDroid Files (Phase 4): storage overview plus SAF-based browsing of
@@ -66,7 +69,13 @@ fun FilesScreen(onClose: () -> Unit) {
     val repository = remember { FilesRepository(context) }
     var grantedTree by remember { mutableStateOf<android.net.Uri?>(null) }
     var entries by remember { mutableStateOf<List<FilesRepository.FileEntry>>(emptyList()) }
-    val volume = remember { repository.storageOverview() }
+    // ARCH-22: the overview (StatFs block-device reads) is computed off the
+    // main thread in a side effect — never during composition. null while
+    // the measurement is in flight.
+    var volume by remember { mutableStateOf<FilesRepository.StorageVolumeInfo?>(null) }
+    LaunchedEffect(repository) {
+        volume = withContext(Dispatchers.IO) { repository.storageOverview() }
+    }
 
     val treePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree(),
@@ -97,7 +106,13 @@ fun FilesScreen(onClose: () -> Unit) {
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            StorageOverviewCard(volume)
+            when (val measured = volume) {
+                null -> StorageOverviewCard(
+                    FilesRepository.StorageVolumeInfo("Internal storage", 0L, 0L),
+                    statusLine = "Measuring storage…",
+                )
+                else -> StorageOverviewCard(measured)
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -152,7 +167,10 @@ fun FilesScreen(onClose: () -> Unit) {
 }
 
 @Composable
-private fun StorageOverviewCard(volume: FilesRepository.StorageVolumeInfo) {
+private fun StorageOverviewCard(
+    volume: FilesRepository.StorageVolumeInfo,
+    statusLine: String? = null,
+) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -161,13 +179,21 @@ private fun StorageOverviewCard(volume: FilesRepository.StorageVolumeInfo) {
         Column(modifier = Modifier.padding(16.dp)) {
             ColorDroidText(volume.label, style = MaterialTheme.typography.titleMedium)
             Spacer(modifier = Modifier.height(4.dp))
-            val usedBytes = (volume.totalBytes - volume.availableBytes).coerceAtLeast(0)
-            ColorDroidText(
-                "${formatBytes(usedBytes)} used of ${formatBytes(volume.totalBytes)} " +
-                    "(${formatBytes(volume.availableBytes)} free)",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (statusLine != null) {
+                ColorDroidText(
+                    statusLine,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                val usedBytes = (volume.totalBytes - volume.availableBytes).coerceAtLeast(0)
+                ColorDroidText(
+                    "${formatBytes(usedBytes)} used of ${formatBytes(volume.totalBytes)} " +
+                        "(${formatBytes(volume.availableBytes)} free)",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
