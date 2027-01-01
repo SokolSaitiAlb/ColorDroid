@@ -166,3 +166,43 @@ Untouched (verified equal to baseline): night mode (yes), density 420 / 1080×24
 ---
 
 *Report generated from on-device evidence captured 2027-01-01, session serial 48031JEKB09019. No thresholds were asserted without measurement; every closure above cites device evidence.*
+
+---
+
+# Fix-wave re-verification (Phase 0.6-R) — 2027-01-01
+
+**Build under test:** HEAD `b4c66e6` ("fix: DEV-01..06 — six Pixel 8a device-found defects"), rebuilt locally via `:app:assembleDebug` (JAVA_HOME = Android Studio JBR).
+**APK SHA-256:** `7218F8728A12AF152884A44B3E4642C5AC041FDDE3710A6987D8EE69CCB5E9E8` (built 13:22, versionName 1.0.0, compileSdk 37).
+**Install:** old install uninstalled, fresh `adb install` → `Success` (`evidence/fixwave/install_log.txt`). Cold launch 548 ms, no crash/ANR (`evidence/fixwave/cold_start.txt`).
+**Evidence tree:** `docs/validation/evidence/fixwave/` (new; the original Phase 0.6 evidence is untouched).
+
+| R-item | Status | Evidence |
+|---|---|---|
+| **R-DEV-01** Notes save survives editor close | **PASS** (3×) | `evidence/fixwave/r_dev01/` |
+| **R-DEV-02** Notes search matches | **PASS** | `evidence/fixwave/r_dev02/` |
+| **R-DEV-03** Gallery thumbnails render | **PASS** | `evidence/fixwave/r_dev03/` |
+| **R-DEV-04** Error banner dismisses | **NOT TESTED** (failure trigger) — auto-dismiss verified by code citation; success-clears-error path exercised | `evidence/fixwave/r_dev04/` (code citations) |
+| **R-DEV-05** TalkBack drawer action | **PARTIAL PASS** — action registered (code); TalkBack binding + focus nav verified; adb activation NOT TESTED (safety); gesture intact after disable | `evidence/fixwave/r_dev05/` |
+| **R-DEV-06** Dock labels at 200 % font scale | **PASS** | `evidence/fixwave/r_dev06/` |
+
+**R-DEV-01 (P1) — PASS.** Three repetitions of create → type → Save with an immediate back-press (including one Save+back 0.1 s apart): every note persisted with the typed title+body ("RDEV01 one/two/three" visible in the list after each rep: `rep1_verify.png`, `rep2_verify.png`, `rep3_final.png`; UI dumps `rep1_verify_ui.xml`, `rep2_verify_ui.xml`, `rep3_final_ui.xml`). The old "coroutine scope left the composition" toast never appeared; a full-session logcat sweep found no occurrence (`logcat_session_full.txt`). New behavior observed: Save now persists and closes the editor, so Save+back lands on the Notes list (or home when the back also closes the overlay) — no data loss in any sequence.
+
+**R-DEV-02 (P1) — PASS.** With 3 notes present: exact-title query "RDEV01 two" → exactly that note (`search_exact_title.png`); body-substring query "rep one" → "RDEV01 one" (body "Quick save rep one body."); garbage query "zzz no such" → honest "No matches" (`search_garbage.png`). Archive → Archived (1) → unarchive from the Archived view (`archived_view.png`, Archive switch ON → counts Notes (3)/Archived (0) in `a6.xml`) → search after roundtrip finds the note (`search_after_roundtrip.png`). The Archived-tab state bug is gone.
+
+**R-DEV-03 (P2) — PASS.** After granting media access through the contextual flow, the Photos grid renders **real thumbnails** (`gallery_after_grant.png` — personal-identifiable tile redacted with a black box for privacy). Fast fling scrolling: 220 frames, **0.91 % janky, p50 12 ms, p90 17 ms, p99 30 ms, GPU p50 5 ms** (`gfxinfo_fastscroll.txt`); no blank cells, no filename-fallback tiles observed during scroll, no crash (`after_fast_scroll.png` — IMEI/serial-bearing tiles and a personal tile redacted). Fallback path: no media without an embeddable thumbnail was encountered, so the fallback was not exercised on device; the code path exists (`gallery/Thumbnails.kt` owns cache + fallback; `GalleryScreen.kt:228` `loadThumbnail`, null → filename-text tile — code citation only).
+
+**R-DEV-04 (P2) — NOT TESTED (failure trigger), logic verified.** The honest failure path (local Room write failure) could not be triggered on device without breaking the no-fabrication/no-data-destruction rules; airplane-mode is irrelevant to a local DB, as the task notes. Device-pass evidence available: the success-clears-error path was exercised implicitly — dozens of successful saves/pins/archives in R-DEV-01/02 produced **no error banner at all** (see r_dev01/r_dev02 screenshots). Auto-dismiss verified by code citation: `NotesScreen.kt:72` `ERROR_BANNER_TIMEOUT_MS = 5_000L`, `NotesScreen.kt:114-118` `LaunchedEffect(errorMessage) { delay(...); errorMessage = null }`, and `NotesScreen.kt:284` repository `onSaved` clears the message. A banner can therefore never persist beyond ~5 s or across successes by construction.
+
+**R-DEV-05 (P2) — PARTIAL PASS.** TalkBack enabled (appended to the owner's service list, restored after): bound with spoken feedback + touch exploration (`tb_focus1.png` focus rectangle; navigation across elements works). The custom action **"Open app drawer" is registered on the home-screen root node** — code citation `HomeScreen.kt:120-133` (`CustomAccessibilityAction(label = "Open app drawer") { onOpenDrawer(); true }` on the root Box). Activating it through TalkBack from adb was **NOT TESTED**: adb cannot reliably perform TalkBack's double-tap-and-hold local-context-menu gesture, and the one attempt instead activated a stale-focused owner app (capture containing personal data deleted immediately; no device state changed) — continuing was judged unsafe for the owner's device. After disabling TalkBack, the **swipe-up gesture still opens the drawer** (`swipe_drawer_after_tb_off.png`, "Search apps" present in `swipe_ui.xml`).
+
+**R-DEV-06 (P2) — PASS.** `settings put system font_scale 2.0` → dock labels render **single-line ellipsized** ("ADB…", "Albk…", …) — no one-character-per-line wrap (`font200_colordroid_home.png`; grid labels ellipsize too). Font scale restored to 1.0 (verified). Note: a first capture of this step accidentally framed the Pixel Launcher (home role is currently Pixel Launcher after the Phase 0.6 restoration) whose wallpaper is the owner's personal photo — that capture was deleted, and ColorDroid was relaunched via `am start` instead.
+
+**Regression spot-checks:**
+- **Home icons launch** — PASS: drawer tap on Clock opened `com.google.android.deskclock` (topResumedActivity evidence, `clock_launched.png`, `regression/drawer_ui.xml`).
+- **Theme Light/Dark re-theme** — PASS: Light re-themes the UI instantly (`theme_light.png`, "Selected" + light surfaces), Dark likewise (`theme_dark.png`).
+- **Default-home role still offered if not held** — PASS: role request fired on fresh install (logcat `REQUEST_ROLE` at 13:30:49) and the on-screen chooser was captured under TalkBack (`role_chooser_offered.png`, `role_chooser_offered_talkback.png`; "Pixel Launcher — Current default" pre-selected). Role never taken; declined via back each time.
+- **Pin/archive after the async refactor** — PARTIAL: archive/unarchive roundtrip worked (R-DEV-02). The dedicated "pin a note → pinned ordering persists" check was interrupted mid-step: **the owner began actively using the device** (typing in Brave), so all UI input was stopped immediately; pin-ordering remains unverified on device for this build (all earlier UI interactions had already completed). This session's taps/backs may have briefly interfered with the owner's browser navigation at that moment — flagged to the coordinator.
+
+**Restoration (all shell-only, verified):** font scale 1.0; accessibility services back to the owner's baseline (KDE Connect only, TalkBack unbound); per-app locale cleared; media permissions revoked (`dumpsys` shows only the app-internal DYNAMIC_RECEIVER permission granted); `pm clear com.albkestrel.Coloros` removed all session test artifacts (3 test notes, theme override, gallery grant); home role remained Pixel Launcher throughout (never changed this session); no other app installed/uninstalled; no system settings writes beyond font-scale sweep + TalkBack toggle, both restored. Session UI input was halted the moment owner activity was detected (top activity `com.brave.browser`).
+
+**Session privacy notes:** three captures contained owner-personal content (a gallery tile, a fast-scroll frame with IMEI/selfie tiles, a Pixel-Launcher wallpaper frame); two were redacted with black boxes and kept as evidence (gallery grid, fast-scroll frame), one (Pixel Launcher wallpaper frame) was deleted. One TalkBack experiment capture that exposed an owner app's personal account data was deleted immediately. All remaining evidence shows app UI only.

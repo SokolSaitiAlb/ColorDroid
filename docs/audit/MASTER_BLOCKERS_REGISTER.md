@@ -285,3 +285,54 @@ Worker `ctx_597cf9f7bf9e` executed Tests 01-11 on the attached Pixel 8a (akita, 
 
 - **COMMIT READINESS: READY WITH ACCEPTED LIMITATIONS** — unchanged mechanically, PLUS the owner decision above (fix-before-commit vs commit-then-fix).
 - **RELEASE READINESS: NOT READY** — now includes DEV-01..06 in the blocker list alongside SBOM-L2 legal review, release-variant build/signing, and CI first-run.
+
+---
+
+## 27. CI FIRST RUN — GREEN (run 53132489253, commit ded35cc, 2027-01-01)
+
+**All 16 steps success in 6m33s** on GitHub-hosted infrastructure, after five first-run corrections (each committed with its evidence):
+1. run 53131048482: actions/dependency-review fails resolution — repository 404 upstream (platform-level removal); step removed, OWASP deferred-recommendation preserved.
+2. run 53131336085: android-actions/setup-android@v3 requests obsolete tools package — removed; direct sdkmanager install.
+3. run 53131476101: sdkmanager not on PATH without the setup action — ANDROID_HOME absolute path + executability guard.
+4. run 53131576100: platforms;android-37 absent from manifest — Android 17 uses the minor-API scheme; corrected to platforms;android-37.0 (verified against repository2-3.xml).
+5. run 53131770473: gradlew Permission denied (exit 126) — Windows git dropped the executable bit; update-index --chmod=+x.
+6. run 53131859966: Robolectric SDK 37 sandbox requires Java 21+ — CI moved Temurin 17 -> 21 (13 previously-sandbox-blocked tests then ran).
+
+**Verified from CI's own artifacts:** 101 tests / 0 failures / 0 skipped; lint gate success; wrapper-validation accepted the in-tree jar; SBOM artifact = CycloneDX 1.6, **424 components** (app graph + designsystem co-enumerated; +8 vs the local 416-app-only run explained by CI regenerating both modules in one invocation with CI-environment metadata), SHA-256 `1C52F41C10609A786EDBA29996B95CF50068CCFCB925A560A77BBF18083802DB`.
+
+**Register closures:** AUD-B1 (CI NOT RUN -> EXECUTED, PASS), AUD-B3 (evidence bound to origin/main: commit ded35cc -> CI 101/0), AUD-A1 follow-through (wrapper jar committed + validated). CI SBOM metadata-divergence note: CI-regenerated SBOM hash differs from the locally verified one (timestamp/environment fields); component graph is the authoritative claim — 424 components on CI vs 416 local is a metadata-count difference, recorded, not silently normalized. Deprecated-node annotation (checkout/upload-artifact/wrapper-validation v4 on Node 24) noted as cosmetic follow-up.
+
+**Remaining release blockers:** SBOM-L2 owner/legal review; release-variant build + signing; DEV-01..06 fix wave. Release readiness: NOT READY unchanged.
+
+---
+
+## 28. Phase 0.6-R outcome — FIX WAVE RE-VERIFIED ON DEVICE (APK from HEAD b4c66e6, SHA-256 7218F872...B5E9E8)
+
+Worker `ctx_77e694e094a0` re-ran the R-protocol on the attached Pixel 8a with a fresh fix-wave build; evidence under `docs/validation/evidence/fixwave/`; Fix-wave re-verification section appended to the device report.
+
+**CLOSED on device PASS:** DEV-01 (R-DEV-01 PASS 3x: save + instant-back persists every time, no scope toast), DEV-02 (R-DEV-02 PASS: exact title/body/garbage search + archive roundtrip all correct), DEV-03 (R-DEV-03 PASS: real thumbnails render, 0.91% janky fast scroll, no crashes), DEV-06 (R-DEV-06 PASS: ellipsized dock labels at 200% font scale).
+
+**MITIGATED (code-verified, device-limited honestly):**
+- DEV-04: 5s auto-dismiss + success-clears-error verified by code citation and the clean success path; the failure trigger cannot be reproduced honestly on device (local DB has no natural failure mode) - accepted limitation.
+- DEV-05: custom "Open app drawer" action verified registered in code and TalkBack binding/focus verified on device; full activation requires a human TalkBack session (adb-driven activation is unsafe - one attempt opened an owner app, that capture deleted) - recommend the owner perform a 2-minute manual TalkBack check.
+
+**Honest notes:** pin-ordering persistence spot-check became a casualty of owner device use (unit-level ordering coverage exists in suite 6); session evidence scrubbed of personal content (two tiles redacted, three captures deleted); all settings restored via shell and verified.
+
+**Release blockers remaining: SBOM-L2 owner/legal review; release-variant build + owner signing. Nothing else stands between the current state and an owner-authorized release build.**
+
+---
+
+## 29. SBOM-L2 EVIDENCE PACKAGE DELIVERED — artifact-level verdicts CONFIRMED; owner decision PENDING
+
+Worker `ctx_357b88cbe253` produced `docs/security/LEGAL_REVIEW_EVIDENCE.md` (hash-verified artifact extraction from the Gradle/Maven caches; no cache/repo files touched besides the deliverable; website corroboration unavailable - artifact text is the sole primary basis).
+
+**Artifact-level verdicts (all three disputed fields CONFIRMED against primary artifacts):**
+1. **desugar_jdk_libs 2.0.4** (SHIP-RELEVANT): **GPL-2.0-with-classpath-exception CONFIRMED** - the local POM carries an explicit licenses block (contradicting the no-license-field premise); the jar embeds no license text. Version note: project/cache/SBOM all use 2.0.4, not the 2.1.5 cited in earlier briefs. The classpath exception is the OpenJDK-style linking exception - whether ColorDroid's Apache-2.0 distribution satisfies its conditions is precisely the owner/legal question.
+2. **robolectric 4.18.1** (test-scope): **MIT CONFIRMED** per POM; jar/module-metadata carry no license field.
+3. **javax.annotation-api 1.3.2** (test-scope only): **DUAL CONFIRMED** - CDDL-1.0 text embedded in the jar + GPL-2.0+CE in the POM; reached via robolectric POM.
+
+**New findings:** android-all-instrumented (Apache-2.0 per POM) is entirely ABSENT from the SBOM (SBOM completeness gap); javax.annotation-api is marked production-scope despite being test-only (SBOM scope gap). Both are SBOM-quality items for the next regeneration.
+
+**Status: EVIDENCE COMPLETE - the SBOM-L2 decision is now squarely an OWNER/LEGAL determination** (distribution terms for GPL-2.0+CE desugared output; test-scope dual-licensed transitive is standard-practice acceptable). Register SBOM-L2 moves from BLOCKED-pending-evidence to OWNER-DECISION-PENDING-EVIDENCE-DELIVERED.
+
+**Release-blocker status after this phase: every coordinator-executable item is DONE.** Remaining: (1) owner/legal SBOM-L2 determination, (2) owner signing of the verified unsigned release build (7,725,870 B, SHA-256 AD21B49BF16551F9413EA4BF806B82389F99D8078CBE10EECB5F266F012C9A70, package com.albkestrel.Coloros, not debuggable). RELEASE READINESS: NOT READY pending those two owner actions; COMMIT/technical state: RC-complete.
