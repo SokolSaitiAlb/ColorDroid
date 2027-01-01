@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ColorDroid">
+        <activity
+            android:name=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+
+    <!--
+    Intentional omissions for Phase 1 / Phase 2:
+    - No <uses-permission> entries at all (no INTERNET, no runtime grants).
+    - No proprietary OPPO permissions or signature-level permissions.
+    - No Shizuku/root-related permissions (not authorized for the initial APK).
+    - Default-launcher role is requested only through the system
+      RoleManager flow (see com.colordroid.app.data.LauncherRoleManager).
+    -->
+
+</manifest>

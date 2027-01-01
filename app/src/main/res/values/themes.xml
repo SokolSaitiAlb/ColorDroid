@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Placeholder application theme for Phase 1.
+      Worker B owns the ColorDroid design-system theme (colors, typography,
+      shapes) and will replace/extend this in the :designsystem module.
+    -->
+    <style name="Theme.ColorDroid" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

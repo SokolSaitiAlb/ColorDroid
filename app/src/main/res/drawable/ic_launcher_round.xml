@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Placeholder round launcher icon (simple circle). Worker B owns the ColorDroid brand assets. -->
+    <path
+        android:fillColor="#6F6F6F"
+        android:pathData="M24,4 C12.95,4 4,12.95 4,24 c0,11.05 8.95,20 20,20 11.05,0 20,-8.95 20,-20 C28,12.95 19.05,4 24,4 z M24,36 C16.93,36 12,31.07 12,24 C12,16.93 16.93,12 24,12 C31.07,12 36,16.93 36,24 C36,31.07 31.07,36 24,36 z" />
+</vector>
