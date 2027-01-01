@@ -83,12 +83,16 @@ jobs:
       # evidence, run 53131336085). We install exactly the components the
       # build declares (compileSdk 37 -> platforms;android-37, build-tools
       # 36.0.0) directly via the preinstalled sdkmanager.
+      # Android 17 platforms use the minor-API package scheme: the manifest
+      # has platforms;android-37.0/.1/.2 but NO bare android-37 (verified
+      # against dl.google.com/android/repository/repository2-3.xml on
+      # 2027-01-01 after first-run failure 53131576100).
       - name: Install SDK platform 37 and build-tools 36.0.0
         run: |
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
